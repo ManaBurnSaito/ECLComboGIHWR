@@ -1,0 +1,2183 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>54726</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>58.65</td>
+      <td>69.70</td>
+      <td>11.05</td>
+      <td>132</td>
+      <td>66.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98527" target="_blank" rel="noopener noreferrer"><img src="img/Ashling's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling's Command.html" target="_blank" rel="noopener noreferrer">Ashling's Command</a></td>
+      <td>2.49</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>57674</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>50.65</td>
+      <td>60.84</td>
+      <td>10.19</td>
+      <td>143</td>
+      <td>50.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98538" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Harvest.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Harvest.html" target="_blank" rel="noopener noreferrer">Dream Harvest</a></td>
+      <td>5.44</td>
+      <td>UB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>12114</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>56.60</td>
+      <td>66.67</td>
+      <td>10.07</td>
+      <td>114</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98363" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Shoal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Shoal.html" target="_blank" rel="noopener noreferrer">Champions of the Shoal</a></td>
+      <td>2.80</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>68126</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>50.95</td>
+      <td>59.54</td>
+      <td>8.59</td>
+      <td>131</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7558</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.15</td>
+      <td>61.65</td>
+      <td>7.50</td>
+      <td>133</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23370</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.65</td>
+      <td>61.21</td>
+      <td>6.56</td>
+      <td>116</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98407" target="_blank" rel="noopener noreferrer"><img src="img/Bitterbloom_Bearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bitterbloom Bearer.html" target="_blank" rel="noopener noreferrer">Bitterbloom Bearer</a></td>
+      <td>1.90</td>
+      <td>B</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>11042</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.25</td>
+      <td>61.24</td>
+      <td>5.99</td>
+      <td>209</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18010</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.75</td>
+      <td>60.58</td>
+      <td>5.83</td>
+      <td>312</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30070</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.60</td>
+      <td>58.92</td>
+      <td>5.32</td>
+      <td>241</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98433" target="_blank" rel="noopener noreferrer"><img src="img/Nameless_Inversion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nameless Inversion.html" target="_blank" rel="noopener noreferrer">Nameless Inversion</a></td>
+      <td>3.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66786</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.95</td>
+      <td>57.04</td>
+      <td>5.09</td>
+      <td>696</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98572" target="_blank" rel="noopener noreferrer"><img src="img/Voracious_Tome-Skimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Voracious Tome-Skimmer.html" target="_blank" rel="noopener noreferrer">Voracious Tome-Skimmer</a></td>
+      <td>7.62</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22834</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.25</td>
+      <td>57.14</td>
+      <td>4.89</td>
+      <td>112</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98405" target="_blank" rel="noopener noreferrer"><img src="img/Barbed_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Barbed Bloodletter.html" target="_blank" rel="noopener noreferrer">Barbed Bloodletter</a></td>
+      <td>10.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30338</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.25</td>
+      <td>56.12</td>
+      <td>4.87</td>
+      <td>449</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98434" target="_blank" rel="noopener noreferrer"><img src="img/Nightmare_Sower.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nightmare Sower.html" target="_blank" rel="noopener noreferrer">Nightmare Sower</a></td>
+      <td>7.10</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13454</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.65</td>
+      <td>58.33</td>
+      <td>4.68</td>
+      <td>336</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98368" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra_Guardian.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra Guardian.html" target="_blank" rel="noopener noreferrer">Glen Elendra Guardian</a></td>
+      <td>2.56</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10238</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.05</td>
+      <td>57.66</td>
+      <td>4.61</td>
+      <td>137</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21494</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.75</td>
+      <td>58.05</td>
+      <td>4.30</td>
+      <td>925</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98400" target="_blank" rel="noopener noreferrer"><img src="img/Unwelcome_Sprite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unwelcome Sprite.html" target="_blank" rel="noopener noreferrer">Unwelcome Sprite</a></td>
+      <td>5.55</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62766</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.75</td>
+      <td>55.41</td>
+      <td>3.66</td>
+      <td>906</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27658</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.55</td>
+      <td>56.12</td>
+      <td>3.57</td>
+      <td>139</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23638</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.25</td>
+      <td>56.73</td>
+      <td>3.48</td>
+      <td>520</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>3538</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.75</td>
+      <td>57.22</td>
+      <td>3.47</td>
+      <td>180</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59550</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>50.85</td>
+      <td>54.27</td>
+      <td>3.42</td>
+      <td>164</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12382</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>56.15</td>
+      <td>59.42</td>
+      <td>3.27</td>
+      <td>207</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98364" target="_blank" rel="noopener noreferrer"><img src="img/Disruptor_of_Currents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Disruptor of Currents.html" target="_blank" rel="noopener noreferrer">Disruptor of Currents</a></td>
+      <td>2.50</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>13186</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.15</td>
+      <td>55.41</td>
+      <td>3.26</td>
+      <td>1164</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98367" target="_blank" rel="noopener noreferrer"><img src="img/Glamermite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamermite.html" target="_blank" rel="noopener noreferrer">Glamermite</a></td>
+      <td>9.45</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30874</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.90</td>
+      <td>54.92</td>
+      <td>3.02</td>
+      <td>193</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98436" target="_blank" rel="noopener noreferrer"><img src="img/Requiting_Hex.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Requiting Hex.html" target="_blank" rel="noopener noreferrer">Requiting Hex</a></td>
+      <td>6.29</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32750</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.10</td>
+      <td>56.03</td>
+      <td>2.93</td>
+      <td>141</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98443" target="_blank" rel="noopener noreferrer"><img src="img/Unbury.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unbury.html" target="_blank" rel="noopener noreferrer">Unbury</a></td>
+      <td>4.98</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7826</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.75</td>
+      <td>57.53</td>
+      <td>2.78</td>
+      <td>146</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6218</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.50</td>
+      <td>56.17</td>
+      <td>2.67</td>
+      <td>308</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56870</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>57.10</td>
+      <td>59.73</td>
+      <td>2.63</td>
+      <td>226</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57138</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.70</td>
+      <td>56.31</td>
+      <td>2.61</td>
+      <td>103</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98536" target="_blank" rel="noopener noreferrer"><img src="img/Deepway_Navigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepway Navigator.html" target="_blank" rel="noopener noreferrer">Deepway Navigator</a></td>
+      <td>3.92</td>
+      <td>WU</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>36234</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.55</td>
+      <td>57.14</td>
+      <td>2.59</td>
+      <td>147</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12918</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.90</td>
+      <td>56.48</td>
+      <td>2.58</td>
+      <td>772</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98366" target="_blank" rel="noopener noreferrer"><img src="img/Glamer_Gifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamer Gifter.html" target="_blank" rel="noopener noreferrer">Glamer Gifter</a></td>
+      <td>4.81</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15062</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>56.55</td>
+      <td>59.05</td>
+      <td>2.50</td>
+      <td>105</td>
+      <td>62.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98374" target="_blank" rel="noopener noreferrer"><img src="img/Loch_Mare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Loch Mare.html" target="_blank" rel="noopener noreferrer">Loch Mare</a></td>
+      <td>1.77</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>26854</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.20</td>
+      <td>53.21</td>
+      <td>2.01</td>
+      <td>421</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98420" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Seizer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Seizer.html" target="_blank" rel="noopener noreferrer">Dream Seizer</a></td>
+      <td>9.84</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66250</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.15</td>
+      <td>56.14</td>
+      <td>1.99</td>
+      <td>171</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56334</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.05</td>
+      <td>52.99</td>
+      <td>1.94</td>
+      <td>334</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20154</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.85</td>
+      <td>57.73</td>
+      <td>1.88</td>
+      <td>220</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98394" target="_blank" rel="noopener noreferrer"><img src="img/Sygg,_Wanderwine_Wisdom.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg, Wanderwine Wisdom.html" target="_blank" rel="noopener noreferrer">Sygg, Wanderwine Wisdom</a></td>
+      <td>2.38</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>12650</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.55</td>
+      <td>57.34</td>
+      <td>1.79</td>
+      <td>293</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td>2.54</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>68394</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.45</td>
+      <td>54.22</td>
+      <td>1.77</td>
+      <td>308</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4878</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.85</td>
+      <td>53.47</td>
+      <td>1.62</td>
+      <td>202</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15866</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.15</td>
+      <td>54.73</td>
+      <td>1.58</td>
+      <td>455</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98377" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_the_Mind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle the Mind.html" target="_blank" rel="noopener noreferrer">Noggle the Mind</a></td>
+      <td>5.76</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13722</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.15</td>
+      <td>56.49</td>
+      <td>1.34</td>
+      <td>131</td>
+      <td>59.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98369" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra's_Answer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra's Answer.html" target="_blank" rel="noopener noreferrer">Glen Elendra's Answer</a></td>
+      <td>4.59</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>20958</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.10</td>
+      <td>53.38</td>
+      <td>1.28</td>
+      <td>414</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98398" target="_blank" rel="noopener noreferrer"><img src="img/Thirst_for_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thirst for Identity.html" target="_blank" rel="noopener noreferrer">Thirst for Identity</a></td>
+      <td>7.92</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.35</td>
+      <td>53.58</td>
+      <td>1.23</td>
+      <td>433</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39450</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.95</td>
+      <td>55.17</td>
+      <td>1.22</td>
+      <td>290</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58478</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.50</td>
+      <td>56.52</td>
+      <td>1.02</td>
+      <td>230</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22298</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.25</td>
+      <td>53.24</td>
+      <td>0.99</td>
+      <td>725</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98403" target="_blank" rel="noopener noreferrer"><img src="img/Wild_Unraveling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wild Unraveling.html" target="_blank" rel="noopener noreferrer">Wild Unraveling</a></td>
+      <td>10.26</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11578</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.95</td>
+      <td>52.83</td>
+      <td>0.88</td>
+      <td>494</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98361" target="_blank" rel="noopener noreferrer"><img src="img/Aquitect's_Defenses.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aquitect's Defenses.html" target="_blank" rel="noopener noreferrer">Aquitect's Defenses</a></td>
+      <td>10.44</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15330</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.20</td>
+      <td>54.06</td>
+      <td>0.86</td>
+      <td>283</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98375" target="_blank" rel="noopener noreferrer"><img src="img/Lofty_Dreams.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lofty Dreams.html" target="_blank" rel="noopener noreferrer">Lofty Dreams</a></td>
+      <td>6.74</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17474</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.60</td>
+      <td>56.43</td>
+      <td>0.83</td>
+      <td>583</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14526</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.10</td>
+      <td>51.93</td>
+      <td>0.83</td>
+      <td>4408</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td>8.53</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33822</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.30</td>
+      <td>54.03</td>
+      <td>0.73</td>
+      <td>124</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98448" target="_blank" rel="noopener noreferrer"><img src="img/Boulder_Dash.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boulder Dash.html" target="_blank" rel="noopener noreferrer">Boulder Dash</a></td>
+      <td>4.86</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27390</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.55</td>
+      <td>53.25</td>
+      <td>0.70</td>
+      <td>154</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98422" target="_blank" rel="noopener noreferrer"><img src="img/Gnarlbark_Elm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gnarlbark Elm.html" target="_blank" rel="noopener noreferrer">Gnarlbark Elm</a></td>
+      <td>5.08</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19886</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.90</td>
+      <td>53.58</td>
+      <td>0.68</td>
+      <td>545</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98393" target="_blank" rel="noopener noreferrer"><img src="img/Swat_Away.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Swat Away.html" target="_blank" rel="noopener noreferrer">Swat Away</a></td>
+      <td>6.33</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31410</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.30</td>
+      <td>54.86</td>
+      <td>0.56</td>
+      <td>175</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98438" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade_Scout.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade Scout.html" target="_blank" rel="noopener noreferrer">Scarblade Scout</a></td>
+      <td>6.65</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70538</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.75</td>
+      <td>53.23</td>
+      <td>0.48</td>
+      <td>635</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24978</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.60</td>
+      <td>54.05</td>
+      <td>0.45</td>
+      <td>420</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18546</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.00</td>
+      <td>53.42</td>
+      <td>0.42</td>
+      <td>453</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37574</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.20</td>
+      <td>52.54</td>
+      <td>0.34</td>
+      <td>118</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98462" target="_blank" rel="noopener noreferrer"><img src="img/Giantfall.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Giantfall.html" target="_blank" rel="noopener noreferrer">Giantfall</a></td>
+      <td>6.29</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9434</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.70</td>
+      <td>52.83</td>
+      <td>0.13</td>
+      <td>265</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22566</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.20</td>
+      <td>52.16</td>
+      <td>-0.04</td>
+      <td>232</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98404" target="_blank" rel="noopener noreferrer"><img src="img/Auntie's_Sentence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Auntie's Sentence.html" target="_blank" rel="noopener noreferrer">Auntie's Sentence</a></td>
+      <td>8.46</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22030</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.90</td>
+      <td>53.79</td>
+      <td>-0.11</td>
+      <td>290</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td>6.16</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14794</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.50</td>
+      <td>52.32</td>
+      <td>-0.18</td>
+      <td>302</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98373" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Mystic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Mystic.html" target="_blank" rel="noopener noreferrer">Kulrath Mystic</a></td>
+      <td>10.03</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21762</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>50.95</td>
+      <td>50.72</td>
+      <td>-0.23</td>
+      <td>209</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98401" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Distracter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Distracter.html" target="_blank" rel="noopener noreferrer">Wanderwine Distracter</a></td>
+      <td>10.93</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59014</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>56.40</td>
+      <td>56.13</td>
+      <td>-0.27</td>
+      <td>310</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4074</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.10</td>
+      <td>52.76</td>
+      <td>-0.34</td>
+      <td>127</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20690</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.50</td>
+      <td>52.83</td>
+      <td>-0.67</td>
+      <td>812</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20422</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.75</td>
+      <td>52.92</td>
+      <td>-0.83</td>
+      <td>359</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98396" target="_blank" rel="noopener noreferrer"><img src="img/Tanufel_Rimespeaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tanufel Rimespeaker.html" target="_blank" rel="noopener noreferrer">Tanufel Rimespeaker</a></td>
+      <td>4.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11846</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.05</td>
+      <td>52.19</td>
+      <td>-0.86</td>
+      <td>1071</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43202</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.85</td>
+      <td>51.86</td>
+      <td>-0.99</td>
+      <td>295</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8898</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.35</td>
+      <td>51.22</td>
+      <td>-1.13</td>
+      <td>246</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62498</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.05</td>
+      <td>52.82</td>
+      <td>-1.23</td>
+      <td>602</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63570</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.00</td>
+      <td>50.71</td>
+      <td>-1.29</td>
+      <td>282</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9702</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.95</td>
+      <td>50.66</td>
+      <td>-1.29</td>
+      <td>152</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41058</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.90</td>
+      <td>52.55</td>
+      <td>-1.35</td>
+      <td>137</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98475" target="_blank" rel="noopener noreferrer"><img src="img/Sear.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sear.html" target="_blank" rel="noopener noreferrer">Sear</a></td>
+      <td>3.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47490</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.55</td>
+      <td>51.05</td>
+      <td>-1.50</td>
+      <td>143</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69734</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.25</td>
+      <td>49.64</td>
+      <td>-1.61</td>
+      <td>139</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28730</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.40</td>
+      <td>52.68</td>
+      <td>-1.72</td>
+      <td>112</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98428" target="_blank" rel="noopener noreferrer"><img src="img/Iron-Shield_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Iron-Shield Elf.html" target="_blank" rel="noopener noreferrer">Iron-Shield Elf</a></td>
+      <td>4.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65446</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.30</td>
+      <td>50.39</td>
+      <td>-1.91</td>
+      <td>127</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98567" target="_blank" rel="noopener noreferrer"><img src="img/Tam,_Mindful_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tam, Mindful First-Year.html" target="_blank" rel="noopener noreferrer">Tam, Mindful First-Year</a></td>
+      <td>2.21</td>
+      <td>UG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>62230</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.65</td>
+      <td>53.67</td>
+      <td>-1.98</td>
+      <td>177</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98555" target="_blank" rel="noopener noreferrer"><img src="img/Maralen,_Fae_Ascendant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Maralen, Fae Ascendant.html" target="_blank" rel="noopener noreferrer">Maralen, Fae Ascendant</a></td>
+      <td>2.65</td>
+      <td>UBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10774</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.35</td>
+      <td>50.93</td>
+      <td>-2.42</td>
+      <td>322</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36502</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.75</td>
+      <td>50.31</td>
+      <td>-2.44</td>
+      <td>318</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6486</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.50</td>
+      <td>50.00</td>
+      <td>-2.50</td>
+      <td>168</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98342" target="_blank" rel="noopener noreferrer"><img src="img/Meanders_Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Meanders Guide.html" target="_blank" rel="noopener noreferrer">Meanders Guide</a></td>
+      <td>5.85</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17742</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.05</td>
+      <td>48.46</td>
+      <td>-2.59</td>
+      <td>518</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98385" target="_blank" rel="noopener noreferrer"><img src="img/Run_Away_Together.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Run Away Together.html" target="_blank" rel="noopener noreferrer">Run Away Together</a></td>
+      <td>10.46</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41326</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.60</td>
+      <td>50.00</td>
+      <td>-2.60</td>
+      <td>114</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98476" target="_blank" rel="noopener noreferrer"><img src="img/Sizzling_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sizzling Changeling.html" target="_blank" rel="noopener noreferrer">Sizzling Changeling</a></td>
+      <td>5.25</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16938</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.70</td>
+      <td>49.07</td>
+      <td>-2.63</td>
+      <td>216</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98382" target="_blank" rel="noopener noreferrer"><img src="img/Rime_Chill.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rime Chill.html" target="_blank" rel="noopener noreferrer">Rime Chill</a></td>
+      <td>8.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19350</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.45</td>
+      <td>49.76</td>
+      <td>-2.69</td>
+      <td>613</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64374</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.85</td>
+      <td>53.03</td>
+      <td>-2.82</td>
+      <td>132</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98563" target="_blank" rel="noopener noreferrer"><img src="img/Sanar,_Innovative_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sanar, Innovative First-Year.html" target="_blank" rel="noopener noreferrer">Sanar, Innovative First-Year</a></td>
+      <td>2.10</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18278</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.60</td>
+      <td>52.71</td>
+      <td>-2.89</td>
+      <td>332</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31678</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.60</td>
+      <td>49.57</td>
+      <td>-3.03</td>
+      <td>115</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98439" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade's_Malice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade's Malice.html" target="_blank" rel="noopener noreferrer">Scarblade's Malice</a></td>
+      <td>9.53</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7290</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.05</td>
+      <td>50.00</td>
+      <td>-3.05</td>
+      <td>102</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34894</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.30</td>
+      <td>49.86</td>
+      <td>-3.44</td>
+      <td>363</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13990</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.45</td>
+      <td>50.00</td>
+      <td>-3.45</td>
+      <td>470</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21226</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.40</td>
+      <td>49.86</td>
+      <td>-3.54</td>
+      <td>1047</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37306</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.75</td>
+      <td>50.20</td>
+      <td>-3.55</td>
+      <td>247</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37038</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.90</td>
+      <td>50.88</td>
+      <td>-4.02</td>
+      <td>171</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19082</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.85</td>
+      <td>48.81</td>
+      <td>-4.04</td>
+      <td>506</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16670</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.75</td>
+      <td>48.36</td>
+      <td>-4.39</td>
+      <td>366</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98381" target="_blank" rel="noopener noreferrer"><img src="img/Pestered_Wellguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pestered Wellguard.html" target="_blank" rel="noopener noreferrer">Pestered Wellguard</a></td>
+      <td>4.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16402</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.55</td>
+      <td>49.04</td>
+      <td>-4.51</td>
+      <td>418</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98380" target="_blank" rel="noopener noreferrer"><img src="img/Omni-Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Omni-Changeling.html" target="_blank" rel="noopener noreferrer">Omni-Changeling</a></td>
+      <td>4.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14258</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.15</td>
+      <td>46.77</td>
+      <td>-5.38</td>
+      <td>124</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98371" target="_blank" rel="noopener noreferrer"><img src="img/Harmonized_Crescendo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Harmonized Crescendo.html" target="_blank" rel="noopener noreferrer">Harmonized Crescendo</a></td>
+      <td>4.79</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10506</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.20</td>
+      <td>47.65</td>
+      <td>-5.55</td>
+      <td>277</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35966</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.90</td>
+      <td>46.20</td>
+      <td>-5.70</td>
+      <td>184</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60622</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>51.65</td>
+      <td>45.87</td>
+      <td>-5.78</td>
+      <td>109</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98549" target="_blank" rel="noopener noreferrer"><img src="img/Glister_Bairn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glister Bairn.html" target="_blank" rel="noopener noreferrer">Glister Bairn</a></td>
+      <td>7.02</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60086</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.15</td>
+      <td>47.27</td>
+      <td>-5.88</td>
+      <td>366</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68662</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>54.75</td>
+      <td>48.76</td>
+      <td>-5.99</td>
+      <td>121</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>322</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.10</td>
+      <td>46.03</td>
+      <td>-7.07</td>
+      <td>126</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60354</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.40</td>
+      <td>44.85</td>
+      <td>-7.55</td>
+      <td>136</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18814</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>49.90</td>
+      <td>42.34</td>
+      <td>-7.56</td>
+      <td>111</td>
+      <td>48.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td>10.12</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33018</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>55.70</td>
+      <td>47.37</td>
+      <td>-8.33</td>
+      <td>114</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98444" target="_blank" rel="noopener noreferrer"><img src="img/Ashling,_Rekindled.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling, Rekindled.html" target="_blank" rel="noopener noreferrer">Ashling, Rekindled</a></td>
+      <td>3.04</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>36770</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>52.10</td>
+      <td>43.43</td>
+      <td>-8.67</td>
+      <td>198</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41862</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>8.53</td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>51.1</td>
+      <td>53.05</td>
+      <td>44.25</td>
+      <td>-8.80</td>
+      <td>113</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98478" target="_blank" rel="noopener noreferrer"><img src="img/Soulbright_Seeker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soulbright Seeker.html" target="_blank" rel="noopener noreferrer">Soulbright Seeker</a></td>
+      <td>7.00</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

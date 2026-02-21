@@ -1,0 +1,796 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>169</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.75</td>
+      <td>60.99</td>
+      <td>7.24</td>
+      <td>141</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54305</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>52.95</td>
+      <td>58.77</td>
+      <td>5.82</td>
+      <td>114</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48677</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.10</td>
+      <td>58.86</td>
+      <td>3.76</td>
+      <td>175</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98503" target="_blank" rel="noopener noreferrer"><img src="img/Midnight_Tilling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Midnight Tilling.html" target="_blank" rel="noopener noreferrer">Midnight Tilling</a></td>
+      <td>9.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43853</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.95</td>
+      <td>58.39</td>
+      <td>2.44</td>
+      <td>286</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48945</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.25</td>
+      <td>57.47</td>
+      <td>2.22</td>
+      <td>174</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51089</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.10</td>
+      <td>57.21</td>
+      <td>2.11</td>
+      <td>215</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70653</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.15</td>
+      <td>55.81</td>
+      <td>1.66</td>
+      <td>172</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47337</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.55</td>
+      <td>55.83</td>
+      <td>1.28</td>
+      <td>120</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98498" target="_blank" rel="noopener noreferrer"><img src="img/Gilt-Leaf's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gilt-Leaf's Embrace.html" target="_blank" rel="noopener noreferrer">Gilt-Leaf's Embrace</a></td>
+      <td>9.68</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46533</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.45</td>
+      <td>55.24</td>
+      <td>0.79</td>
+      <td>210</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98495" target="_blank" rel="noopener noreferrer"><img src="img/Dawn's_Light_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn's Light Archer.html" target="_blank" rel="noopener noreferrer">Dawn's Light Archer</a></td>
+      <td>8.47</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46801</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.00</td>
+      <td>55.65</td>
+      <td>0.65</td>
+      <td>115</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98496" target="_blank" rel="noopener noreferrer"><img src="img/Dundoolin_Weaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dundoolin Weaver.html" target="_blank" rel="noopener noreferrer">Dundoolin Weaver</a></td>
+      <td>4.19</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63685</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.40</td>
+      <td>53.97</td>
+      <td>0.57</td>
+      <td>126</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47605</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.95</td>
+      <td>54.49</td>
+      <td>0.54</td>
+      <td>178</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26433</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.90</td>
+      <td>56.40</td>
+      <td>0.50</td>
+      <td>250</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98418" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Eulogist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Eulogist.html" target="_blank" rel="noopener noreferrer">Dawnhand Eulogist</a></td>
+      <td>7.13</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50017</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.20</td>
+      <td>56.67</td>
+      <td>0.47</td>
+      <td>120</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98508" target="_blank" rel="noopener noreferrer"><img src="img/Pitiless_Fists.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pitiless Fists.html" target="_blank" rel="noopener noreferrer">Pitiless Fists</a></td>
+      <td>4.26</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48141</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.80</td>
+      <td>56.20</td>
+      <td>0.40</td>
+      <td>121</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98501" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Dignitary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Dignitary.html" target="_blank" rel="noopener noreferrer">Lys Alana Dignitary</a></td>
+      <td>4.88</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52429</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.85</td>
+      <td>53.85</td>
+      <td>0.00</td>
+      <td>143</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98517" target="_blank" rel="noopener noreferrer"><img src="img/Surly_Farrier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Surly Farrier.html" target="_blank" rel="noopener noreferrer">Surly Farrier</a></td>
+      <td>8.64</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25093</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.00</td>
+      <td>54.95</td>
+      <td>-0.05</td>
+      <td>182</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49481</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>57.25</td>
+      <td>57.02</td>
+      <td>-0.23</td>
+      <td>114</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98506" target="_blank" rel="noopener noreferrer"><img src="img/Morcant's_Eyes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morcant's Eyes.html" target="_blank" rel="noopener noreferrer">Morcant's Eyes</a></td>
+      <td>4.54</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67169</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.40</td>
+      <td>54.07</td>
+      <td>-0.33</td>
+      <td>172</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48409</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.40</td>
+      <td>55.00</td>
+      <td>-0.40</td>
+      <td>280</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45461</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.90</td>
+      <td>53.38</td>
+      <td>-0.52</td>
+      <td>1302</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td>4.81</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>28845</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.80</td>
+      <td>55.24</td>
+      <td>-0.56</td>
+      <td>105</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98428" target="_blank" rel="noopener noreferrer"><img src="img/Iron-Shield_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Iron-Shield Elf.html" target="_blank" rel="noopener noreferrer">Iron-Shield Elf</a></td>
+      <td>4.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4457</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.05</td>
+      <td>53.47</td>
+      <td>-0.58</td>
+      <td>101</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98334" target="_blank" rel="noopener noreferrer"><img src="img/Gallant_Fowlknight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gallant Fowlknight.html" target="_blank" rel="noopener noreferrer">Gallant Fowlknight</a></td>
+      <td>9.18</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49213</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.35</td>
+      <td>54.76</td>
+      <td>-1.59</td>
+      <td>126</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98505" target="_blank" rel="noopener noreferrer"><img src="img/Moon-Vigil_Adherents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moon-Vigil Adherents.html" target="_blank" rel="noopener noreferrer">Moon-Vigil Adherents</a></td>
+      <td>3.60</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46265</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.55</td>
+      <td>52.67</td>
+      <td>-1.88</td>
+      <td>131</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98494" target="_blank" rel="noopener noreferrer"><img src="img/Crossroads_Watcher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Crossroads Watcher.html" target="_blank" rel="noopener noreferrer">Crossroads Watcher</a></td>
+      <td>8.17</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65025</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.30</td>
+      <td>51.19</td>
+      <td>-2.11</td>
+      <td>168</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98565" target="_blank" rel="noopener noreferrer"><img src="img/Stoic_Grove-Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stoic Grove-Guide.html" target="_blank" rel="noopener noreferrer">Stoic Grove-Guide</a></td>
+      <td>8.05</td>
+      <td>BG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56449</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>52.45</td>
+      <td>50.00</td>
+      <td>-2.45</td>
+      <td>102</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23753</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.65</td>
+      <td>50.28</td>
+      <td>-4.37</td>
+      <td>177</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31525</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.70</td>
+      <td>50.88</td>
+      <td>-4.82</td>
+      <td>228</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98438" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade_Scout.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade Scout.html" target="_blank" rel="noopener noreferrer">Scarblade Scout</a></td>
+      <td>6.65</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62881</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.15</td>
+      <td>48.04</td>
+      <td>-5.11</td>
+      <td>102</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10353</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.45</td>
+      <td>49.04</td>
+      <td>-5.41</td>
+      <td>104</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58325</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>58.45</td>
+      <td>53.04</td>
+      <td>-5.41</td>
+      <td>115</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98540" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Elf.html" target="_blank" rel="noopener noreferrer">Eclipsed Elf</a></td>
+      <td>3.80</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25629</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.65</td>
+      <td>50.00</td>
+      <td>-5.65</td>
+      <td>128</td>
+      <td>57.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98415" target="_blank" rel="noopener noreferrer"><img src="img/Creakwood_Safewright.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Creakwood Safewright.html" target="_blank" rel="noopener noreferrer">Creakwood Safewright</a></td>
+      <td>4.36</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>29113</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.00</td>
+      <td>47.33</td>
+      <td>-5.67</td>
+      <td>131</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98429" target="_blank" rel="noopener noreferrer"><img src="img/Moonglove_Extractor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonglove Extractor.html" target="_blank" rel="noopener noreferrer">Moonglove Extractor</a></td>
+      <td>9.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60469</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.80</td>
+      <td>45.81</td>
+      <td>-7.99</td>
+      <td>179</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54037</th>
+      <td>mythic</td>
+      <td>G</td>
+      <td>4.81</td>
+      <td><a href=".//Celestial Reunion.html" target="_blank" rel="noopener noreferrer">Celestial Reunion</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98491" target="_blank" rel="noopener noreferrer"><img src="img/Celestial_Reunion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.05</td>
+      <td>47.75</td>
+      <td>-8.30</td>
+      <td>111</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98524" target="_blank" rel="noopener noreferrer"><img src="img/Virulent_Emissary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Virulent Emissary.html" target="_blank" rel="noopener noreferrer">Virulent Emissary</a></td>
+      <td>3.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

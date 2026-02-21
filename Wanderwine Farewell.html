@@ -1,0 +1,2772 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>9194</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.10</td>
+      <td>67.96</td>
+      <td>9.86</td>
+      <td>387</td>
+      <td>59.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98352" target="_blank" rel="noopener noreferrer"><img src="img/Slumbering_Walker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Slumbering Walker.html" target="_blank" rel="noopener noreferrer">Slumbering Walker</a></td>
+      <td>2.16</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>5174</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>60.50</td>
+      <td>69.41</td>
+      <td>8.91</td>
+      <td>425</td>
+      <td>64.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98337" target="_blank" rel="noopener noreferrer"><img src="img/Kinbinding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinbinding.html" target="_blank" rel="noopener noreferrer">Kinbinding</a></td>
+      <td>1.84</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>68690</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.55</td>
+      <td>65.56</td>
+      <td>8.01</td>
+      <td>630</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67618</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.40</td>
+      <td>67.31</td>
+      <td>7.91</td>
+      <td>156</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98575" target="_blank" rel="noopener noreferrer"><img src="img/Chronicle_of_Victory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chronicle of Victory.html" target="_blank" rel="noopener noreferrer">Chronicle of Victory</a></td>
+      <td>1.21</td>
+      <td></td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>9998</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.50</td>
+      <td>64.23</td>
+      <td>6.73</td>
+      <td>123</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98355" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Imbuer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Imbuer.html" target="_blank" rel="noopener noreferrer">Thoughtweft Imbuer</a></td>
+      <td>4.83</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57702</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.45</td>
+      <td>60.17</td>
+      <td>6.72</td>
+      <td>118</td>
+      <td>50.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98538" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Harvest.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Harvest.html" target="_blank" rel="noopener noreferrer">Dream Harvest</a></td>
+      <td>5.44</td>
+      <td>UB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>5710</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.85</td>
+      <td>63.95</td>
+      <td>6.10</td>
+      <td>380</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98339" target="_blank" rel="noopener noreferrer"><img src="img/Kinscaer_Sentry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinscaer Sentry.html" target="_blank" rel="noopener noreferrer">Kinscaer Sentry</a></td>
+      <td>2.39</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>57166</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.50</td>
+      <td>62.54</td>
+      <td>6.04</td>
+      <td>929</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98536" target="_blank" rel="noopener noreferrer"><img src="img/Deepway_Navigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepway Navigator.html" target="_blank" rel="noopener noreferrer">Deepway Navigator</a></td>
+      <td>3.92</td>
+      <td>WU</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>60650</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.45</td>
+      <td>60.10</td>
+      <td>5.65</td>
+      <td>203</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98549" target="_blank" rel="noopener noreferrer"><img src="img/Glister_Bairn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glister Bairn.html" target="_blank" rel="noopener noreferrer">Glister Bairn</a></td>
+      <td>7.02</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4370</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.45</td>
+      <td>61.05</td>
+      <td>5.60</td>
+      <td>172</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98334" target="_blank" rel="noopener noreferrer"><img src="img/Gallant_Fowlknight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gallant Fowlknight.html" target="_blank" rel="noopener noreferrer">Gallant Fowlknight</a></td>
+      <td>9.18</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64402</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.65</td>
+      <td>64.25</td>
+      <td>5.60</td>
+      <td>372</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98563" target="_blank" rel="noopener noreferrer"><img src="img/Sanar,_Innovative_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sanar, Innovative First-Year.html" target="_blank" rel="noopener noreferrer">Sanar, Innovative First-Year</a></td>
+      <td>2.10</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>59042</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.20</td>
+      <td>64.55</td>
+      <td>5.35</td>
+      <td>2643</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12142</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.40</td>
+      <td>64.68</td>
+      <td>5.28</td>
+      <td>1025</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98363" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Shoal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Shoal.html" target="_blank" rel="noopener noreferrer">Champions of the Shoal</a></td>
+      <td>2.80</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>3298</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.90</td>
+      <td>64.06</td>
+      <td>5.16</td>
+      <td>192</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98329" target="_blank" rel="noopener noreferrer"><img src="img/Eirdu,_Carrier_of_Dawn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eirdu, Carrier of Dawn.html" target="_blank" rel="noopener noreferrer">Eirdu, Carrier of Dawn</a></td>
+      <td>1.49</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>59846</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>60.15</td>
+      <td>64.92</td>
+      <td>4.77</td>
+      <td>248</td>
+      <td>63.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98546" target="_blank" rel="noopener noreferrer"><img src="img/Figure_of_Fable.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Figure of Fable.html" target="_blank" rel="noopener noreferrer">Figure of Fable</a></td>
+      <td>1.61</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18306</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.40</td>
+      <td>63.11</td>
+      <td>4.71</td>
+      <td>2543</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3030</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.95</td>
+      <td>64.56</td>
+      <td>4.61</td>
+      <td>237</td>
+      <td>63.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98328" target="_blank" rel="noopener noreferrer"><img src="img/Curious_Colossus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Curious Colossus.html" target="_blank" rel="noopener noreferrer">Curious Colossus</a></td>
+      <td>1.82</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>20182</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.65</td>
+      <td>63.04</td>
+      <td>4.39</td>
+      <td>882</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98394" target="_blank" rel="noopener noreferrer"><img src="img/Sygg,_Wanderwine_Wisdom.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg, Wanderwine Wisdom.html" target="_blank" rel="noopener noreferrer">Sygg, Wanderwine Wisdom</a></td>
+      <td>2.38</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>56898</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.90</td>
+      <td>64.29</td>
+      <td>4.39</td>
+      <td>2582</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14286</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.95</td>
+      <td>59.20</td>
+      <td>4.25</td>
+      <td>451</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98371" target="_blank" rel="noopener noreferrer"><img src="img/Harmonized_Crescendo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Harmonized Crescendo.html" target="_blank" rel="noopener noreferrer">Harmonized Crescendo</a></td>
+      <td>4.79</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>20450</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.55</td>
+      <td>60.76</td>
+      <td>4.21</td>
+      <td>892</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98396" target="_blank" rel="noopener noreferrer"><img src="img/Tanufel_Rimespeaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tanufel Rimespeaker.html" target="_blank" rel="noopener noreferrer">Tanufel Rimespeaker</a></td>
+      <td>4.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11606</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.75</td>
+      <td>58.89</td>
+      <td>4.14</td>
+      <td>664</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98361" target="_blank" rel="noopener noreferrer"><img src="img/Aquitect's_Defenses.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aquitect's Defenses.html" target="_blank" rel="noopener noreferrer">Aquitect's Defenses</a></td>
+      <td>10.44</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65206</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.70</td>
+      <td>61.78</td>
+      <td>4.08</td>
+      <td>845</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98566" target="_blank" rel="noopener noreferrer"><img src="img/Sygg's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg's Command.html" target="_blank" rel="noopener noreferrer">Sygg's Command</a></td>
+      <td>3.52</td>
+      <td>WU</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>12410</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.95</td>
+      <td>63.01</td>
+      <td>4.06</td>
+      <td>838</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98364" target="_blank" rel="noopener noreferrer"><img src="img/Disruptor_of_Currents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Disruptor of Currents.html" target="_blank" rel="noopener noreferrer">Disruptor of Currents</a></td>
+      <td>2.50</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>2494</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.60</td>
+      <td>60.13</td>
+      <td>3.53</td>
+      <td>454</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98326" target="_blank" rel="noopener noreferrer"><img src="img/Clachan_Festival.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Clachan Festival.html" target="_blank" rel="noopener noreferrer">Clachan Festival</a></td>
+      <td>4.64</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62526</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.85</td>
+      <td>60.27</td>
+      <td>3.42</td>
+      <td>4543</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18574</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.80</td>
+      <td>59.18</td>
+      <td>3.38</td>
+      <td>3425</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17502</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.40</td>
+      <td>61.59</td>
+      <td>3.19</td>
+      <td>1562</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3566</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.55</td>
+      <td>59.72</td>
+      <td>3.17</td>
+      <td>1641</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67886</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.20</td>
+      <td>58.27</td>
+      <td>3.07</td>
+      <td>139</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98576" target="_blank" rel="noopener noreferrer"><img src="img/Dawn-Blessed_Pennant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn-Blessed Pennant.html" target="_blank" rel="noopener noreferrer">Dawn-Blessed Pennant</a></td>
+      <td>7.30</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70298</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.15</td>
+      <td>58.19</td>
+      <td>3.04</td>
+      <td>232</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98585" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Realms.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Realms.html" target="_blank" rel="noopener noreferrer">Eclipsed Realms</a></td>
+      <td>7.94</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12678</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.35</td>
+      <td>61.25</td>
+      <td>2.90</td>
+      <td>578</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td>2.54</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>14018</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.25</td>
+      <td>59.01</td>
+      <td>2.76</td>
+      <td>3635</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69494</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.25</td>
+      <td>55.97</td>
+      <td>2.72</td>
+      <td>268</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98582" target="_blank" rel="noopener noreferrer"><img src="img/Springleaf_Drum.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Springleaf Drum.html" target="_blank" rel="noopener noreferrer">Springleaf Drum</a></td>
+      <td>9.35</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10802</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.15</td>
+      <td>58.80</td>
+      <td>2.65</td>
+      <td>3646</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67350</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.75</td>
+      <td>61.27</td>
+      <td>2.52</td>
+      <td>173</td>
+      <td>60.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98574" target="_blank" rel="noopener noreferrer"><img src="img/Wistfulness.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wistfulness.html" target="_blank" rel="noopener noreferrer">Wistfulness</a></td>
+      <td>1.66</td>
+      <td>UG</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>1690</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.85</td>
+      <td>61.36</td>
+      <td>2.51</td>
+      <td>220</td>
+      <td>61.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98322" target="_blank" rel="noopener noreferrer"><img src="img/Brigid,_Clachan's_Heart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brigid, Clachan's Heart.html" target="_blank" rel="noopener noreferrer">Brigid, Clachan's Heart</a></td>
+      <td>2.33</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10266</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.85</td>
+      <td>58.30</td>
+      <td>2.45</td>
+      <td>1000</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21522</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.55</td>
+      <td>58.97</td>
+      <td>2.42</td>
+      <td>1165</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98400" target="_blank" rel="noopener noreferrer"><img src="img/Unwelcome_Sprite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unwelcome Sprite.html" target="_blank" rel="noopener noreferrer">Unwelcome Sprite</a></td>
+      <td>5.55</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12946</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.70</td>
+      <td>59.03</td>
+      <td>2.33</td>
+      <td>1423</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98366" target="_blank" rel="noopener noreferrer"><img src="img/Glamer_Gifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamer Gifter.html" target="_blank" rel="noopener noreferrer">Glamer Gifter</a></td>
+      <td>4.81</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33850</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.10</td>
+      <td>58.27</td>
+      <td>2.17</td>
+      <td>127</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98448" target="_blank" rel="noopener noreferrer"><img src="img/Boulder_Dash.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boulder Dash.html" target="_blank" rel="noopener noreferrer">Boulder Dash</a></td>
+      <td>4.86</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21254</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.20</td>
+      <td>58.36</td>
+      <td>2.16</td>
+      <td>3348</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54754</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>61.45</td>
+      <td>63.60</td>
+      <td>2.15</td>
+      <td>250</td>
+      <td>66.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98527" target="_blank" rel="noopener noreferrer"><img src="img/Ashling's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling's Command.html" target="_blank" rel="noopener noreferrer">Ashling's Command</a></td>
+      <td>2.49</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>16430</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.35</td>
+      <td>58.50</td>
+      <td>2.15</td>
+      <td>1458</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98380" target="_blank" rel="noopener noreferrer"><img src="img/Omni-Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Omni-Changeling.html" target="_blank" rel="noopener noreferrer">Omni-Changeling</a></td>
+      <td>4.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7854</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.55</td>
+      <td>59.64</td>
+      <td>2.09</td>
+      <td>1172</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13750</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.95</td>
+      <td>60.00</td>
+      <td>2.05</td>
+      <td>225</td>
+      <td>59.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98369" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra's_Answer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra's Answer.html" target="_blank" rel="noopener noreferrer">Glen Elendra's Answer</a></td>
+      <td>4.59</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>6782</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.05</td>
+      <td>58.06</td>
+      <td>2.01</td>
+      <td>589</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11070</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.05</td>
+      <td>60.03</td>
+      <td>1.98</td>
+      <td>1884</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8390</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.70</td>
+      <td>56.57</td>
+      <td>1.87</td>
+      <td>297</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98349" target="_blank" rel="noopener noreferrer"><img src="img/Rhys,_the_Evermore.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rhys, the Evermore.html" target="_blank" rel="noopener noreferrer">Rhys, the Evermore</a></td>
+      <td>2.83</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10534</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.00</td>
+      <td>57.86</td>
+      <td>1.86</td>
+      <td>2997</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70566</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.55</td>
+      <td>57.18</td>
+      <td>1.63</td>
+      <td>1511</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18038</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.55</td>
+      <td>59.14</td>
+      <td>1.59</td>
+      <td>935</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8926</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.15</td>
+      <td>56.71</td>
+      <td>1.56</td>
+      <td>1804</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15358</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.00</td>
+      <td>57.56</td>
+      <td>1.56</td>
+      <td>1091</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98375" target="_blank" rel="noopener noreferrer"><img src="img/Lofty_Dreams.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lofty Dreams.html" target="_blank" rel="noopener noreferrer">Lofty Dreams</a></td>
+      <td>6.74</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61454</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.00</td>
+      <td>56.56</td>
+      <td>1.56</td>
+      <td>221</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20718</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.30</td>
+      <td>57.75</td>
+      <td>1.45</td>
+      <td>3082</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61722</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.80</td>
+      <td>56.20</td>
+      <td>1.40</td>
+      <td>242</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98553" target="_blank" rel="noopener noreferrer"><img src="img/Kirol,_Attentive_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirol, Attentive First-Year.html" target="_blank" rel="noopener noreferrer">Kirol, Attentive First-Year</a></td>
+      <td>3.33</td>
+      <td>WR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>15090</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.35</td>
+      <td>60.68</td>
+      <td>1.33</td>
+      <td>295</td>
+      <td>62.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98374" target="_blank" rel="noopener noreferrer"><img src="img/Loch_Mare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Loch Mare.html" target="_blank" rel="noopener noreferrer">Loch Mare</a></td>
+      <td>1.77</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>4102</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.90</td>
+      <td>57.23</td>
+      <td>1.33</td>
+      <td>940</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7586</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.95</td>
+      <td>58.26</td>
+      <td>1.31</td>
+      <td>1186</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>82</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.15</td>
+      <td>56.45</td>
+      <td>1.30</td>
+      <td>1031</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>1958</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.85</td>
+      <td>56.13</td>
+      <td>1.28</td>
+      <td>424</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98324" target="_blank" rel="noopener noreferrer"><img src="img/Burdened_Stoneback.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burdened Stoneback.html" target="_blank" rel="noopener noreferrer">Burdened Stoneback</a></td>
+      <td>5.89</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9462</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.50</td>
+      <td>56.54</td>
+      <td>1.04</td>
+      <td>2078</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41086</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.70</td>
+      <td>57.58</td>
+      <td>0.88</td>
+      <td>165</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98475" target="_blank" rel="noopener noreferrer"><img src="img/Sear.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sear.html" target="_blank" rel="noopener noreferrer">Sear</a></td>
+      <td>3.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15626</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.20</td>
+      <td>57.02</td>
+      <td>0.82</td>
+      <td>228</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98376" target="_blank" rel="noopener noreferrer"><img src="img/Mirrorform.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mirrorform.html" target="_blank" rel="noopener noreferrer">Mirrorform</a></td>
+      <td>3.53</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>59578</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.65</td>
+      <td>54.43</td>
+      <td>0.78</td>
+      <td>970</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>1154</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.40</td>
+      <td>54.15</td>
+      <td>0.75</td>
+      <td>205</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98320" target="_blank" rel="noopener noreferrer"><img src="img/Appeal_to_Eirdu.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Appeal to Eirdu.html" target="_blank" rel="noopener noreferrer">Appeal to Eirdu</a></td>
+      <td>11.25</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62794</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.55</td>
+      <td>55.18</td>
+      <td>0.63</td>
+      <td>1631</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47518</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.35</td>
+      <td>55.97</td>
+      <td>0.62</td>
+      <td>134</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13214</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.95</td>
+      <td>55.56</td>
+      <td>0.61</td>
+      <td>1017</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98367" target="_blank" rel="noopener noreferrer"><img src="img/Glamermite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamermite.html" target="_blank" rel="noopener noreferrer">Glamermite</a></td>
+      <td>9.45</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68154</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.75</td>
+      <td>54.32</td>
+      <td>0.57</td>
+      <td>162</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8122</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.10</td>
+      <td>54.64</td>
+      <td>0.54</td>
+      <td>194</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98348" target="_blank" rel="noopener noreferrer"><img src="img/Reluctant_Dounguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reluctant Dounguard.html" target="_blank" rel="noopener noreferrer">Reluctant Dounguard</a></td>
+      <td>9.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16698</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.55</td>
+      <td>56.00</td>
+      <td>0.45</td>
+      <td>1816</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98381" target="_blank" rel="noopener noreferrer"><img src="img/Pestered_Wellguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pestered Wellguard.html" target="_blank" rel="noopener noreferrer">Pestered Wellguard</a></td>
+      <td>4.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19646</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>60.35</td>
+      <td>60.75</td>
+      <td>0.40</td>
+      <td>186</td>
+      <td>64.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98392" target="_blank" rel="noopener noreferrer"><img src="img/Sunderflock.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sunderflock.html" target="_blank" rel="noopener noreferrer">Sunderflock</a></td>
+      <td>2.59</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>350</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.90</td>
+      <td>56.25</td>
+      <td>0.35</td>
+      <td>464</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22058</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.70</td>
+      <td>57.02</td>
+      <td>0.32</td>
+      <td>12638</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td>6.16</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35994</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.70</td>
+      <td>55.02</td>
+      <td>0.32</td>
+      <td>209</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13482</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.45</td>
+      <td>56.73</td>
+      <td>0.28</td>
+      <td>520</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98368" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra_Guardian.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra Guardian.html" target="_blank" rel="noopener noreferrer">Glen Elendra Guardian</a></td>
+      <td>2.56</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>11874</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.85</td>
+      <td>56.05</td>
+      <td>0.20</td>
+      <td>3058</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70834</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.70</td>
+      <td>54.82</td>
+      <td>0.12</td>
+      <td>467</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98587" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td>5.30</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>22326</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.05</td>
+      <td>55.12</td>
+      <td>0.07</td>
+      <td>762</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98403" target="_blank" rel="noopener noreferrer"><img src="img/Wild_Unraveling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wild Unraveling.html" target="_blank" rel="noopener noreferrer">Wild Unraveling</a></td>
+      <td>10.26</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6514</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.30</td>
+      <td>55.25</td>
+      <td>-0.05</td>
+      <td>1466</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98342" target="_blank" rel="noopener noreferrer"><img src="img/Meanders_Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Meanders Guide.html" target="_blank" rel="noopener noreferrer">Meanders Guide</a></td>
+      <td>5.85</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58506</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.30</td>
+      <td>58.23</td>
+      <td>-0.07</td>
+      <td>395</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14554</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.90</td>
+      <td>53.79</td>
+      <td>-0.11</td>
+      <td>290</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td>8.53</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4638</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.65</td>
+      <td>54.46</td>
+      <td>-0.19</td>
+      <td>426</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98335" target="_blank" rel="noopener noreferrer"><img src="img/Goldmeadow_Nomad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goldmeadow Nomad.html" target="_blank" rel="noopener noreferrer">Goldmeadow Nomad</a></td>
+      <td>9.50</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21790</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.75</td>
+      <td>53.41</td>
+      <td>-0.34</td>
+      <td>1056</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98401" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Distracter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Distracter.html" target="_blank" rel="noopener noreferrer">Wanderwine Distracter</a></td>
+      <td>10.93</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69762</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.05</td>
+      <td>53.52</td>
+      <td>-0.53</td>
+      <td>355</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60382</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.20</td>
+      <td>54.60</td>
+      <td>-0.60</td>
+      <td>174</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15894</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.95</td>
+      <td>55.27</td>
+      <td>-0.68</td>
+      <td>787</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98377" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_the_Mind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle the Mind.html" target="_blank" rel="noopener noreferrer">Noggle the Mind</a></td>
+      <td>5.76</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19914</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.70</td>
+      <td>55.00</td>
+      <td>-0.70</td>
+      <td>1100</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98393" target="_blank" rel="noopener noreferrer"><img src="img/Swat_Away.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Swat Away.html" target="_blank" rel="noopener noreferrer">Swat Away</a></td>
+      <td>6.33</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41354</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.40</td>
+      <td>54.63</td>
+      <td>-0.77</td>
+      <td>205</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98476" target="_blank" rel="noopener noreferrer"><img src="img/Sizzling_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sizzling Changeling.html" target="_blank" rel="noopener noreferrer">Sizzling Changeling</a></td>
+      <td>5.25</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63598</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.80</td>
+      <td>54.00</td>
+      <td>-0.80</td>
+      <td>963</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4906</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.65</td>
+      <td>53.73</td>
+      <td>-0.92</td>
+      <td>1180</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65474</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.10</td>
+      <td>54.18</td>
+      <td>-0.92</td>
+      <td>251</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98567" target="_blank" rel="noopener noreferrer"><img src="img/Tam,_Mindful_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tam, Mindful First-Year.html" target="_blank" rel="noopener noreferrer">Tam, Mindful First-Year</a></td>
+      <td>2.21</td>
+      <td>UG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>8658</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.70</td>
+      <td>53.74</td>
+      <td>-0.96</td>
+      <td>454</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98350" target="_blank" rel="noopener noreferrer"><img src="img/Riverguard's_Reflexes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Riverguard's Reflexes.html" target="_blank" rel="noopener noreferrer">Riverguard's Reflexes</a></td>
+      <td>10.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20986</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.90</td>
+      <td>53.80</td>
+      <td>-1.10</td>
+      <td>539</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98398" target="_blank" rel="noopener noreferrer"><img src="img/Thirst_for_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thirst for Identity.html" target="_blank" rel="noopener noreferrer">Thirst for Identity</a></td>
+      <td>7.92</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68422</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.25</td>
+      <td>54.09</td>
+      <td>-1.16</td>
+      <td>538</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6246</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.30</td>
+      <td>55.07</td>
+      <td>-1.23</td>
+      <td>2386</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7318</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.85</td>
+      <td>54.59</td>
+      <td>-1.26</td>
+      <td>632</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19110</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.65</td>
+      <td>54.34</td>
+      <td>-1.31</td>
+      <td>957</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43766</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.35</td>
+      <td>56.03</td>
+      <td>-1.32</td>
+      <td>116</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23666</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.05</td>
+      <td>54.69</td>
+      <td>-1.36</td>
+      <td>128</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38406</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.25</td>
+      <td>53.45</td>
+      <td>-1.80</td>
+      <td>116</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98465" target="_blank" rel="noopener noreferrer"><img src="img/Gristle_Glutton.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gristle Glutton.html" target="_blank" rel="noopener noreferrer">Gristle Glutton</a></td>
+      <td>8.69</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>618</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.20</td>
+      <td>55.37</td>
+      <td>-1.83</td>
+      <td>596</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98318" target="_blank" rel="noopener noreferrer"><img src="img/Adept_Watershaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adept Watershaper.html" target="_blank" rel="noopener noreferrer">Adept Watershaper</a></td>
+      <td>2.29</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18842</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>52.70</td>
+      <td>50.74</td>
+      <td>-1.96</td>
+      <td>203</td>
+      <td>48.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td>10.12</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9730</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.75</td>
+      <td>52.76</td>
+      <td>-1.99</td>
+      <td>1107</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37066</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.70</td>
+      <td>55.70</td>
+      <td>-2.00</td>
+      <td>237</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17770</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.85</td>
+      <td>51.74</td>
+      <td>-2.11</td>
+      <td>634</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98385" target="_blank" rel="noopener noreferrer"><img src="img/Run_Away_Together.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Run Away Together.html" target="_blank" rel="noopener noreferrer">Run Away Together</a></td>
+      <td>10.46</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36262</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.35</td>
+      <td>55.24</td>
+      <td>-2.11</td>
+      <td>248</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33046</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.50</td>
+      <td>56.29</td>
+      <td>-2.21</td>
+      <td>151</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98444" target="_blank" rel="noopener noreferrer"><img src="img/Ashling,_Rekindled.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling, Rekindled.html" target="_blank" rel="noopener noreferrer">Ashling, Rekindled</a></td>
+      <td>3.04</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>3834</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.00</td>
+      <td>52.76</td>
+      <td>-2.24</td>
+      <td>199</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98332" target="_blank" rel="noopener noreferrer"><img src="img/Evershrike's_Gift.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evershrike's Gift.html" target="_blank" rel="noopener noreferrer">Evershrike's Gift</a></td>
+      <td>8.18</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>886</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.70</td>
+      <td>56.33</td>
+      <td>-2.37</td>
+      <td>158</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98319" target="_blank" rel="noopener noreferrer"><img src="img/Ajani,_Outland_Chaperone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ajani, Outland Chaperone.html" target="_blank" rel="noopener noreferrer">Ajani, Outland Chaperone</a></td>
+      <td>1.53</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>14822</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.30</td>
+      <td>52.91</td>
+      <td>-2.39</td>
+      <td>361</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98373" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Mystic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Mystic.html" target="_blank" rel="noopener noreferrer">Kulrath Mystic</a></td>
+      <td>10.03</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56362</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.85</td>
+      <td>51.34</td>
+      <td>-2.51</td>
+      <td>524</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71370</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.75</td>
+      <td>52.10</td>
+      <td>-2.65</td>
+      <td>119</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98589" target="_blank" rel="noopener noreferrer"><img src="img/Steam_Vents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Steam Vents.html" target="_blank" rel="noopener noreferrer">Steam Vents</a></td>
+      <td>5.40</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>2762</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>53.15</td>
+      <td>50.31</td>
+      <td>-2.84</td>
+      <td>163</td>
+      <td>49.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98327" target="_blank" rel="noopener noreferrer"><img src="img/Crib_Swap.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Crib Swap.html" target="_blank" rel="noopener noreferrer">Crib Swap</a></td>
+      <td>8.34</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67082</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.80</td>
+      <td>52.59</td>
+      <td>-3.21</td>
+      <td>251</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5978</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.25</td>
+      <td>51.97</td>
+      <td>-3.28</td>
+      <td>152</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98340" target="_blank" rel="noopener noreferrer"><img src="img/Kithkeeper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kithkeeper.html" target="_blank" rel="noopener noreferrer">Kithkeeper</a></td>
+      <td>7.05</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56630</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.70</td>
+      <td>54.39</td>
+      <td>-3.31</td>
+      <td>171</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98534" target="_blank" rel="noopener noreferrer"><img src="img/Deceit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deceit.html" target="_blank" rel="noopener noreferrer">Deceit</a></td>
+      <td>1.77</td>
+      <td>UB</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>16162</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.70</td>
+      <td>53.16</td>
+      <td>-3.54</td>
+      <td>158</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98378" target="_blank" rel="noopener noreferrer"><img src="img/Oko,_Lorwyn_Liege.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oko, Lorwyn Liege.html" target="_blank" rel="noopener noreferrer">Oko, Lorwyn Liege</a></td>
+      <td>1.82</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>60114</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.95</td>
+      <td>52.36</td>
+      <td>-3.59</td>
+      <td>657</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37334</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.55</td>
+      <td>52.87</td>
+      <td>-3.68</td>
+      <td>348</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19378</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.25</td>
+      <td>51.32</td>
+      <td>-3.93</td>
+      <td>797</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43230</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.65</td>
+      <td>51.66</td>
+      <td>-3.99</td>
+      <td>362</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34922</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.10</td>
+      <td>52.08</td>
+      <td>-4.02</td>
+      <td>432</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7050</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.30</td>
+      <td>51.22</td>
+      <td>-4.08</td>
+      <td>123</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td>3.98</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>16966</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.50</td>
+      <td>50.42</td>
+      <td>-4.08</td>
+      <td>359</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98382" target="_blank" rel="noopener noreferrer"><img src="img/Rime_Chill.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rime Chill.html" target="_blank" rel="noopener noreferrer">Rime Chill</a></td>
+      <td>8.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39478</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.75</td>
+      <td>52.63</td>
+      <td>-4.12</td>
+      <td>418</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36798</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.90</td>
+      <td>50.64</td>
+      <td>-4.26</td>
+      <td>235</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11338</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.75</td>
+      <td>50.22</td>
+      <td>-4.53</td>
+      <td>229</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98360" target="_blank" rel="noopener noreferrer"><img src="img/Winnowing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Winnowing.html" target="_blank" rel="noopener noreferrer">Winnowing</a></td>
+      <td>5.04</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>35726</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>58.45</td>
+      <td>53.17</td>
+      <td>-5.28</td>
+      <td>126</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98455" target="_blank" rel="noopener noreferrer"><img src="img/End-Blaze_Epiphany.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//End-Blaze Epiphany.html" target="_blank" rel="noopener noreferrer">End-Blaze Epiphany</a></td>
+      <td>2.77</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64134</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.80</td>
+      <td>51.38</td>
+      <td>-5.42</td>
+      <td>290</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98562" target="_blank" rel="noopener noreferrer"><img src="img/Reaping_Willow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reaping Willow.html" target="_blank" rel="noopener noreferrer">Reaping Willow</a></td>
+      <td>3.91</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63330</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.00</td>
+      <td>51.49</td>
+      <td>-5.51</td>
+      <td>134</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66814</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>54.75</td>
+      <td>48.31</td>
+      <td>-6.44</td>
+      <td>207</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98572" target="_blank" rel="noopener noreferrer"><img src="img/Voracious_Tome-Skimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Voracious Tome-Skimmer.html" target="_blank" rel="noopener noreferrer">Voracious Tome-Skimmer</a></td>
+      <td>7.62</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36530</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.55</td>
+      <td>48.45</td>
+      <td>-7.10</td>
+      <td>322</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41890</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>55.85</td>
+      <td>47.62</td>
+      <td>-8.23</td>
+      <td>147</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98478" target="_blank" rel="noopener noreferrer"><img src="img/Soulbright_Seeker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soulbright Seeker.html" target="_blank" rel="noopener noreferrer">Soulbright Seeker</a></td>
+      <td>7.00</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54486</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>57.65</td>
+      <td>49.22</td>
+      <td>-8.43</td>
+      <td>256</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98526" target="_blank" rel="noopener noreferrer"><img src="img/Abigale,_Eloquent_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Abigale, Eloquent First-Year.html" target="_blank" rel="noopener noreferrer">Abigale, Eloquent First-Year</a></td>
+      <td>1.73</td>
+      <td>WB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>66278</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.95</td>
+      <td>48.51</td>
+      <td>-8.44</td>
+      <td>235</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58774</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>59.55</td>
+      <td>48.00</td>
+      <td>-11.55</td>
+      <td>125</td>
+      <td>62.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98542" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Kithkin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Kithkin.html" target="_blank" rel="noopener noreferrer">Eclipsed Kithkin</a></td>
+      <td>4.09</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25006</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>6.16</td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>56.7</td>
+      <td>56.40</td>
+      <td>43.81</td>
+      <td>-12.59</td>
+      <td>105</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

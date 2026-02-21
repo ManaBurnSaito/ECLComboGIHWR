@@ -1,0 +1,3285 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>41758</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.45</td>
+      <td>72.97</td>
+      <td>11.52</td>
+      <td>640</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98477" target="_blank" rel="noopener noreferrer"><img src="img/Soul_Immolation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soul Immolation.html" target="_blank" rel="noopener noreferrer">Soul Immolation</a></td>
+      <td>2.33</td>
+      <td>R</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>3166</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.55</td>
+      <td>72.31</td>
+      <td>10.76</td>
+      <td>130</td>
+      <td>63.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98328" target="_blank" rel="noopener noreferrer"><img src="img/Curious_Colossus.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Curious Colossus.html" target="_blank" rel="noopener noreferrer">Curious Colossus</a></td>
+      <td>1.82</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>67754</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.00</td>
+      <td>71.10</td>
+      <td>10.10</td>
+      <td>308</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98575" target="_blank" rel="noopener noreferrer"><img src="img/Chronicle_of_Victory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chronicle of Victory.html" target="_blank" rel="noopener noreferrer">Chronicle of Victory</a></td>
+      <td>1.21</td>
+      <td></td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>54890</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>63.05</td>
+      <td>72.96</td>
+      <td>9.91</td>
+      <td>1616</td>
+      <td>66.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98527" target="_blank" rel="noopener noreferrer"><img src="img/Ashling's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling's Command.html" target="_blank" rel="noopener noreferrer">Ashling's Command</a></td>
+      <td>2.49</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>66146</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.85</td>
+      <td>71.57</td>
+      <td>9.72</td>
+      <td>102</td>
+      <td>63.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98569" target="_blank" rel="noopener noreferrer"><img src="img/Trystan's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Trystan's Command.html" target="_blank" rel="noopener noreferrer">Trystan's Command</a></td>
+      <td>2.31</td>
+      <td>BG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>69362</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>66.81</td>
+      <td>9.66</td>
+      <td>455</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98581" target="_blank" rel="noopener noreferrer"><img src="img/Puca's_Eye.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Puca's Eye.html" target="_blank" rel="noopener noreferrer">Puca's Eye</a></td>
+      <td>9.65</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15762</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.80</td>
+      <td>67.15</td>
+      <td>9.35</td>
+      <td>277</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98376" target="_blank" rel="noopener noreferrer"><img src="img/Mirrorform.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mirrorform.html" target="_blank" rel="noopener noreferrer">Mirrorform</a></td>
+      <td>3.53</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>44170</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.30</td>
+      <td>69.64</td>
+      <td>9.34</td>
+      <td>224</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98486" target="_blank" rel="noopener noreferrer"><img src="img/Aurora_Awakener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aurora Awakener.html" target="_blank" rel="noopener noreferrer">Aurora Awakener</a></td>
+      <td>1.72</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>19782</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.95</td>
+      <td>70.68</td>
+      <td>8.73</td>
+      <td>1405</td>
+      <td>64.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98392" target="_blank" rel="noopener noreferrer"><img src="img/Sunderflock.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sunderflock.html" target="_blank" rel="noopener noreferrer">Sunderflock</a></td>
+      <td>2.59</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>12546</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.55</td>
+      <td>69.11</td>
+      <td>8.56</td>
+      <td>764</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98364" target="_blank" rel="noopener noreferrer"><img src="img/Disruptor_of_Currents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Disruptor of Currents.html" target="_blank" rel="noopener noreferrer">Disruptor of Currents</a></td>
+      <td>2.50</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18174</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.15</td>
+      <td>66.71</td>
+      <td>7.56</td>
+      <td>3046</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56766</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.30</td>
+      <td>66.83</td>
+      <td>7.53</td>
+      <td>398</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98534" target="_blank" rel="noopener noreferrer"><img src="img/Deceit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deceit.html" target="_blank" rel="noopener noreferrer">Deceit</a></td>
+      <td>1.77</td>
+      <td>UB</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>68826</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.15</td>
+      <td>66.55</td>
+      <td>7.40</td>
+      <td>1136</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>50870</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.75</td>
+      <td>64.89</td>
+      <td>7.14</td>
+      <td>356</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98511" target="_blank" rel="noopener noreferrer"><img src="img/Pummeler_for_Hire.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pummeler for Hire.html" target="_blank" rel="noopener noreferrer">Pummeler for Hire</a></td>
+      <td>5.23</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52746</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.70</td>
+      <td>61.56</td>
+      <td>6.86</td>
+      <td>307</td>
+      <td>49.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98518" target="_blank" rel="noopener noreferrer"><img src="img/Tend_the_Sprigs.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tend the Sprigs.html" target="_blank" rel="noopener noreferrer">Tend the Sprigs</a></td>
+      <td>10.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42562</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.05</td>
+      <td>67.58</td>
+      <td>6.53</td>
+      <td>509</td>
+      <td>62.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98480" target="_blank" rel="noopener noreferrer"><img src="img/Spinerock_Tyrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spinerock Tyrant.html" target="_blank" rel="noopener noreferrer">Spinerock Tyrant</a></td>
+      <td>1.82</td>
+      <td>R</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>60786</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.05</td>
+      <td>62.46</td>
+      <td>6.41</td>
+      <td>570</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98549" target="_blank" rel="noopener noreferrer"><img src="img/Glister_Bairn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glister Bairn.html" target="_blank" rel="noopener noreferrer">Glister Bairn</a></td>
+      <td>7.02</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12814</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.95</td>
+      <td>66.17</td>
+      <td>6.22</td>
+      <td>736</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td>2.54</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>16566</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.95</td>
+      <td>64.01</td>
+      <td>6.06</td>
+      <td>2095</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98380" target="_blank" rel="noopener noreferrer"><img src="img/Omni-Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Omni-Changeling.html" target="_blank" rel="noopener noreferrer">Omni-Changeling</a></td>
+      <td>4.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38274</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>63.49</td>
+      <td>6.04</td>
+      <td>767</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98464" target="_blank" rel="noopener noreferrer"><img src="img/Goliath_Daydreamer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goliath Daydreamer.html" target="_blank" rel="noopener noreferrer">Goliath Daydreamer</a></td>
+      <td>2.90</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>41222</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.30</td>
+      <td>64.26</td>
+      <td>5.96</td>
+      <td>2373</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98475" target="_blank" rel="noopener noreferrer"><img src="img/Sear.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sear.html" target="_blank" rel="noopener noreferrer">Sear</a></td>
+      <td>3.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33182</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.10</td>
+      <td>65.96</td>
+      <td>5.86</td>
+      <td>1472</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98444" target="_blank" rel="noopener noreferrer"><img src="img/Ashling,_Rekindled.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling, Rekindled.html" target="_blank" rel="noopener noreferrer">Ashling, Rekindled</a></td>
+      <td>3.04</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>17906</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.45</td>
+      <td>61.19</td>
+      <td>5.74</td>
+      <td>1005</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98385" target="_blank" rel="noopener noreferrer"><img src="img/Run_Away_Together.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Run Away Together.html" target="_blank" rel="noopener noreferrer">Run Away Together</a></td>
+      <td>10.46</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61858</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.40</td>
+      <td>62.04</td>
+      <td>5.64</td>
+      <td>490</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98553" target="_blank" rel="noopener noreferrer"><img src="img/Kirol,_Attentive_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirol, Attentive First-Year.html" target="_blank" rel="noopener noreferrer">Kirol, Attentive First-Year</a></td>
+      <td>3.33</td>
+      <td>WR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>36398</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.95</td>
+      <td>64.50</td>
+      <td>5.55</td>
+      <td>3045</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>50602</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.40</td>
+      <td>59.92</td>
+      <td>5.52</td>
+      <td>252</td>
+      <td>48.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td>9.16</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57838</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.05</td>
+      <td>60.56</td>
+      <td>5.51</td>
+      <td>180</td>
+      <td>50.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98538" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Harvest.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Harvest.html" target="_blank" rel="noopener noreferrer">Dream Harvest</a></td>
+      <td>5.44</td>
+      <td>UB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>14422</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.55</td>
+      <td>61.98</td>
+      <td>5.43</td>
+      <td>384</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98371" target="_blank" rel="noopener noreferrer"><img src="img/Harmonized_Crescendo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Harmonized Crescendo.html" target="_blank" rel="noopener noreferrer">Harmonized Crescendo</a></td>
+      <td>4.79</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>3434</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.50</td>
+      <td>65.79</td>
+      <td>5.29</td>
+      <td>114</td>
+      <td>61.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98329" target="_blank" rel="noopener noreferrer"><img src="img/Eirdu,_Carrier_of_Dawn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eirdu, Carrier of Dawn.html" target="_blank" rel="noopener noreferrer">Eirdu, Carrier of Dawn</a></td>
+      <td>1.49</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>35862</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.05</td>
+      <td>65.32</td>
+      <td>5.27</td>
+      <td>1110</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98455" target="_blank" rel="noopener noreferrer"><img src="img/End-Blaze_Epiphany.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//End-Blaze Epiphany.html" target="_blank" rel="noopener noreferrer">End-Blaze Epiphany</a></td>
+      <td>2.77</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>35058</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.70</td>
+      <td>62.88</td>
+      <td>5.18</td>
+      <td>5463</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33986</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.70</td>
+      <td>62.87</td>
+      <td>5.17</td>
+      <td>2017</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98448" target="_blank" rel="noopener noreferrer"><img src="img/Boulder_Dash.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boulder Dash.html" target="_blank" rel="noopener noreferrer">Boulder Dash</a></td>
+      <td>4.86</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32110</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>62.30</td>
+      <td>5.15</td>
+      <td>801</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98440" target="_blank" rel="noopener noreferrer"><img src="img/Shimmercreep.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmercreep.html" target="_blank" rel="noopener noreferrer">Shimmercreep</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66682</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.65</td>
+      <td>65.77</td>
+      <td>5.12</td>
+      <td>520</td>
+      <td>61.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98571" target="_blank" rel="noopener noreferrer"><img src="img/Vibrance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vibrance.html" target="_blank" rel="noopener noreferrer">Vibrance</a></td>
+      <td>1.69</td>
+      <td>RG</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>65610</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.70</td>
+      <td>61.80</td>
+      <td>5.10</td>
+      <td>500</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98567" target="_blank" rel="noopener noreferrer"><img src="img/Tam,_Mindful_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tam, Mindful First-Year.html" target="_blank" rel="noopener noreferrer">Tam, Mindful First-Year</a></td>
+      <td>2.21</td>
+      <td>UG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>22462</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.65</td>
+      <td>61.69</td>
+      <td>5.04</td>
+      <td>1112</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98403" target="_blank" rel="noopener noreferrer"><img src="img/Wild_Unraveling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wild Unraveling.html" target="_blank" rel="noopener noreferrer">Wild Unraveling</a></td>
+      <td>10.26</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16030</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.55</td>
+      <td>62.58</td>
+      <td>5.03</td>
+      <td>1280</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98377" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_the_Mind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle the Mind.html" target="_blank" rel="noopener noreferrer">Noggle the Mind</a></td>
+      <td>5.76</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15494</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.60</td>
+      <td>62.49</td>
+      <td>4.89</td>
+      <td>925</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98375" target="_blank" rel="noopener noreferrer"><img src="img/Lofty_Dreams.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lofty Dreams.html" target="_blank" rel="noopener noreferrer">Lofty Dreams</a></td>
+      <td>6.74</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66414</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.55</td>
+      <td>63.26</td>
+      <td>4.71</td>
+      <td>3639</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25142</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.00</td>
+      <td>62.59</td>
+      <td>4.59</td>
+      <td>278</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20854</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.90</td>
+      <td>62.37</td>
+      <td>4.47</td>
+      <td>3439</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17638</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.00</td>
+      <td>64.44</td>
+      <td>4.44</td>
+      <td>2818</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7722</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.55</td>
+      <td>62.91</td>
+      <td>4.36</td>
+      <td>151</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11742</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.35</td>
+      <td>60.70</td>
+      <td>4.35</td>
+      <td>738</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98361" target="_blank" rel="noopener noreferrer"><img src="img/Aquitect's_Defenses.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aquitect's Defenses.html" target="_blank" rel="noopener noreferrer">Aquitect's Defenses</a></td>
+      <td>10.44</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39346</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.40</td>
+      <td>61.69</td>
+      <td>4.29</td>
+      <td>1133</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98468" target="_blank" rel="noopener noreferrer"><img src="img/Kindle_the_Inner_Flame.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kindle the Inner Flame.html" target="_blank" rel="noopener noreferrer">Kindle the Inner Flame</a></td>
+      <td>8.70</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20586</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.15</td>
+      <td>62.43</td>
+      <td>4.28</td>
+      <td>2989</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98396" target="_blank" rel="noopener noreferrer"><img src="img/Tanufel_Rimespeaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tanufel Rimespeaker.html" target="_blank" rel="noopener noreferrer">Tanufel Rimespeaker</a></td>
+      <td>4.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62930</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.15</td>
+      <td>60.42</td>
+      <td>4.27</td>
+      <td>2216</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37202</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.30</td>
+      <td>63.52</td>
+      <td>4.22</td>
+      <td>3758</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37738</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.60</td>
+      <td>60.80</td>
+      <td>4.20</td>
+      <td>1278</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98462" target="_blank" rel="noopener noreferrer"><img src="img/Giantfall.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Giantfall.html" target="_blank" rel="noopener noreferrer">Giantfall</a></td>
+      <td>6.29</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12010</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>61.62</td>
+      <td>4.17</td>
+      <td>4197</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>41490</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.00</td>
+      <td>61.08</td>
+      <td>4.08</td>
+      <td>2027</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98476" target="_blank" rel="noopener noreferrer"><img src="img/Sizzling_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sizzling Changeling.html" target="_blank" rel="noopener noreferrer">Sizzling Changeling</a></td>
+      <td>5.25</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69630</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.85</td>
+      <td>58.87</td>
+      <td>4.02</td>
+      <td>124</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98582" target="_blank" rel="noopener noreferrer"><img src="img/Springleaf_Drum.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Springleaf Drum.html" target="_blank" rel="noopener noreferrer">Springleaf Drum</a></td>
+      <td>9.35</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68558</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>60.86</td>
+      <td>4.01</td>
+      <td>2555</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36666</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>61.12</td>
+      <td>3.97</td>
+      <td>4781</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27822</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.95</td>
+      <td>60.87</td>
+      <td>3.92</td>
+      <td>207</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19246</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.25</td>
+      <td>61.15</td>
+      <td>3.90</td>
+      <td>3447</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50334</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.20</td>
+      <td>62.05</td>
+      <td>3.85</td>
+      <td>577</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98509" target="_blank" rel="noopener noreferrer"><img src="img/Prismabasher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismabasher.html" target="_blank" rel="noopener noreferrer">Prismabasher</a></td>
+      <td>4.69</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21658</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.15</td>
+      <td>61.97</td>
+      <td>3.82</td>
+      <td>1512</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98400" target="_blank" rel="noopener noreferrer"><img src="img/Unwelcome_Sprite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unwelcome Sprite.html" target="_blank" rel="noopener noreferrer">Unwelcome Sprite</a></td>
+      <td>5.55</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70970</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.30</td>
+      <td>60.09</td>
+      <td>3.79</td>
+      <td>223</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98587" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td>5.30</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>6382</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.90</td>
+      <td>61.69</td>
+      <td>3.79</td>
+      <td>650</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71506</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.35</td>
+      <td>60.13</td>
+      <td>3.78</td>
+      <td>785</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98589" target="_blank" rel="noopener noreferrer"><img src="img/Steam_Vents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Steam Vents.html" target="_blank" rel="noopener noreferrer">Steam Vents</a></td>
+      <td>5.40</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>54354</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.95</td>
+      <td>59.58</td>
+      <td>3.63</td>
+      <td>814</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43366</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.25</td>
+      <td>60.85</td>
+      <td>3.60</td>
+      <td>4508</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21390</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.80</td>
+      <td>61.38</td>
+      <td>3.58</td>
+      <td>3793</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37470</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.15</td>
+      <td>61.73</td>
+      <td>3.58</td>
+      <td>5707</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56230</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.30</td>
+      <td>58.85</td>
+      <td>3.55</td>
+      <td>192</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98532" target="_blank" rel="noopener noreferrer"><img src="img/Chaos_Spewer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chaos Spewer.html" target="_blank" rel="noopener noreferrer">Chaos Spewer</a></td>
+      <td>9.49</td>
+      <td>BR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14958</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.90</td>
+      <td>60.40</td>
+      <td>3.50</td>
+      <td>2432</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98373" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Mystic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Mystic.html" target="_blank" rel="noopener noreferrer">Kulrath Mystic</a></td>
+      <td>10.03</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34790</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.20</td>
+      <td>60.69</td>
+      <td>3.49</td>
+      <td>1109</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98451" target="_blank" rel="noopener noreferrer"><img src="img/Champion_of_the_Path.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champion of the Path.html" target="_blank" rel="noopener noreferrer">Champion of the Path</a></td>
+      <td>3.60</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>20050</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.30</td>
+      <td>60.75</td>
+      <td>3.45</td>
+      <td>1689</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98393" target="_blank" rel="noopener noreferrer"><img src="img/Swat_Away.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Swat Away.html" target="_blank" rel="noopener noreferrer">Swat Away</a></td>
+      <td>6.33</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15226</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.95</td>
+      <td>64.40</td>
+      <td>3.45</td>
+      <td>455</td>
+      <td>62.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98374" target="_blank" rel="noopener noreferrer"><img src="img/Loch_Mare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Loch Mare.html" target="_blank" rel="noopener noreferrer">Loch Mare</a></td>
+      <td>1.77</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>36934</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.50</td>
+      <td>59.94</td>
+      <td>3.44</td>
+      <td>4159</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51942</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.00</td>
+      <td>58.35</td>
+      <td>3.35</td>
+      <td>413</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98515" target="_blank" rel="noopener noreferrer"><img src="img/Shimmerwilds_Growth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmerwilds Growth.html" target="_blank" rel="noopener noreferrer">Shimmerwilds Growth</a></td>
+      <td>7.06</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68290</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.35</td>
+      <td>58.63</td>
+      <td>3.28</td>
+      <td>684</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21122</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.50</td>
+      <td>59.74</td>
+      <td>3.24</td>
+      <td>755</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98398" target="_blank" rel="noopener noreferrer"><img src="img/Thirst_for_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thirst for Identity.html" target="_blank" rel="noopener noreferrer">Thirst for Identity</a></td>
+      <td>7.92</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6114</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>60.08</td>
+      <td>3.23</td>
+      <td>744</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98340" target="_blank" rel="noopener noreferrer"><img src="img/Kithkeeper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kithkeeper.html" target="_blank" rel="noopener noreferrer">Kithkeeper</a></td>
+      <td>7.05</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39614</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.35</td>
+      <td>61.57</td>
+      <td>3.22</td>
+      <td>6165</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63466</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.60</td>
+      <td>61.79</td>
+      <td>3.19</td>
+      <td>1450</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4238</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.50</td>
+      <td>60.55</td>
+      <td>3.05</td>
+      <td>109</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5310</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>62.10</td>
+      <td>65.15</td>
+      <td>3.05</td>
+      <td>132</td>
+      <td>64.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98337" target="_blank" rel="noopener noreferrer"><img src="img/Kinbinding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinbinding.html" target="_blank" rel="noopener noreferrer">Kinbinding</a></td>
+      <td>1.84</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>35326</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.25</td>
+      <td>57.25</td>
+      <td>3.00</td>
+      <td>255</td>
+      <td>48.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98453" target="_blank" rel="noopener noreferrer"><img src="img/Collective_Inferno.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Collective Inferno.html" target="_blank" rel="noopener noreferrer">Collective Inferno</a></td>
+      <td>6.20</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>13082</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.30</td>
+      <td>61.25</td>
+      <td>2.95</td>
+      <td>1605</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98366" target="_blank" rel="noopener noreferrer"><img src="img/Glamer_Gifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamer Gifter.html" target="_blank" rel="noopener noreferrer">Glamer Gifter</a></td>
+      <td>4.81</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67486</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.35</td>
+      <td>63.28</td>
+      <td>2.93</td>
+      <td>463</td>
+      <td>60.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98574" target="_blank" rel="noopener noreferrer"><img src="img/Wistfulness.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wistfulness.html" target="_blank" rel="noopener noreferrer">Wistfulness</a></td>
+      <td>1.66</td>
+      <td>UG</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>18978</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.30</td>
+      <td>57.22</td>
+      <td>2.92</td>
+      <td>180</td>
+      <td>48.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td>10.12</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>44438</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.20</td>
+      <td>60.00</td>
+      <td>2.80</td>
+      <td>100</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98487" target="_blank" rel="noopener noreferrer"><img src="img/Bloom_Tender.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bloom Tender.html" target="_blank" rel="noopener noreferrer">Bloom Tender</a></td>
+      <td>2.36</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>40954</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>60.15</td>
+      <td>2.70</td>
+      <td>547</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98474" target="_blank" rel="noopener noreferrer"><img src="img/Scuzzback_Scrounger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scuzzback Scrounger.html" target="_blank" rel="noopener noreferrer">Scuzzback Scrounger</a></td>
+      <td>3.53</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>60250</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.55</td>
+      <td>60.13</td>
+      <td>2.58</td>
+      <td>5255</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19514</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>59.40</td>
+      <td>2.55</td>
+      <td>4214</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17102</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.10</td>
+      <td>58.58</td>
+      <td>2.48</td>
+      <td>874</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98382" target="_blank" rel="noopener noreferrer"><img src="img/Rime_Chill.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rime Chill.html" target="_blank" rel="noopener noreferrer">Rime Chill</a></td>
+      <td>8.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55426</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.85</td>
+      <td>60.30</td>
+      <td>2.45</td>
+      <td>330</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98529" target="_blank" rel="noopener noreferrer"><img src="img/Bre_of_Clan_Stoutarm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bre of Clan Stoutarm.html" target="_blank" rel="noopener noreferrer">Bre of Clan Stoutarm</a></td>
+      <td>2.89</td>
+      <td>WR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64538</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.25</td>
+      <td>62.67</td>
+      <td>2.42</td>
+      <td>1002</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98563" target="_blank" rel="noopener noreferrer"><img src="img/Sanar,_Innovative_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sanar, Innovative First-Year.html" target="_blank" rel="noopener noreferrer">Sanar, Innovative First-Year</a></td>
+      <td>2.10</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>61590</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.60</td>
+      <td>59.01</td>
+      <td>2.41</td>
+      <td>666</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6918</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.65</td>
+      <td>60.00</td>
+      <td>2.35</td>
+      <td>130</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36130</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.30</td>
+      <td>58.64</td>
+      <td>2.34</td>
+      <td>2754</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50066</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.20</td>
+      <td>61.51</td>
+      <td>2.31</td>
+      <td>252</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98508" target="_blank" rel="noopener noreferrer"><img src="img/Pitiless_Fists.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pitiless Fists.html" target="_blank" rel="noopener noreferrer">Pitiless Fists</a></td>
+      <td>4.26</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59714</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.25</td>
+      <td>57.47</td>
+      <td>2.22</td>
+      <td>1286</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70702</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>59.34</td>
+      <td>2.19</td>
+      <td>3045</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42830</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.85</td>
+      <td>57.94</td>
+      <td>2.09</td>
+      <td>1172</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98481" target="_blank" rel="noopener noreferrer"><img src="img/Squawkroaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Squawkroaster.html" target="_blank" rel="noopener noreferrer">Squawkroaster</a></td>
+      <td>7.58</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13618</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.05</td>
+      <td>60.06</td>
+      <td>2.01</td>
+      <td>666</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98368" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra_Guardian.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra Guardian.html" target="_blank" rel="noopener noreferrer">Glen Elendra Guardian</a></td>
+      <td>2.56</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>43634</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.45</td>
+      <td>57.44</td>
+      <td>1.99</td>
+      <td>242</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98484" target="_blank" rel="noopener noreferrer"><img src="img/Warren_Torchmaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warren Torchmaster.html" target="_blank" rel="noopener noreferrer">Warren Torchmaster</a></td>
+      <td>8.15</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16298</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.30</td>
+      <td>60.27</td>
+      <td>1.97</td>
+      <td>297</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98378" target="_blank" rel="noopener noreferrer"><img src="img/Oko,_Lorwyn_Liege.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oko, Lorwyn Liege.html" target="_blank" rel="noopener noreferrer">Oko, Lorwyn Liege</a></td>
+      <td>1.82</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>70166</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.40</td>
+      <td>58.27</td>
+      <td>1.87</td>
+      <td>139</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98584" target="_blank" rel="noopener noreferrer"><img src="img/Blood_Crypt.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blood Crypt.html" target="_blank" rel="noopener noreferrer">Blood Crypt</a></td>
+      <td>5.74</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>42294</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.60</td>
+      <td>59.31</td>
+      <td>1.71</td>
+      <td>403</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98479" target="_blank" rel="noopener noreferrer"><img src="img/Sourbread_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sourbread Auntie.html" target="_blank" rel="noopener noreferrer">Sourbread Auntie</a></td>
+      <td>6.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42026</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>59.09</td>
+      <td>1.64</td>
+      <td>2354</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98478" target="_blank" rel="noopener noreferrer"><img src="img/Soulbright_Seeker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soulbright Seeker.html" target="_blank" rel="noopener noreferrer">Soulbright Seeker</a></td>
+      <td>7.00</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35594</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.95</td>
+      <td>57.37</td>
+      <td>1.42</td>
+      <td>373</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98454" target="_blank" rel="noopener noreferrer"><img src="img/Elder_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Elder Auntie.html" target="_blank" rel="noopener noreferrer">Elder Auntie</a></td>
+      <td>9.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68022</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.80</td>
+      <td>58.19</td>
+      <td>1.39</td>
+      <td>287</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98576" target="_blank" rel="noopener noreferrer"><img src="img/Dawn-Blessed_Pennant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn-Blessed Pennant.html" target="_blank" rel="noopener noreferrer">Dawn-Blessed Pennant</a></td>
+      <td>7.30</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32914</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.50</td>
+      <td>58.72</td>
+      <td>1.22</td>
+      <td>109</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98443" target="_blank" rel="noopener noreferrer"><img src="img/Unbury.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unbury.html" target="_blank" rel="noopener noreferrer">Unbury</a></td>
+      <td>4.98</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56498</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.45</td>
+      <td>56.64</td>
+      <td>1.19</td>
+      <td>1287</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47654</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.95</td>
+      <td>58.09</td>
+      <td>1.14</td>
+      <td>878</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13350</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.55</td>
+      <td>57.64</td>
+      <td>1.09</td>
+      <td>694</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98367" target="_blank" rel="noopener noreferrer"><img src="img/Glamermite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamermite.html" target="_blank" rel="noopener noreferrer">Glamermite</a></td>
+      <td>9.45</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70434</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>57.79</td>
+      <td>1.04</td>
+      <td>552</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98585" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Realms.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Realms.html" target="_blank" rel="noopener noreferrer">Eclipsed Realms</a></td>
+      <td>7.94</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12278</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.00</td>
+      <td>62.03</td>
+      <td>1.03</td>
+      <td>237</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98363" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Shoal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Shoal.html" target="_blank" rel="noopener noreferrer">Champions of the Shoal</a></td>
+      <td>2.80</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>14690</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.50</td>
+      <td>56.52</td>
+      <td>1.02</td>
+      <td>230</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td>8.53</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34522</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.75</td>
+      <td>56.72</td>
+      <td>0.97</td>
+      <td>1139</td>
+      <td>51.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98450" target="_blank" rel="noopener noreferrer"><img src="img/Burning_Curiosity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burning Curiosity.html" target="_blank" rel="noopener noreferrer">Burning Curiosity</a></td>
+      <td>10.22</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59982</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.75</td>
+      <td>62.60</td>
+      <td>0.85</td>
+      <td>131</td>
+      <td>63.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98546" target="_blank" rel="noopener noreferrer"><img src="img/Figure_of_Fable.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Figure of Fable.html" target="_blank" rel="noopener noreferrer">Figure of Fable</a></td>
+      <td>1.61</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>486</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.50</td>
+      <td>58.32</td>
+      <td>0.82</td>
+      <td>967</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10402</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>58.26</td>
+      <td>0.81</td>
+      <td>115</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>218</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>57.50</td>
+      <td>0.75</td>
+      <td>2219</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13886</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.55</td>
+      <td>60.16</td>
+      <td>0.61</td>
+      <td>384</td>
+      <td>59.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98369" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra's_Answer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra's Answer.html" target="_blank" rel="noopener noreferrer">Glen Elendra's Answer</a></td>
+      <td>4.59</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>69898</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.65</td>
+      <td>56.09</td>
+      <td>0.44</td>
+      <td>271</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54086</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.05</td>
+      <td>59.49</td>
+      <td>0.44</td>
+      <td>158</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98524" target="_blank" rel="noopener noreferrer"><img src="img/Virulent_Emissary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Virulent Emissary.html" target="_blank" rel="noopener noreferrer">Virulent Emissary</a></td>
+      <td>3.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47922</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.50</td>
+      <td>55.53</td>
+      <td>0.03</td>
+      <td>461</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98500" target="_blank" rel="noopener noreferrer"><img src="img/Luminollusk.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Luminollusk.html" target="_blank" rel="noopener noreferrer">Luminollusk</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38542</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>56.88</td>
+      <td>0.03</td>
+      <td>1417</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98465" target="_blank" rel="noopener noreferrer"><img src="img/Gristle_Glutton.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gristle Glutton.html" target="_blank" rel="noopener noreferrer">Gristle Glutton</a></td>
+      <td>8.69</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20318</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.25</td>
+      <td>60.27</td>
+      <td>0.02</td>
+      <td>448</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98394" target="_blank" rel="noopener noreferrer"><img src="img/Sygg,_Wanderwine_Wisdom.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg, Wanderwine Wisdom.html" target="_blank" rel="noopener noreferrer">Sygg, Wanderwine Wisdom</a></td>
+      <td>2.38</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>22194</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.30</td>
+      <td>58.23</td>
+      <td>-0.07</td>
+      <td>395</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td>6.16</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38810</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.45</td>
+      <td>55.37</td>
+      <td>-0.08</td>
+      <td>242</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98466" target="_blank" rel="noopener noreferrer"><img src="img/Hexing_Squelcher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hexing Squelcher.html" target="_blank" rel="noopener noreferrer">Hexing Squelcher</a></td>
+      <td>4.00</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>58642</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.90</td>
+      <td>59.63</td>
+      <td>-0.27</td>
+      <td>18411</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62662</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.45</td>
+      <td>58.17</td>
+      <td>-0.28</td>
+      <td>1377</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34254</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.05</td>
+      <td>55.71</td>
+      <td>-0.34</td>
+      <td>569</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98449" target="_blank" rel="noopener noreferrer"><img src="img/Brambleback_Brute.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brambleback Brute.html" target="_blank" rel="noopener noreferrer">Brambleback Brute</a></td>
+      <td>10.05</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5042</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.25</td>
+      <td>55.77</td>
+      <td>-0.48</td>
+      <td>156</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48458</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.40</td>
+      <td>57.87</td>
+      <td>-0.53</td>
+      <td>254</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49798</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.05</td>
+      <td>56.44</td>
+      <td>-0.61</td>
+      <td>101</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98507" target="_blank" rel="noopener noreferrer"><img src="img/Mutable_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mutable Explorer.html" target="_blank" rel="noopener noreferrer">Mutable Explorer</a></td>
+      <td>2.79</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>7990</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.15</td>
+      <td>58.47</td>
+      <td>-0.68</td>
+      <td>248</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60518</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.80</td>
+      <td>56.10</td>
+      <td>-0.70</td>
+      <td>1410</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16834</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>56.44</td>
+      <td>-0.71</td>
+      <td>427</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98381" target="_blank" rel="noopener noreferrer"><img src="img/Pestered_Wellguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pestered Wellguard.html" target="_blank" rel="noopener noreferrer">Pestered Wellguard</a></td>
+      <td>4.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52210</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>56.03</td>
+      <td>-0.72</td>
+      <td>141</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98516" target="_blank" rel="noopener noreferrer"><img src="img/Spry_and_Mighty.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spry and Mighty.html" target="_blank" rel="noopener noreferrer">Spry and Mighty</a></td>
+      <td>3.36</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>67218</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.40</td>
+      <td>56.52</td>
+      <td>-0.88</td>
+      <td>138</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46850</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.00</td>
+      <td>57.06</td>
+      <td>-0.94</td>
+      <td>163</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98496" target="_blank" rel="noopener noreferrer"><img src="img/Dundoolin_Weaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dundoolin Weaver.html" target="_blank" rel="noopener noreferrer">Dundoolin Weaver</a></td>
+      <td>4.19</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10670</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.60</td>
+      <td>56.64</td>
+      <td>-0.96</td>
+      <td>113</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33450</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.60</td>
+      <td>54.62</td>
+      <td>-0.98</td>
+      <td>260</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98446" target="_blank" rel="noopener noreferrer"><img src="img/Boldwyr_Aggressor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boldwyr Aggressor.html" target="_blank" rel="noopener noreferrer">Boldwyr Aggressor</a></td>
+      <td>9.12</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65342</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.30</td>
+      <td>58.00</td>
+      <td>-1.30</td>
+      <td>100</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98566" target="_blank" rel="noopener noreferrer"><img src="img/Sygg's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg's Command.html" target="_blank" rel="noopener noreferrer">Sygg's Command</a></td>
+      <td>3.52</td>
+      <td>WU</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10938</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.75</td>
+      <td>56.40</td>
+      <td>-1.35</td>
+      <td>250</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9598</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.10</td>
+      <td>55.56</td>
+      <td>-1.54</td>
+      <td>342</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18442</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.00</td>
+      <td>58.44</td>
+      <td>-1.56</td>
+      <td>409</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23802</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.65</td>
+      <td>55.91</td>
+      <td>-1.74</td>
+      <td>279</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43902</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.95</td>
+      <td>56.88</td>
+      <td>-2.07</td>
+      <td>603</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21926</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.35</td>
+      <td>53.15</td>
+      <td>-2.20</td>
+      <td>143</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98401" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Distracter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Distracter.html" target="_blank" rel="noopener noreferrer">Wanderwine Distracter</a></td>
+      <td>10.93</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11206</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.65</td>
+      <td>57.14</td>
+      <td>-2.51</td>
+      <td>175</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61054</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.40</td>
+      <td>58.82</td>
+      <td>-2.58</td>
+      <td>153</td>
+      <td>62.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td>3.53</td>
+      <td>BR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>9062</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>54.13</td>
+      <td>-2.62</td>
+      <td>109</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39078</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>51.80</td>
+      <td>49.00</td>
+      <td>-2.80</td>
+      <td>100</td>
+      <td>43.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98467" target="_blank" rel="noopener noreferrer"><img src="img/Impolite_Entrance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Impolite Entrance.html" target="_blank" rel="noopener noreferrer">Impolite Entrance</a></td>
+      <td>10.63</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59178</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.80</td>
+      <td>57.96</td>
+      <td>-2.84</td>
+      <td>245</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63734</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.40</td>
+      <td>53.44</td>
+      <td>-2.96</td>
+      <td>247</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66950</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.35</td>
+      <td>53.37</td>
+      <td>-2.98</td>
+      <td>208</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98572" target="_blank" rel="noopener noreferrer"><img src="img/Voracious_Tome-Skimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Voracious Tome-Skimmer.html" target="_blank" rel="noopener noreferrer">Voracious Tome-Skimmer</a></td>
+      <td>7.62</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>43098</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.95</td>
+      <td>52.83</td>
+      <td>-3.12</td>
+      <td>212</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98482" target="_blank" rel="noopener noreferrer"><img src="img/Sting-Slinger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sting-Slinger.html" target="_blank" rel="noopener noreferrer">Sting-Slinger</a></td>
+      <td>7.62</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64806</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.80</td>
+      <td>53.60</td>
+      <td>-3.20</td>
+      <td>250</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98564" target="_blank" rel="noopener noreferrer"><img src="img/Shadow_Urchin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shadow Urchin.html" target="_blank" rel="noopener noreferrer">Shadow Urchin</a></td>
+      <td>3.21</td>
+      <td>BR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18710</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.40</td>
+      <td>53.63</td>
+      <td>-3.77</td>
+      <td>524</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30234</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.00</td>
+      <td>54.12</td>
+      <td>-3.88</td>
+      <td>170</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98433" target="_blank" rel="noopener noreferrer"><img src="img/Nameless_Inversion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nameless Inversion.html" target="_blank" rel="noopener noreferrer">Nameless Inversion</a></td>
+      <td>3.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14154</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.85</td>
+      <td>53.51</td>
+      <td>-4.34</td>
+      <td>527</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7454</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>53.00</td>
+      <td>-4.45</td>
+      <td>100</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58106</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.45</td>
+      <td>54.73</td>
+      <td>-4.72</td>
+      <td>148</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98539" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Boggart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Boggart.html" target="_blank" rel="noopener noreferrer">Eclipsed Boggart</a></td>
+      <td>5.58</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48994</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.25</td>
+      <td>53.11</td>
+      <td>-5.14</td>
+      <td>209</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47118</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.70</td>
+      <td>52.83</td>
+      <td>-5.87</td>
+      <td>106</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98497" target="_blank" rel="noopener noreferrer"><img src="img/Formidable_Speaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Formidable Speaker.html" target="_blank" rel="noopener noreferrer">Formidable Speaker</a></td>
+      <td>2.12</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>55962</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.60</td>
+      <td>50.72</td>
+      <td>-5.88</td>
+      <td>207</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98531" target="_blank" rel="noopener noreferrer"><img src="img/Catharsis.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Catharsis.html" target="_blank" rel="noopener noreferrer">Catharsis</a></td>
+      <td>2.16</td>
+      <td>WR</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>46046</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.65</td>
+      <td>48.72</td>
+      <td>-5.93</td>
+      <td>117</td>
+      <td>49.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98493" target="_blank" rel="noopener noreferrer"><img src="img/Chomping_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chomping Changeling.html" target="_blank" rel="noopener noreferrer">Chomping Changeling</a></td>
+      <td>6.83</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>40686</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.10</td>
+      <td>49.03</td>
+      <td>-6.07</td>
+      <td>310</td>
+      <td>50.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98473" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Ransacking.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Ransacking.html" target="_blank" rel="noopener noreferrer">Reckless Ransacking</a></td>
+      <td>11.44</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57034</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.50</td>
+      <td>54.65</td>
+      <td>-6.85</td>
+      <td>172</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51138</th>
+      <td>uncommon</td>
+      <td>UR</td>
+      <td>4.57</td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.10</td>
+      <td>50.98</td>
+      <td>-7.12</td>
+      <td>102</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,1955 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>32387</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>61.75</td>
+      <td>72.99</td>
+      <td>11.24</td>
+      <td>348</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98441" target="_blank" rel="noopener noreferrer"><img src="img/Taster_of_Wares.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Taster of Wares.html" target="_blank" rel="noopener noreferrer">Taster of Wares</a></td>
+      <td>3.02</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>58115</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.95</td>
+      <td>71.34</td>
+      <td>10.39</td>
+      <td>1155</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98539" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Boggart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Boggart.html" target="_blank" rel="noopener noreferrer">Eclipsed Boggart</a></td>
+      <td>5.58</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47663</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.45</td>
+      <td>68.45</td>
+      <td>10.00</td>
+      <td>206</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38283</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.95</td>
+      <td>68.12</td>
+      <td>9.17</td>
+      <td>229</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98464" target="_blank" rel="noopener noreferrer"><img src="img/Goliath_Daydreamer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goliath Daydreamer.html" target="_blank" rel="noopener noreferrer">Goliath Daydreamer</a></td>
+      <td>2.90</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>63475</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.10</td>
+      <td>69.02</td>
+      <td>8.92</td>
+      <td>255</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24347</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.85</td>
+      <td>69.54</td>
+      <td>8.69</td>
+      <td>151</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98410" target="_blank" rel="noopener noreferrer"><img src="img/Bloodline_Bidding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bloodline Bidding.html" target="_blank" rel="noopener noreferrer">Bloodline Bidding</a></td>
+      <td>3.40</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>68031</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.30</td>
+      <td>66.93</td>
+      <td>8.63</td>
+      <td>127</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98576" target="_blank" rel="noopener noreferrer"><img src="img/Dawn-Blessed_Pennant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn-Blessed Pennant.html" target="_blank" rel="noopener noreferrer">Dawn-Blessed Pennant</a></td>
+      <td>7.30</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23275</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.40</td>
+      <td>65.70</td>
+      <td>8.30</td>
+      <td>1169</td>
+      <td>51.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98406" target="_blank" rel="noopener noreferrer"><img src="img/Bile-Vial_Boggart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bile-Vial Boggart.html" target="_blank" rel="noopener noreferrer">Bile-Vial Boggart</a></td>
+      <td>9.43</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32923</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.00</td>
+      <td>67.08</td>
+      <td>8.08</td>
+      <td>407</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98443" target="_blank" rel="noopener noreferrer"><img src="img/Unbury.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unbury.html" target="_blank" rel="noopener noreferrer">Unbury</a></td>
+      <td>4.98</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25419</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>61.20</td>
+      <td>69.27</td>
+      <td>8.07</td>
+      <td>384</td>
+      <td>59.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98414" target="_blank" rel="noopener noreferrer"><img src="img/Champion_of_the_Weird.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champion of the Weird.html" target="_blank" rel="noopener noreferrer">Champion of the Weird</a></td>
+      <td>3.32</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64279</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.90</td>
+      <td>67.89</td>
+      <td>7.99</td>
+      <td>299</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98562" target="_blank" rel="noopener noreferrer"><img src="img/Reaping_Willow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reaping Willow.html" target="_blank" rel="noopener noreferrer">Reaping Willow</a></td>
+      <td>3.91</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68835</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.65</td>
+      <td>68.32</td>
+      <td>7.67</td>
+      <td>303</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26223</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.95</td>
+      <td>68.50</td>
+      <td>7.55</td>
+      <td>200</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98417" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Dissident.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Dissident.html" target="_blank" rel="noopener noreferrer">Dawnhand Dissident</a></td>
+      <td>2.54</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>495</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.00</td>
+      <td>66.23</td>
+      <td>7.23</td>
+      <td>231</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29975</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.25</td>
+      <td>67.43</td>
+      <td>7.18</td>
+      <td>869</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98432" target="_blank" rel="noopener noreferrer"><img src="img/Mudbutton_Cursetosser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mudbutton Cursetosser.html" target="_blank" rel="noopener noreferrer">Mudbutton Cursetosser</a></td>
+      <td>6.29</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>55167</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.95</td>
+      <td>67.09</td>
+      <td>7.14</td>
+      <td>1033</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98528" target="_blank" rel="noopener noreferrer"><img src="img/Boggart_Cursecrafter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boggart Cursecrafter.html" target="_blank" rel="noopener noreferrer">Boggart Cursecrafter</a></td>
+      <td>5.30</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41231</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.80</td>
+      <td>66.89</td>
+      <td>7.09</td>
+      <td>604</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98475" target="_blank" rel="noopener noreferrer"><img src="img/Sear.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sear.html" target="_blank" rel="noopener noreferrer">Sear</a></td>
+      <td>3.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27027</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.10</td>
+      <td>64.04</td>
+      <td>6.94</td>
+      <td>317</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98420" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Seizer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Seizer.html" target="_blank" rel="noopener noreferrer">Dream Seizer</a></td>
+      <td>9.84</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24615</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.00</td>
+      <td>66.67</td>
+      <td>6.67</td>
+      <td>969</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98411" target="_blank" rel="noopener noreferrer"><img src="img/Boggart_Mischief.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boggart Mischief.html" target="_blank" rel="noopener noreferrer">Boggart Mischief</a></td>
+      <td>5.07</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42571</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>62.55</td>
+      <td>69.11</td>
+      <td>6.56</td>
+      <td>123</td>
+      <td>62.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98480" target="_blank" rel="noopener noreferrer"><img src="img/Spinerock_Tyrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spinerock Tyrant.html" target="_blank" rel="noopener noreferrer">Spinerock Tyrant</a></td>
+      <td>1.82</td>
+      <td>R</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>36407</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.45</td>
+      <td>66.75</td>
+      <td>6.30</td>
+      <td>421</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31047</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.80</td>
+      <td>64.09</td>
+      <td>6.29</td>
+      <td>298</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98436" target="_blank" rel="noopener noreferrer"><img src="img/Requiting_Hex.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Requiting Hex.html" target="_blank" rel="noopener noreferrer">Requiting Hex</a></td>
+      <td>6.29</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25151</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.50</td>
+      <td>65.78</td>
+      <td>6.28</td>
+      <td>1245</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24883</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.75</td>
+      <td>64.02</td>
+      <td>6.27</td>
+      <td>1337</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98412" target="_blank" rel="noopener noreferrer"><img src="img/Boggart_Prankster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boggart Prankster.html" target="_blank" rel="noopener noreferrer">Boggart Prankster</a></td>
+      <td>9.82</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26491</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.40</td>
+      <td>66.67</td>
+      <td>6.27</td>
+      <td>177</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98418" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Eulogist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Eulogist.html" target="_blank" rel="noopener noreferrer">Dawnhand Eulogist</a></td>
+      <td>7.13</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28367</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.40</td>
+      <td>63.62</td>
+      <td>6.22</td>
+      <td>514</td>
+      <td>51.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98426" target="_blank" rel="noopener noreferrer"><img src="img/Gutsplitter_Gang.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gutsplitter Gang.html" target="_blank" rel="noopener noreferrer">Gutsplitter Gang</a></td>
+      <td>7.38</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28635</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>55.70</td>
+      <td>61.92</td>
+      <td>6.22</td>
+      <td>885</td>
+      <td>48.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98427" target="_blank" rel="noopener noreferrer"><img src="img/Heirloom_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Heirloom Auntie.html" target="_blank" rel="noopener noreferrer">Heirloom Auntie</a></td>
+      <td>9.90</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24079</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.80</td>
+      <td>62.95</td>
+      <td>6.15</td>
+      <td>359</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98409" target="_blank" rel="noopener noreferrer"><img src="img/Blighted_Blackthorn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blighted Blackthorn.html" target="_blank" rel="noopener noreferrer">Blighted Blackthorn</a></td>
+      <td>9.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30243</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.50</td>
+      <td>65.49</td>
+      <td>5.99</td>
+      <td>539</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98433" target="_blank" rel="noopener noreferrer"><img src="img/Nameless_Inversion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nameless Inversion.html" target="_blank" rel="noopener noreferrer">Nameless Inversion</a></td>
+      <td>3.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35871</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>61.55</td>
+      <td>67.44</td>
+      <td>5.89</td>
+      <td>344</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98455" target="_blank" rel="noopener noreferrer"><img src="img/End-Blaze_Epiphany.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//End-Blaze Epiphany.html" target="_blank" rel="noopener noreferrer">End-Blaze Epiphany</a></td>
+      <td>2.77</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>43643</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.95</td>
+      <td>62.80</td>
+      <td>5.85</td>
+      <td>621</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98484" target="_blank" rel="noopener noreferrer"><img src="img/Warren_Torchmaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Warren Torchmaster.html" target="_blank" rel="noopener noreferrer">Warren Torchmaster</a></td>
+      <td>8.15</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56239</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.80</td>
+      <td>62.35</td>
+      <td>5.55</td>
+      <td>1020</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98532" target="_blank" rel="noopener noreferrer"><img src="img/Chaos_Spewer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chaos Spewer.html" target="_blank" rel="noopener noreferrer">Chaos Spewer</a></td>
+      <td>9.49</td>
+      <td>BR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34531</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.25</td>
+      <td>62.68</td>
+      <td>5.43</td>
+      <td>552</td>
+      <td>51.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98450" target="_blank" rel="noopener noreferrer"><img src="img/Burning_Curiosity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burning Curiosity.html" target="_blank" rel="noopener noreferrer">Burning Curiosity</a></td>
+      <td>10.22</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33995</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.20</td>
+      <td>64.60</td>
+      <td>5.40</td>
+      <td>517</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98448" target="_blank" rel="noopener noreferrer"><img src="img/Boulder_Dash.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boulder Dash.html" target="_blank" rel="noopener noreferrer">Boulder Dash</a></td>
+      <td>4.86</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>227</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.25</td>
+      <td>63.64</td>
+      <td>5.39</td>
+      <td>506</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28099</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.25</td>
+      <td>65.54</td>
+      <td>5.29</td>
+      <td>415</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98424" target="_blank" rel="noopener noreferrer"><img src="img/Grub,_Storied_Matriarch.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Grub, Storied Matriarch.html" target="_blank" rel="noopener noreferrer">Grub, Storied Matriarch</a></td>
+      <td>3.70</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>31315</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.95</td>
+      <td>63.18</td>
+      <td>5.23</td>
+      <td>603</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98437" target="_blank" rel="noopener noreferrer"><img src="img/Retched_Wretch.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Retched Wretch.html" target="_blank" rel="noopener noreferrer">Retched Wretch</a></td>
+      <td>7.52</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60527</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.30</td>
+      <td>63.37</td>
+      <td>5.07</td>
+      <td>404</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42303</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.10</td>
+      <td>63.87</td>
+      <td>4.77</td>
+      <td>919</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98479" target="_blank" rel="noopener noreferrer"><img src="img/Sourbread_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sourbread Auntie.html" target="_blank" rel="noopener noreferrer">Sourbread Auntie</a></td>
+      <td>6.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41499</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.50</td>
+      <td>63.22</td>
+      <td>4.72</td>
+      <td>590</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98476" target="_blank" rel="noopener noreferrer"><img src="img/Sizzling_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sizzling Changeling.html" target="_blank" rel="noopener noreferrer">Sizzling Changeling</a></td>
+      <td>5.25</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32119</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.65</td>
+      <td>63.33</td>
+      <td>4.68</td>
+      <td>180</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98440" target="_blank" rel="noopener noreferrer"><img src="img/Shimmercreep.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmercreep.html" target="_blank" rel="noopener noreferrer">Shimmercreep</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35603</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.45</td>
+      <td>62.08</td>
+      <td>4.63</td>
+      <td>1453</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98454" target="_blank" rel="noopener noreferrer"><img src="img/Elder_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Elder Auntie.html" target="_blank" rel="noopener noreferrer">Elder Auntie</a></td>
+      <td>9.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62939</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.65</td>
+      <td>62.11</td>
+      <td>4.46</td>
+      <td>570</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35067</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.20</td>
+      <td>63.65</td>
+      <td>4.45</td>
+      <td>1494</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39891</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>54.90</td>
+      <td>59.30</td>
+      <td>4.40</td>
+      <td>371</td>
+      <td>46.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98470" target="_blank" rel="noopener noreferrer"><img src="img/Lasting_Tarfire.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lasting Tarfire.html" target="_blank" rel="noopener noreferrer">Lasting Tarfire</a></td>
+      <td>9.28</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36675</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.65</td>
+      <td>63.01</td>
+      <td>4.36</td>
+      <td>1095</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38551</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.35</td>
+      <td>62.68</td>
+      <td>4.33</td>
+      <td>1672</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98465" target="_blank" rel="noopener noreferrer"><img src="img/Gristle_Glutton.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gristle Glutton.html" target="_blank" rel="noopener noreferrer">Gristle Glutton</a></td>
+      <td>8.69</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70175</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.90</td>
+      <td>62.21</td>
+      <td>4.31</td>
+      <td>299</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98584" target="_blank" rel="noopener noreferrer"><img src="img/Blood_Crypt.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blood Crypt.html" target="_blank" rel="noopener noreferrer">Blood Crypt</a></td>
+      <td>5.74</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>41767</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>62.95</td>
+      <td>67.18</td>
+      <td>4.23</td>
+      <td>131</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98477" target="_blank" rel="noopener noreferrer"><img src="img/Soul_Immolation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soul Immolation.html" target="_blank" rel="noopener noreferrer">Soul Immolation</a></td>
+      <td>2.33</td>
+      <td>R</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>43107</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.45</td>
+      <td>61.64</td>
+      <td>4.19</td>
+      <td>709</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98482" target="_blank" rel="noopener noreferrer"><img src="img/Sting-Slinger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sting-Slinger.html" target="_blank" rel="noopener noreferrer">Sting-Slinger</a></td>
+      <td>7.62</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23543</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.55</td>
+      <td>64.36</td>
+      <td>3.81</td>
+      <td>101</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98407" target="_blank" rel="noopener noreferrer"><img src="img/Bitterbloom_Bearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bitterbloom Bearer.html" target="_blank" rel="noopener noreferrer">Bitterbloom Bearer</a></td>
+      <td>1.90</td>
+      <td>B</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>40963</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.95</td>
+      <td>62.74</td>
+      <td>3.79</td>
+      <td>314</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98474" target="_blank" rel="noopener noreferrer"><img src="img/Scuzzback_Scrounger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scuzzback Scrounger.html" target="_blank" rel="noopener noreferrer">Scuzzback Scrounger</a></td>
+      <td>3.53</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>23811</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.15</td>
+      <td>62.93</td>
+      <td>3.78</td>
+      <td>1036</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30511</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.15</td>
+      <td>60.83</td>
+      <td>3.68</td>
+      <td>120</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98434" target="_blank" rel="noopener noreferrer"><img src="img/Nightmare_Sower.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nightmare Sower.html" target="_blank" rel="noopener noreferrer">Nightmare Sower</a></td>
+      <td>7.10</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33727</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.75</td>
+      <td>60.41</td>
+      <td>3.66</td>
+      <td>922</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98447" target="_blank" rel="noopener noreferrer"><img src="img/Boneclub_Berserker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boneclub Berserker.html" target="_blank" rel="noopener noreferrer">Boneclub Berserker</a></td>
+      <td>10.71</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39623</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.85</td>
+      <td>63.41</td>
+      <td>3.56</td>
+      <td>686</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64547</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>61.75</td>
+      <td>64.91</td>
+      <td>3.16</td>
+      <td>171</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98563" target="_blank" rel="noopener noreferrer"><img src="img/Sanar,_Innovative_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sanar, Innovative First-Year.html" target="_blank" rel="noopener noreferrer">Sanar, Innovative First-Year</a></td>
+      <td>2.10</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>68567</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.35</td>
+      <td>61.23</td>
+      <td>2.88</td>
+      <td>405</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68299</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.85</td>
+      <td>59.60</td>
+      <td>2.75</td>
+      <td>151</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23007</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.15</td>
+      <td>60.87</td>
+      <td>2.72</td>
+      <td>161</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98405" target="_blank" rel="noopener noreferrer"><img src="img/Barbed_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Barbed Bloodletter.html" target="_blank" rel="noopener noreferrer">Barbed Bloodletter</a></td>
+      <td>10.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37479</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.65</td>
+      <td>62.30</td>
+      <td>2.65</td>
+      <td>488</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27563</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.45</td>
+      <td>60.92</td>
+      <td>2.47</td>
+      <td>435</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98422" target="_blank" rel="noopener noreferrer"><img src="img/Gnarlbark_Elm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gnarlbark Elm.html" target="_blank" rel="noopener noreferrer">Gnarlbark Elm</a></td>
+      <td>5.08</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>31851</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.50</td>
+      <td>60.97</td>
+      <td>2.47</td>
+      <td>269</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98439" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade's_Malice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade's Malice.html" target="_blank" rel="noopener noreferrer">Scarblade's Malice</a></td>
+      <td>9.53</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37747</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.10</td>
+      <td>60.55</td>
+      <td>2.45</td>
+      <td>327</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98462" target="_blank" rel="noopener noreferrer"><img src="img/Giantfall.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Giantfall.html" target="_blank" rel="noopener noreferrer">Giantfall</a></td>
+      <td>6.29</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54899</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>64.55</td>
+      <td>66.97</td>
+      <td>2.42</td>
+      <td>109</td>
+      <td>66.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98527" target="_blank" rel="noopener noreferrer"><img src="img/Ashling's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling's Command.html" target="_blank" rel="noopener noreferrer">Ashling's Command</a></td>
+      <td>2.49</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>70711</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.65</td>
+      <td>60.96</td>
+      <td>2.31</td>
+      <td>730</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34263</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.55</td>
+      <td>59.62</td>
+      <td>2.07</td>
+      <td>520</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98449" target="_blank" rel="noopener noreferrer"><img src="img/Brambleback_Brute.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brambleback Brute.html" target="_blank" rel="noopener noreferrer">Brambleback Brute</a></td>
+      <td>10.05</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27831</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.45</td>
+      <td>60.50</td>
+      <td>2.05</td>
+      <td>481</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>43375</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.75</td>
+      <td>60.58</td>
+      <td>1.83</td>
+      <td>1177</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61599</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.10</td>
+      <td>59.85</td>
+      <td>1.75</td>
+      <td>259</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69907</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.15</td>
+      <td>58.82</td>
+      <td>1.67</td>
+      <td>119</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28903</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.30</td>
+      <td>61.95</td>
+      <td>1.65</td>
+      <td>226</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98428" target="_blank" rel="noopener noreferrer"><img src="img/Iron-Shield_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Iron-Shield Elf.html" target="_blank" rel="noopener noreferrer">Iron-Shield Elf</a></td>
+      <td>4.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22739</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.10</td>
+      <td>59.62</td>
+      <td>1.52</td>
+      <td>525</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98404" target="_blank" rel="noopener noreferrer"><img src="img/Auntie's_Sentence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Auntie's Sentence.html" target="_blank" rel="noopener noreferrer">Auntie's Sentence</a></td>
+      <td>8.46</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63743</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.90</td>
+      <td>59.23</td>
+      <td>1.33</td>
+      <td>363</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49003</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.75</td>
+      <td>60.40</td>
+      <td>0.65</td>
+      <td>101</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54363</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.45</td>
+      <td>58.04</td>
+      <td>0.59</td>
+      <td>112</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37211</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.80</td>
+      <td>61.36</td>
+      <td>0.56</td>
+      <td>176</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59723</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.75</td>
+      <td>57.21</td>
+      <td>0.46</td>
+      <td>423</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40695</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.60</td>
+      <td>56.98</td>
+      <td>0.38</td>
+      <td>179</td>
+      <td>50.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98473" target="_blank" rel="noopener noreferrer"><img src="img/Reckless_Ransacking.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reckless Ransacking.html" target="_blank" rel="noopener noreferrer">Reckless Ransacking</a></td>
+      <td>11.44</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38819</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>56.95</td>
+      <td>57.21</td>
+      <td>0.26</td>
+      <td>215</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98466" target="_blank" rel="noopener noreferrer"><img src="img/Hexing_Squelcher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hexing Squelcher.html" target="_blank" rel="noopener noreferrer">Hexing Squelcher</a></td>
+      <td>4.00</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64815</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.30</td>
+      <td>58.48</td>
+      <td>0.18</td>
+      <td>224</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98564" target="_blank" rel="noopener noreferrer"><img src="img/Shadow_Urchin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shadow Urchin.html" target="_blank" rel="noopener noreferrer">Shadow Urchin</a></td>
+      <td>3.21</td>
+      <td>BR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>65083</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.80</td>
+      <td>57.84</td>
+      <td>0.04</td>
+      <td>102</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98565" target="_blank" rel="noopener noreferrer"><img src="img/Stoic_Grove-Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stoic Grove-Guide.html" target="_blank" rel="noopener noreferrer">Stoic Grove-Guide</a></td>
+      <td>8.05</td>
+      <td>BG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31583</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.20</td>
+      <td>60.14</td>
+      <td>-0.06</td>
+      <td>281</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98438" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade_Scout.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade Scout.html" target="_blank" rel="noopener noreferrer">Scarblade Scout</a></td>
+      <td>6.65</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61063</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>62.90</td>
+      <td>62.71</td>
+      <td>-0.19</td>
+      <td>5651</td>
+      <td>62.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td>3.53</td>
+      <td>BR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>36943</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.00</td>
+      <td>57.28</td>
+      <td>-0.72</td>
+      <td>323</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54631</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.75</td>
+      <td>59.65</td>
+      <td>-1.10</td>
+      <td>114</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98526" target="_blank" rel="noopener noreferrer"><img src="img/Abigale,_Eloquent_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Abigale, Eloquent First-Year.html" target="_blank" rel="noopener noreferrer">Abigale, Eloquent First-Year</a></td>
+      <td>1.73</td>
+      <td>WB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>19523</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.35</td>
+      <td>57.14</td>
+      <td>-1.21</td>
+      <td>112</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19255</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.75</td>
+      <td>57.26</td>
+      <td>-1.49</td>
+      <td>117</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18183</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.65</td>
+      <td>59.09</td>
+      <td>-1.56</td>
+      <td>132</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48467</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.90</td>
+      <td>57.75</td>
+      <td>-2.15</td>
+      <td>142</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29171</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>57.50</td>
+      <td>55.34</td>
+      <td>-2.16</td>
+      <td>103</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98429" target="_blank" rel="noopener noreferrer"><img src="img/Moonglove_Extractor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonglove Extractor.html" target="_blank" rel="noopener noreferrer">Moonglove Extractor</a></td>
+      <td>9.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58651</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>61.40</td>
+      <td>58.82</td>
+      <td>-2.58</td>
+      <td>153</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>43911</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.45</td>
+      <td>57.86</td>
+      <td>-2.59</td>
+      <td>159</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66423</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.05</td>
+      <td>57.28</td>
+      <td>-2.77</td>
+      <td>103</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60259</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>59.05</td>
+      <td>55.62</td>
+      <td>-3.43</td>
+      <td>178</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12019</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>58.95</td>
+      <td>55.37</td>
+      <td>-3.58</td>
+      <td>121</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25687</th>
+      <td>rare</td>
+      <td>BR</td>
+      <td>3.53</td>
+      <td><a href=".//Grub's Command.html" target="_blank" rel="noopener noreferrer">Grub's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98550" target="_blank" rel="noopener noreferrer"><img src="img/Grub's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>62.9</td>
+      <td>60.15</td>
+      <td>51.26</td>
+      <td>-8.89</td>
+      <td>119</td>
+      <td>57.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98415" target="_blank" rel="noopener noreferrer"><img src="img/Creakwood_Safewright.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Creakwood Safewright.html" target="_blank" rel="noopener noreferrer">Creakwood Safewright</a></td>
+      <td>4.36</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

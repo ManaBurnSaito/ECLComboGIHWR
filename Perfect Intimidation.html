@@ -1,0 +1,1005 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>27718</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.65</td>
+      <td>57.25</td>
+      <td>6.60</td>
+      <td>131</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>42190</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.30</td>
+      <td>57.41</td>
+      <td>6.11</td>
+      <td>108</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98479" target="_blank" rel="noopener noreferrer"><img src="img/Sourbread_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sourbread Auntie.html" target="_blank" rel="noopener noreferrer">Sourbread Auntie</a></td>
+      <td>6.23</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58270</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>55.15</td>
+      <td>61.19</td>
+      <td>6.04</td>
+      <td>134</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98540" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Elf.html" target="_blank" rel="noopener noreferrer">Eclipsed Elf</a></td>
+      <td>3.80</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24502</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.20</td>
+      <td>57.93</td>
+      <td>5.73</td>
+      <td>145</td>
+      <td>57.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98411" target="_blank" rel="noopener noreferrer"><img src="img/Boggart_Mischief.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boggart Mischief.html" target="_blank" rel="noopener noreferrer">Boggart Mischief</a></td>
+      <td>5.07</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25574</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.35</td>
+      <td>57.63</td>
+      <td>5.28</td>
+      <td>118</td>
+      <td>57.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98415" target="_blank" rel="noopener noreferrer"><img src="img/Creakwood_Safewright.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Creakwood Safewright.html" target="_blank" rel="noopener noreferrer">Creakwood Safewright</a></td>
+      <td>4.36</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32810</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.20</td>
+      <td>56.39</td>
+      <td>5.19</td>
+      <td>133</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98443" target="_blank" rel="noopener noreferrer"><img src="img/Unbury.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unbury.html" target="_blank" rel="noopener noreferrer">Unbury</a></td>
+      <td>4.98</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48622</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.80</td>
+      <td>56.15</td>
+      <td>4.35</td>
+      <td>130</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98503" target="_blank" rel="noopener noreferrer"><img src="img/Midnight_Tilling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Midnight Tilling.html" target="_blank" rel="noopener noreferrer">Midnight Tilling</a></td>
+      <td>9.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43798</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.65</td>
+      <td>56.52</td>
+      <td>3.87</td>
+      <td>138</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29862</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.45</td>
+      <td>55.34</td>
+      <td>2.89</td>
+      <td>103</td>
+      <td>57.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98432" target="_blank" rel="noopener noreferrer"><img src="img/Mudbutton_Cursetosser.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mudbutton Cursetosser.html" target="_blank" rel="noopener noreferrer">Mudbutton Cursetosser</a></td>
+      <td>6.29</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70598</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.85</td>
+      <td>53.55</td>
+      <td>2.70</td>
+      <td>183</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>38438</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.55</td>
+      <td>53.21</td>
+      <td>2.66</td>
+      <td>218</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98465" target="_blank" rel="noopener noreferrer"><img src="img/Gristle_Glutton.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gristle Glutton.html" target="_blank" rel="noopener noreferrer">Gristle Glutton</a></td>
+      <td>8.69</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31738</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.70</td>
+      <td>52.88</td>
+      <td>2.18</td>
+      <td>191</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98439" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade's_Malice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade's Malice.html" target="_blank" rel="noopener noreferrer">Scarblade's Malice</a></td>
+      <td>9.53</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58002</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>53.15</td>
+      <td>54.93</td>
+      <td>1.78</td>
+      <td>142</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98539" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Boggart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Boggart.html" target="_blank" rel="noopener noreferrer">Eclipsed Boggart</a></td>
+      <td>5.58</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51034</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.80</td>
+      <td>53.49</td>
+      <td>1.69</td>
+      <td>172</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31470</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.40</td>
+      <td>54.00</td>
+      <td>1.60</td>
+      <td>250</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98438" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade_Scout.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade Scout.html" target="_blank" rel="noopener noreferrer">Scarblade Scout</a></td>
+      <td>6.65</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30666</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>47.30</td>
+      <td>48.43</td>
+      <td>1.13</td>
+      <td>1526</td>
+      <td>47.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td>10.18</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30130</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.70</td>
+      <td>52.47</td>
+      <td>0.77</td>
+      <td>162</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98433" target="_blank" rel="noopener noreferrer"><img src="img/Nameless_Inversion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nameless Inversion.html" target="_blank" rel="noopener noreferrer">Nameless Inversion</a></td>
+      <td>3.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>28790</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.50</td>
+      <td>53.12</td>
+      <td>0.62</td>
+      <td>128</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98428" target="_blank" rel="noopener noreferrer"><img src="img/Iron-Shield_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Iron-Shield Elf.html" target="_blank" rel="noopener noreferrer">Iron-Shield Elf</a></td>
+      <td>4.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36562</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.85</td>
+      <td>51.46</td>
+      <td>0.61</td>
+      <td>103</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28522</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>47.90</td>
+      <td>48.47</td>
+      <td>0.57</td>
+      <td>196</td>
+      <td>48.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98427" target="_blank" rel="noopener noreferrer"><img src="img/Heirloom_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Heirloom Auntie.html" target="_blank" rel="noopener noreferrer">Heirloom Auntie</a></td>
+      <td>9.90</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23966</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.00</td>
+      <td>49.54</td>
+      <td>0.54</td>
+      <td>216</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98409" target="_blank" rel="noopener noreferrer"><img src="img/Blighted_Blackthorn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blighted Blackthorn.html" target="_blank" rel="noopener noreferrer">Blighted Blackthorn</a></td>
+      <td>9.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>25038</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.70</td>
+      <td>51.91</td>
+      <td>0.21</td>
+      <td>366</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26914</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.30</td>
+      <td>49.43</td>
+      <td>0.13</td>
+      <td>174</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98420" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Seizer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Seizer.html" target="_blank" rel="noopener noreferrer">Dream Seizer</a></td>
+      <td>9.84</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23698</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.35</td>
+      <td>50.81</td>
+      <td>-0.54</td>
+      <td>307</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46478</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.15</td>
+      <td>50.43</td>
+      <td>-0.72</td>
+      <td>115</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98495" target="_blank" rel="noopener noreferrer"><img src="img/Dawn's_Light_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn's Light Archer.html" target="_blank" rel="noopener noreferrer">Dawn's Light Archer</a></td>
+      <td>8.47</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64970</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.00</td>
+      <td>48.95</td>
+      <td>-1.05</td>
+      <td>190</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98565" target="_blank" rel="noopener noreferrer"><img src="img/Stoic_Grove-Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stoic Grove-Guide.html" target="_blank" rel="noopener noreferrer">Stoic Grove-Guide</a></td>
+      <td>8.05</td>
+      <td>BG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27450</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.65</td>
+      <td>49.59</td>
+      <td>-1.06</td>
+      <td>123</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98422" target="_blank" rel="noopener noreferrer"><img src="img/Gnarlbark_Elm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gnarlbark Elm.html" target="_blank" rel="noopener noreferrer">Gnarlbark Elm</a></td>
+      <td>5.08</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26378</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.60</td>
+      <td>51.46</td>
+      <td>-1.14</td>
+      <td>206</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98418" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Eulogist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Eulogist.html" target="_blank" rel="noopener noreferrer">Dawnhand Eulogist</a></td>
+      <td>7.13</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35490</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.65</td>
+      <td>48.23</td>
+      <td>-1.42</td>
+      <td>141</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98454" target="_blank" rel="noopener noreferrer"><img src="img/Elder_Auntie.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Elder Auntie.html" target="_blank" rel="noopener noreferrer">Elder Auntie</a></td>
+      <td>9.37</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55054</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.15</td>
+      <td>50.42</td>
+      <td>-1.73</td>
+      <td>119</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98528" target="_blank" rel="noopener noreferrer"><img src="img/Boggart_Cursecrafter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boggart Cursecrafter.html" target="_blank" rel="noopener noreferrer">Boggart Cursecrafter</a></td>
+      <td>5.30</td>
+      <td>BR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33614</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>48.95</td>
+      <td>47.15</td>
+      <td>-1.80</td>
+      <td>123</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98447" target="_blank" rel="noopener noreferrer"><img src="img/Boneclub_Berserker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boneclub Berserker.html" target="_blank" rel="noopener noreferrer">Boneclub Berserker</a></td>
+      <td>10.71</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48354</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>52.10</td>
+      <td>50.28</td>
+      <td>-1.82</td>
+      <td>177</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31202</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.15</td>
+      <td>48.03</td>
+      <td>-2.12</td>
+      <td>152</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98437" target="_blank" rel="noopener noreferrer"><img src="img/Retched_Wretch.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Retched Wretch.html" target="_blank" rel="noopener noreferrer">Retched Wretch</a></td>
+      <td>7.52</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63094</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>54.35</td>
+      <td>51.72</td>
+      <td>-2.63</td>
+      <td>116</td>
+      <td>61.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98558" target="_blank" rel="noopener noreferrer"><img src="img/Morcant's_Loyalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morcant's Loyalist.html" target="_blank" rel="noopener noreferrer">Morcant's Loyalist</a></td>
+      <td>3.54</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23162</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.60</td>
+      <td>46.89</td>
+      <td>-2.71</td>
+      <td>241</td>
+      <td>51.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98406" target="_blank" rel="noopener noreferrer"><img src="img/Bile-Vial_Boggart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bile-Vial Boggart.html" target="_blank" rel="noopener noreferrer">Bile-Vial Boggart</a></td>
+      <td>9.43</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30934</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.00</td>
+      <td>47.06</td>
+      <td>-2.94</td>
+      <td>119</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98436" target="_blank" rel="noopener noreferrer"><img src="img/Requiting_Hex.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Requiting Hex.html" target="_blank" rel="noopener noreferrer">Requiting Hex</a></td>
+      <td>6.29</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>43262</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.95</td>
+      <td>47.93</td>
+      <td>-3.02</td>
+      <td>121</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22894</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.35</td>
+      <td>46.85</td>
+      <td>-3.50</td>
+      <td>111</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98405" target="_blank" rel="noopener noreferrer"><img src="img/Barbed_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Barbed Bloodletter.html" target="_blank" rel="noopener noreferrer">Barbed Bloodletter</a></td>
+      <td>10.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28254</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.60</td>
+      <td>44.96</td>
+      <td>-4.64</td>
+      <td>129</td>
+      <td>51.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98426" target="_blank" rel="noopener noreferrer"><img src="img/Gutsplitter_Gang.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gutsplitter Gang.html" target="_blank" rel="noopener noreferrer">Gutsplitter Gang</a></td>
+      <td>7.38</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63630</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.10</td>
+      <td>45.08</td>
+      <td>-5.02</td>
+      <td>122</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24770</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.95</td>
+      <td>44.90</td>
+      <td>-5.05</td>
+      <td>196</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98412" target="_blank" rel="noopener noreferrer"><img src="img/Boggart_Prankster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boggart Prankster.html" target="_blank" rel="noopener noreferrer">Boggart Prankster</a></td>
+      <td>9.82</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56126</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.00</td>
+      <td>43.75</td>
+      <td>-5.25</td>
+      <td>192</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98532" target="_blank" rel="noopener noreferrer"><img src="img/Chaos_Spewer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chaos Spewer.html" target="_blank" rel="noopener noreferrer">Chaos Spewer</a></td>
+      <td>9.49</td>
+      <td>BR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22626</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>50.30</td>
+      <td>45.05</td>
+      <td>-5.25</td>
+      <td>273</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98404" target="_blank" rel="noopener noreferrer"><img src="img/Auntie's_Sentence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Auntie's Sentence.html" target="_blank" rel="noopener noreferrer">Auntie's Sentence</a></td>
+      <td>8.46</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>29058</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.70</td>
+      <td>43.32</td>
+      <td>-6.38</td>
+      <td>187</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98429" target="_blank" rel="noopener noreferrer"><img src="img/Moonglove_Extractor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonglove Extractor.html" target="_blank" rel="noopener noreferrer">Moonglove Extractor</a></td>
+      <td>9.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49426</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>53.95</td>
+      <td>47.46</td>
+      <td>-6.49</td>
+      <td>118</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98506" target="_blank" rel="noopener noreferrer"><img src="img/Morcant's_Eyes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morcant's Eyes.html" target="_blank" rel="noopener noreferrer">Morcant's Eyes</a></td>
+      <td>4.54</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34954</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>51.40</td>
+      <td>44.00</td>
+      <td>-7.40</td>
+      <td>125</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62826</th>
+      <td>uncommon</td>
+      <td>B</td>
+      <td>10.18</td>
+      <td><a href=".//Perfect Intimidation.html" target="_blank" rel="noopener noreferrer">Perfect Intimidation</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98435" target="_blank" rel="noopener noreferrer"><img src="img/Perfect_Intimidation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>47.3</td>
+      <td>49.85</td>
+      <td>40.59</td>
+      <td>-9.26</td>
+      <td>170</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

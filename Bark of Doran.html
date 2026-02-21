@@ -1,0 +1,834 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>58965</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>55.55</td>
+      <td>63.77</td>
+      <td>8.22</td>
+      <td>138</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47441</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.70</td>
+      <td>58.57</td>
+      <td>6.87</td>
+      <td>210</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57357</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>53.85</td>
+      <td>59.23</td>
+      <td>5.38</td>
+      <td>130</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98537" target="_blank" rel="noopener noreferrer"><img src="img/Doran,_Besieged_by_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Doran, Besieged by Time.html" target="_blank" rel="noopener noreferrer">Doran, Besieged by Time</a></td>
+      <td>3.72</td>
+      <td>WBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10189</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.20</td>
+      <td>57.32</td>
+      <td>5.12</td>
+      <td>164</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21177</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.55</td>
+      <td>57.62</td>
+      <td>5.07</td>
+      <td>151</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23589</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.40</td>
+      <td>57.26</td>
+      <td>4.86</td>
+      <td>117</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67005</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.15</td>
+      <td>56.86</td>
+      <td>4.71</td>
+      <td>153</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64057</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>53.15</td>
+      <td>57.49</td>
+      <td>4.34</td>
+      <td>207</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98562" target="_blank" rel="noopener noreferrer"><img src="img/Reaping_Willow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reaping Willow.html" target="_blank" rel="noopener noreferrer">Reaping Willow</a></td>
+      <td>3.91</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4829</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.00</td>
+      <td>55.00</td>
+      <td>4.00</td>
+      <td>200</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13941</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.60</td>
+      <td>56.40</td>
+      <td>3.80</td>
+      <td>328</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10457</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.35</td>
+      <td>56.03</td>
+      <td>3.68</td>
+      <td>307</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18229</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>54.75</td>
+      <td>58.33</td>
+      <td>3.58</td>
+      <td>108</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6169</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.65</td>
+      <td>56.01</td>
+      <td>3.36</td>
+      <td>341</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70489</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.90</td>
+      <td>54.95</td>
+      <td>3.05</td>
+      <td>222</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68345</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.60</td>
+      <td>54.21</td>
+      <td>2.61</td>
+      <td>214</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>1345</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>49.40</td>
+      <td>51.84</td>
+      <td>2.44</td>
+      <td>1601</td>
+      <td>49.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td>10.47</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20641</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.65</td>
+      <td>54.68</td>
+      <td>2.03</td>
+      <td>139</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7509</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>53.30</td>
+      <td>55.22</td>
+      <td>1.92</td>
+      <td>134</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.50</td>
+      <td>53.16</td>
+      <td>1.66</td>
+      <td>158</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9385</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.85</td>
+      <td>53.40</td>
+      <td>1.55</td>
+      <td>309</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6705</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.40</td>
+      <td>53.81</td>
+      <td>1.41</td>
+      <td>223</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8849</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.50</td>
+      <td>52.90</td>
+      <td>1.40</td>
+      <td>155</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18497</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.15</td>
+      <td>53.45</td>
+      <td>1.30</td>
+      <td>174</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63521</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.15</td>
+      <td>51.87</td>
+      <td>0.72</td>
+      <td>241</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7777</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>53.90</td>
+      <td>54.29</td>
+      <td>0.39</td>
+      <td>140</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1881</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.20</td>
+      <td>50.91</td>
+      <td>-0.29</td>
+      <td>110</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98324" target="_blank" rel="noopener noreferrer"><img src="img/Burdened_Stoneback.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burdened Stoneback.html" target="_blank" rel="noopener noreferrer">Burdened Stoneback</a></td>
+      <td>5.89</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62449</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>53.20</td>
+      <td>52.65</td>
+      <td>-0.55</td>
+      <td>245</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59501</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>50.00</td>
+      <td>49.15</td>
+      <td>-0.85</td>
+      <td>118</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11797</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.20</td>
+      <td>51.32</td>
+      <td>-0.88</td>
+      <td>152</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9653</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.10</td>
+      <td>49.79</td>
+      <td>-1.31</td>
+      <td>237</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10725</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.50</td>
+      <td>50.74</td>
+      <td>-1.76</td>
+      <td>270</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23857</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>50.05</td>
+      <td>47.95</td>
+      <td>-2.10</td>
+      <td>171</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98409" target="_blank" rel="noopener noreferrer"><img src="img/Blighted_Blackthorn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blighted Blackthorn.html" target="_blank" rel="noopener noreferrer">Blighted Blackthorn</a></td>
+      <td>9.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56821</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>56.25</td>
+      <td>53.91</td>
+      <td>-2.34</td>
+      <td>115</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9921</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>53.85</td>
+      <td>51.22</td>
+      <td>-2.63</td>
+      <td>123</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98355" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Imbuer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Imbuer.html" target="_blank" rel="noopener noreferrer">Thoughtweft Imbuer</a></td>
+      <td>4.83</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10993</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>54.40</td>
+      <td>50.67</td>
+      <td>-3.73</td>
+      <td>150</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8045</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>50.45</td>
+      <td>45.28</td>
+      <td>-5.17</td>
+      <td>106</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98348" target="_blank" rel="noopener noreferrer"><img src="img/Reluctant_Dounguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reluctant Dounguard.html" target="_blank" rel="noopener noreferrer">Reluctant Dounguard</a></td>
+      <td>9.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4561</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>51.00</td>
+      <td>43.48</td>
+      <td>-7.52</td>
+      <td>115</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98335" target="_blank" rel="noopener noreferrer"><img src="img/Goldmeadow_Nomad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goldmeadow Nomad.html" target="_blank" rel="noopener noreferrer">Goldmeadow Nomad</a></td>
+      <td>9.50</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4025</th>
+      <td>uncommon</td>
+      <td>W</td>
+      <td>10.47</td>
+      <td><a href=".//Bark of Doran.html" target="_blank" rel="noopener noreferrer">Bark of Doran</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98321" target="_blank" rel="noopener noreferrer"><img src="img/Bark_of_Doran.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>49.4</td>
+      <td>52.25</td>
+      <td>44.55</td>
+      <td>-7.70</td>
+      <td>101</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+  </tbody>
+</table>

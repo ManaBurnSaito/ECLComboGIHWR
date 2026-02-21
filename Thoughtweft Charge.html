@@ -1,0 +1,2677 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>32625</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.25</td>
+      <td>65.46</td>
+      <td>10.21</td>
+      <td>194</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98442" target="_blank" rel="noopener noreferrer"><img src="img/Twilight_Diviner.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twilight Diviner.html" target="_blank" rel="noopener noreferrer">Twilight Diviner</a></td>
+      <td>3.58</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>51385</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.40</td>
+      <td>64.23</td>
+      <td>8.83</td>
+      <td>274</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98513" target="_blank" rel="noopener noreferrer"><img src="img/Sapling_Nursery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sapling Nursery.html" target="_blank" rel="noopener noreferrer">Sapling Nursery</a></td>
+      <td>2.90</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>61569</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.85</td>
+      <td>62.39</td>
+      <td>8.54</td>
+      <td>226</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24317</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.60</td>
+      <td>64.85</td>
+      <td>8.25</td>
+      <td>165</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98410" target="_blank" rel="noopener noreferrer"><img src="img/Bloodline_Bidding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bloodline Bidding.html" target="_blank" rel="noopener noreferrer">Bloodline Bidding</a></td>
+      <td>3.40</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>733</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.05</td>
+      <td>64.03</td>
+      <td>7.98</td>
+      <td>139</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98318" target="_blank" rel="noopener noreferrer"><img src="img/Adept_Watershaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adept Watershaper.html" target="_blank" rel="noopener noreferrer">Adept Watershaper</a></td>
+      <td>2.29</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>62373</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.30</td>
+      <td>64.61</td>
+      <td>7.31</td>
+      <td>178</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98555" target="_blank" rel="noopener noreferrer"><img src="img/Maralen,_Fae_Ascendant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Maralen, Fae Ascendant.html" target="_blank" rel="noopener noreferrer">Maralen, Fae Ascendant</a></td>
+      <td>2.65</td>
+      <td>UBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>26729</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.65</td>
+      <td>59.31</td>
+      <td>6.66</td>
+      <td>204</td>
+      <td>50.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98419" target="_blank" rel="noopener noreferrer"><img src="img/Dose_of_Dawnglow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dose of Dawnglow.html" target="_blank" rel="noopener noreferrer">Dose of Dawnglow</a></td>
+      <td>8.30</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>53261</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.60</td>
+      <td>63.68</td>
+      <td>6.08</td>
+      <td>424</td>
+      <td>60.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98520" target="_blank" rel="noopener noreferrer"><img src="img/Trystan,_Callous_Cultivator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Trystan, Callous Cultivator.html" target="_blank" rel="noopener noreferrer">Trystan, Callous Cultivator</a></td>
+      <td>2.81</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>47097</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.95</td>
+      <td>61.96</td>
+      <td>6.01</td>
+      <td>368</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98497" target="_blank" rel="noopener noreferrer"><img src="img/Formidable_Speaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Formidable Speaker.html" target="_blank" rel="noopener noreferrer">Formidable Speaker</a></td>
+      <td>2.12</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>27265</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>60.25</td>
+      <td>66.25</td>
+      <td>6.00</td>
+      <td>320</td>
+      <td>66.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98421" target="_blank" rel="noopener noreferrer"><img src="img/Gloom_Ripper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gloom Ripper.html" target="_blank" rel="noopener noreferrer">Gloom Ripper</a></td>
+      <td>2.51</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>44149</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.55</td>
+      <td>63.43</td>
+      <td>5.88</td>
+      <td>134</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98486" target="_blank" rel="noopener noreferrer"><img src="img/Aurora_Awakener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aurora Awakener.html" target="_blank" rel="noopener noreferrer">Aurora Awakener</a></td>
+      <td>1.72</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>1805</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.70</td>
+      <td>63.54</td>
+      <td>5.84</td>
+      <td>362</td>
+      <td>61.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98322" target="_blank" rel="noopener noreferrer"><img src="img/Brigid,_Clachan's_Heart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brigid, Clachan's Heart.html" target="_blank" rel="noopener noreferrer">Brigid, Clachan's Heart</a></td>
+      <td>2.33</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>45757</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.70</td>
+      <td>63.43</td>
+      <td>5.73</td>
+      <td>361</td>
+      <td>61.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98492" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Perfect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Perfect.html" target="_blank" rel="noopener noreferrer">Champions of the Perfect</a></td>
+      <td>2.14</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>44417</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.45</td>
+      <td>60.16</td>
+      <td>5.71</td>
+      <td>123</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98487" target="_blank" rel="noopener noreferrer"><img src="img/Bloom_Tender.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bloom Tender.html" target="_blank" rel="noopener noreferrer">Bloom Tender</a></td>
+      <td>2.36</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>5825</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.70</td>
+      <td>62.36</td>
+      <td>5.66</td>
+      <td>271</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98339" target="_blank" rel="noopener noreferrer"><img src="img/Kinscaer_Sentry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinscaer Sentry.html" target="_blank" rel="noopener noreferrer">Kinscaer Sentry</a></td>
+      <td>2.39</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10113</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.35</td>
+      <td>61.96</td>
+      <td>5.61</td>
+      <td>794</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98355" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Imbuer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Imbuer.html" target="_blank" rel="noopener noreferrer">Thoughtweft Imbuer</a></td>
+      <td>4.83</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2341</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.10</td>
+      <td>60.67</td>
+      <td>5.57</td>
+      <td>328</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98325" target="_blank" rel="noopener noreferrer"><img src="img/Champion_of_the_Clachan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champion of the Clachan.html" target="_blank" rel="noopener noreferrer">Champion of the Clachan</a></td>
+      <td>3.22</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>31017</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.55</td>
+      <td>59.02</td>
+      <td>5.47</td>
+      <td>205</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98436" target="_blank" rel="noopener noreferrer"><img src="img/Requiting_Hex.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Requiting Hex.html" target="_blank" rel="noopener noreferrer">Requiting Hex</a></td>
+      <td>6.29</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7433</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.70</td>
+      <td>59.85</td>
+      <td>5.15</td>
+      <td>274</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32357</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.50</td>
+      <td>62.16</td>
+      <td>4.66</td>
+      <td>111</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98441" target="_blank" rel="noopener noreferrer"><img src="img/Taster_of_Wares.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Taster of Wares.html" target="_blank" rel="noopener noreferrer">Taster of Wares</a></td>
+      <td>3.02</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>54601</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.50</td>
+      <td>61.16</td>
+      <td>4.66</td>
+      <td>242</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98526" target="_blank" rel="noopener noreferrer"><img src="img/Abigale,_Eloquent_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Abigale, Eloquent First-Year.html" target="_blank" rel="noopener noreferrer">Abigale, Eloquent First-Year</a></td>
+      <td>1.73</td>
+      <td>WB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>55673</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.15</td>
+      <td>61.79</td>
+      <td>4.64</td>
+      <td>335</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td>3.21</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>30213</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.25</td>
+      <td>59.87</td>
+      <td>4.62</td>
+      <td>319</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98433" target="_blank" rel="noopener noreferrer"><img src="img/Nameless_Inversion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nameless Inversion.html" target="_blank" rel="noopener noreferrer">Nameless Inversion</a></td>
+      <td>3.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68269</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.60</td>
+      <td>57.14</td>
+      <td>4.54</td>
+      <td>126</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58353</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>58.70</td>
+      <td>62.95</td>
+      <td>4.25</td>
+      <td>807</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98540" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Elf.html" target="_blank" rel="noopener noreferrer">Eclipsed Elf</a></td>
+      <td>3.80</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59961</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>59.00</td>
+      <td>63.04</td>
+      <td>4.04</td>
+      <td>368</td>
+      <td>63.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98546" target="_blank" rel="noopener noreferrer"><img src="img/Figure_of_Fable.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Figure of Fable.html" target="_blank" rel="noopener noreferrer">Figure of Fable</a></td>
+      <td>1.61</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>50849</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.00</td>
+      <td>58.77</td>
+      <td>3.77</td>
+      <td>701</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98511" target="_blank" rel="noopener noreferrer"><img src="img/Pummeler_for_Hire.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pummeler for Hire.html" target="_blank" rel="noopener noreferrer">Pummeler for Hire</a></td>
+      <td>5.23</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25657</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.90</td>
+      <td>59.61</td>
+      <td>3.71</td>
+      <td>661</td>
+      <td>57.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98415" target="_blank" rel="noopener noreferrer"><img src="img/Creakwood_Safewright.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Creakwood Safewright.html" target="_blank" rel="noopener noreferrer">Creakwood Safewright</a></td>
+      <td>4.36</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51653</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.55</td>
+      <td>59.21</td>
+      <td>3.66</td>
+      <td>380</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98514" target="_blank" rel="noopener noreferrer"><img src="img/Selfless_Safewright.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Selfless Safewright.html" target="_blank" rel="noopener noreferrer">Selfless Safewright</a></td>
+      <td>2.46</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>9577</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.35</td>
+      <td>57.91</td>
+      <td>3.56</td>
+      <td>993</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31553</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.95</td>
+      <td>59.15</td>
+      <td>3.20</td>
+      <td>1442</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98438" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade_Scout.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade Scout.html" target="_blank" rel="noopener noreferrer">Scarblade Scout</a></td>
+      <td>6.65</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>27801</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.20</td>
+      <td>57.36</td>
+      <td>3.16</td>
+      <td>401</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>71753</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.60</td>
+      <td>56.68</td>
+      <td>3.08</td>
+      <td>187</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98590" target="_blank" rel="noopener noreferrer"><img src="img/Temple_Garden.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temple Garden.html" target="_blank" rel="noopener noreferrer">Temple Garden</a></td>
+      <td>5.14</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>7969</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.40</td>
+      <td>59.46</td>
+      <td>3.06</td>
+      <td>523</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9309</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.95</td>
+      <td>60.00</td>
+      <td>3.05</td>
+      <td>170</td>
+      <td>59.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98352" target="_blank" rel="noopener noreferrer"><img src="img/Slumbering_Walker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Slumbering Walker.html" target="_blank" rel="noopener noreferrer">Slumbering Walker</a></td>
+      <td>2.16</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>53797</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.25</td>
+      <td>58.28</td>
+      <td>3.03</td>
+      <td>676</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98523" target="_blank" rel="noopener noreferrer"><img src="img/Vinebred_Brawler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Vinebred Brawler.html" target="_blank" rel="noopener noreferrer">Vinebred Brawler</a></td>
+      <td>5.94</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58889</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>58.40</td>
+      <td>61.40</td>
+      <td>3.00</td>
+      <td>1070</td>
+      <td>62.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98542" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Kithkin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Kithkin.html" target="_blank" rel="noopener noreferrer">Eclipsed Kithkin</a></td>
+      <td>4.09</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7701</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.80</td>
+      <td>58.78</td>
+      <td>2.98</td>
+      <td>410</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22709</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.85</td>
+      <td>56.77</td>
+      <td>2.92</td>
+      <td>539</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98404" target="_blank" rel="noopener noreferrer"><img src="img/Auntie's_Sentence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Auntie's Sentence.html" target="_blank" rel="noopener noreferrer">Auntie's Sentence</a></td>
+      <td>8.46</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67197</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.65</td>
+      <td>57.57</td>
+      <td>2.92</td>
+      <td>1657</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22977</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.90</td>
+      <td>56.80</td>
+      <td>2.90</td>
+      <td>206</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98405" target="_blank" rel="noopener noreferrer"><img src="img/Barbed_Bloodletter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Barbed Bloodletter.html" target="_blank" rel="noopener noreferrer">Barbed Bloodletter</a></td>
+      <td>10.76</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56477</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.70</td>
+      <td>55.41</td>
+      <td>2.71</td>
+      <td>444</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>197</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.00</td>
+      <td>56.64</td>
+      <td>2.64</td>
+      <td>648</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52189</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.00</td>
+      <td>56.57</td>
+      <td>2.57</td>
+      <td>327</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98516" target="_blank" rel="noopener noreferrer"><img src="img/Spry_and_Mighty.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spry and Mighty.html" target="_blank" rel="noopener noreferrer">Spry and Mighty</a></td>
+      <td>3.36</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>4217</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.75</td>
+      <td>57.28</td>
+      <td>2.53</td>
+      <td>426</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67733</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>58.25</td>
+      <td>60.71</td>
+      <td>2.46</td>
+      <td>112</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98575" target="_blank" rel="noopener noreferrer"><img src="img/Chronicle_of_Victory.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chronicle of Victory.html" target="_blank" rel="noopener noreferrer">Chronicle of Victory</a></td>
+      <td>1.21</td>
+      <td></td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>29141</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.25</td>
+      <td>55.69</td>
+      <td>2.44</td>
+      <td>720</td>
+      <td>52.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98429" target="_blank" rel="noopener noreferrer"><img src="img/Moonglove_Extractor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonglove Extractor.html" target="_blank" rel="noopener noreferrer">Moonglove Extractor</a></td>
+      <td>9.30</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>28873</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.05</td>
+      <td>58.48</td>
+      <td>2.43</td>
+      <td>631</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98428" target="_blank" rel="noopener noreferrer"><img src="img/Iron-Shield_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Iron-Shield Elf.html" target="_blank" rel="noopener noreferrer">Iron-Shield Elf</a></td>
+      <td>4.82</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2609</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.45</td>
+      <td>57.85</td>
+      <td>2.40</td>
+      <td>624</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98326" target="_blank" rel="noopener noreferrer"><img src="img/Clachan_Festival.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Clachan Festival.html" target="_blank" rel="noopener noreferrer">Clachan Festival</a></td>
+      <td>4.64</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>61301</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>58.15</td>
+      <td>60.50</td>
+      <td>2.35</td>
+      <td>319</td>
+      <td>61.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98551" target="_blank" rel="noopener noreferrer"><img src="img/High_Perfect_Morcant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//High Perfect Morcant.html" target="_blank" rel="noopener noreferrer">High Perfect Morcant</a></td>
+      <td>2.50</td>
+      <td>BG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>49509</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.50</td>
+      <td>59.84</td>
+      <td>2.34</td>
+      <td>757</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98506" target="_blank" rel="noopener noreferrer"><img src="img/Morcant's_Eyes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morcant's Eyes.html" target="_blank" rel="noopener noreferrer">Morcant's Eyes</a></td>
+      <td>4.54</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25121</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.25</td>
+      <td>57.52</td>
+      <td>2.27</td>
+      <td>831</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48973</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.50</td>
+      <td>57.75</td>
+      <td>2.25</td>
+      <td>2078</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32893</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.75</td>
+      <td>56.95</td>
+      <td>2.20</td>
+      <td>367</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98443" target="_blank" rel="noopener noreferrer"><img src="img/Unbury.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unbury.html" target="_blank" rel="noopener noreferrer">Unbury</a></td>
+      <td>4.98</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3949</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.85</td>
+      <td>56.02</td>
+      <td>2.17</td>
+      <td>241</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98332" target="_blank" rel="noopener noreferrer"><img src="img/Evershrike's_Gift.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evershrike's Gift.html" target="_blank" rel="noopener noreferrer">Evershrike's Gift</a></td>
+      <td>8.18</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8505</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.55</td>
+      <td>55.63</td>
+      <td>2.08</td>
+      <td>142</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98349" target="_blank" rel="noopener noreferrer"><img src="img/Rhys,_the_Evermore.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rhys, the Evermore.html" target="_blank" rel="noopener noreferrer">Rhys, the Evermore</a></td>
+      <td>2.83</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>50313</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.45</td>
+      <td>57.51</td>
+      <td>2.06</td>
+      <td>579</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98509" target="_blank" rel="noopener noreferrer"><img src="img/Prismabasher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismabasher.html" target="_blank" rel="noopener noreferrer">Prismabasher</a></td>
+      <td>4.69</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>465</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.75</td>
+      <td>56.78</td>
+      <td>2.03</td>
+      <td>428</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23781</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.90</td>
+      <td>56.84</td>
+      <td>1.94</td>
+      <td>855</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26461</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.15</td>
+      <td>58.08</td>
+      <td>1.93</td>
+      <td>1362</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98418" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Eulogist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Eulogist.html" target="_blank" rel="noopener noreferrer">Dawnhand Eulogist</a></td>
+      <td>7.13</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46293</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.80</td>
+      <td>56.72</td>
+      <td>1.92</td>
+      <td>1777</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98494" target="_blank" rel="noopener noreferrer"><img src="img/Crossroads_Watcher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Crossroads Watcher.html" target="_blank" rel="noopener noreferrer">Crossroads Watcher</a></td>
+      <td>8.17</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43881</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.20</td>
+      <td>58.06</td>
+      <td>1.86</td>
+      <td>2315</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49241</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.60</td>
+      <td>58.35</td>
+      <td>1.75</td>
+      <td>922</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98505" target="_blank" rel="noopener noreferrer"><img src="img/Moon-Vigil_Adherents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moon-Vigil Adherents.html" target="_blank" rel="noopener noreferrer">Moon-Vigil Adherents</a></td>
+      <td>3.60</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8773</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.55</td>
+      <td>55.28</td>
+      <td>1.73</td>
+      <td>284</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98350" target="_blank" rel="noopener noreferrer"><img src="img/Riverguard's_Reflexes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Riverguard's Reflexes.html" target="_blank" rel="noopener noreferrer">Riverguard's Reflexes</a></td>
+      <td>10.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54065</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.30</td>
+      <td>58.03</td>
+      <td>1.73</td>
+      <td>903</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98524" target="_blank" rel="noopener noreferrer"><img src="img/Virulent_Emissary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Virulent Emissary.html" target="_blank" rel="noopener noreferrer">Virulent Emissary</a></td>
+      <td>3.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>24049</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.55</td>
+      <td>54.26</td>
+      <td>1.71</td>
+      <td>223</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98409" target="_blank" rel="noopener noreferrer"><img src="img/Blighted_Blackthorn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blighted Blackthorn.html" target="_blank" rel="noopener noreferrer">Blighted Blackthorn</a></td>
+      <td>9.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60497</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.05</td>
+      <td>55.59</td>
+      <td>1.54</td>
+      <td>1011</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51921</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.25</td>
+      <td>53.77</td>
+      <td>1.52</td>
+      <td>212</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98515" target="_blank" rel="noopener noreferrer"><img src="img/Shimmerwilds_Growth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmerwilds Growth.html" target="_blank" rel="noopener noreferrer">Shimmerwilds Growth</a></td>
+      <td>7.06</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65053</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.55</td>
+      <td>55.06</td>
+      <td>1.51</td>
+      <td>1106</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98565" target="_blank" rel="noopener noreferrer"><img src="img/Stoic_Grove-Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stoic Grove-Guide.html" target="_blank" rel="noopener noreferrer">Stoic Grove-Guide</a></td>
+      <td>8.05</td>
+      <td>BG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2073</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.70</td>
+      <td>55.17</td>
+      <td>1.47</td>
+      <td>348</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98324" target="_blank" rel="noopener noreferrer"><img src="img/Burdened_Stoneback.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burdened Stoneback.html" target="_blank" rel="noopener noreferrer">Burdened Stoneback</a></td>
+      <td>5.89</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62105</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.70</td>
+      <td>58.16</td>
+      <td>1.46</td>
+      <td>294</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98554" target="_blank" rel="noopener noreferrer"><img src="img/Lluwen,_Imperfect_Naturalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lluwen, Imperfect Naturalist.html" target="_blank" rel="noopener noreferrer">Lluwen, Imperfect Naturalist</a></td>
+      <td>2.51</td>
+      <td>BG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>5557</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.25</td>
+      <td>57.66</td>
+      <td>1.41</td>
+      <td>796</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98338" target="_blank" rel="noopener noreferrer"><img src="img/Kinsbaile_Aspirant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinsbaile Aspirant.html" target="_blank" rel="noopener noreferrer">Kinsbaile Aspirant</a></td>
+      <td>5.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62909</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.40</td>
+      <td>54.71</td>
+      <td>1.31</td>
+      <td>488</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70681</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.40</td>
+      <td>55.65</td>
+      <td>1.25</td>
+      <td>1035</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65857</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.60</td>
+      <td>57.73</td>
+      <td>1.13</td>
+      <td>996</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98568" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Lieutenant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Lieutenant.html" target="_blank" rel="noopener noreferrer">Thoughtweft Lieutenant</a></td>
+      <td>4.59</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>45221</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.35</td>
+      <td>56.36</td>
+      <td>1.01</td>
+      <td>873</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98490" target="_blank" rel="noopener noreferrer"><img src="img/Bristlebane_Outrider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bristlebane Outrider.html" target="_blank" rel="noopener noreferrer">Bristlebane Outrider</a></td>
+      <td>5.53</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46025</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>51.90</td>
+      <td>52.80</td>
+      <td>0.90</td>
+      <td>447</td>
+      <td>49.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98493" target="_blank" rel="noopener noreferrer"><img src="img/Chomping_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chomping Changeling.html" target="_blank" rel="noopener noreferrer">Chomping Changeling</a></td>
+      <td>6.83</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48705</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.35</td>
+      <td>56.24</td>
+      <td>0.89</td>
+      <td>1058</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98503" target="_blank" rel="noopener noreferrer"><img src="img/Midnight_Tilling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Midnight Tilling.html" target="_blank" rel="noopener noreferrer">Midnight Tilling</a></td>
+      <td>9.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48169</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.05</td>
+      <td>56.93</td>
+      <td>0.88</td>
+      <td>678</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98501" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Dignitary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Dignitary.html" target="_blank" rel="noopener noreferrer">Lys Alana Dignitary</a></td>
+      <td>4.88</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48437</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.65</td>
+      <td>56.52</td>
+      <td>0.87</td>
+      <td>2063</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51117</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.35</td>
+      <td>56.16</td>
+      <td>0.81</td>
+      <td>1592</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44953</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.10</td>
+      <td>57.91</td>
+      <td>0.81</td>
+      <td>411</td>
+      <td>59.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98489" target="_blank" rel="noopener noreferrer"><img src="img/Bristlebane_Battler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bristlebane Battler.html" target="_blank" rel="noopener noreferrer">Bristlebane Battler</a></td>
+      <td>2.09</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>66125</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>59.10</td>
+      <td>59.81</td>
+      <td>0.71</td>
+      <td>321</td>
+      <td>63.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98569" target="_blank" rel="noopener noreferrer"><img src="img/Trystan's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Trystan's Command.html" target="_blank" rel="noopener noreferrer">Trystan's Command</a></td>
+      <td>2.31</td>
+      <td>BG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64249</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.65</td>
+      <td>56.32</td>
+      <td>0.67</td>
+      <td>348</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98562" target="_blank" rel="noopener noreferrer"><img src="img/Reaping_Willow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reaping Willow.html" target="_blank" rel="noopener noreferrer">Reaping Willow</a></td>
+      <td>3.91</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52993</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.40</td>
+      <td>55.00</td>
+      <td>0.60</td>
+      <td>9165</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td>7.10</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10917</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.00</td>
+      <td>55.60</td>
+      <td>0.60</td>
+      <td>241</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63713</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.65</td>
+      <td>54.13</td>
+      <td>0.48</td>
+      <td>763</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68001</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.05</td>
+      <td>54.46</td>
+      <td>0.41</td>
+      <td>202</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98576" target="_blank" rel="noopener noreferrer"><img src="img/Dawn-Blessed_Pennant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn-Blessed Pennant.html" target="_blank" rel="noopener noreferrer">Dawn-Blessed Pennant</a></td>
+      <td>7.30</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>44685</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.95</td>
+      <td>55.35</td>
+      <td>0.40</td>
+      <td>860</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98488" target="_blank" rel="noopener noreferrer"><img src="img/Blossoming_Defense.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossoming Defense.html" target="_blank" rel="noopener noreferrer">Blossoming Defense</a></td>
+      <td>6.04</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10381</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.70</td>
+      <td>55.03</td>
+      <td>0.33</td>
+      <td>1432</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71217</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.25</td>
+      <td>54.55</td>
+      <td>0.30</td>
+      <td>209</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98588" target="_blank" rel="noopener noreferrer"><img src="img/Overgrown_Tomb.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Overgrown Tomb.html" target="_blank" rel="noopener noreferrer">Overgrown Tomb</a></td>
+      <td>4.91</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>46829</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.25</td>
+      <td>55.54</td>
+      <td>0.29</td>
+      <td>1001</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98496" target="_blank" rel="noopener noreferrer"><img src="img/Dundoolin_Weaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dundoolin Weaver.html" target="_blank" rel="noopener noreferrer">Dundoolin Weaver</a></td>
+      <td>4.19</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27533</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.20</td>
+      <td>54.40</td>
+      <td>0.20</td>
+      <td>307</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98422" target="_blank" rel="noopener noreferrer"><img src="img/Gnarlbark_Elm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gnarlbark Elm.html" target="_blank" rel="noopener noreferrer">Gnarlbark Elm</a></td>
+      <td>5.08</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4753</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.50</td>
+      <td>53.69</td>
+      <td>0.19</td>
+      <td>935</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98335" target="_blank" rel="noopener noreferrer"><img src="img/Goldmeadow_Nomad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goldmeadow Nomad.html" target="_blank" rel="noopener noreferrer">Goldmeadow Nomad</a></td>
+      <td>9.50</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68805</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.40</td>
+      <td>56.59</td>
+      <td>0.19</td>
+      <td>440</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63177</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.90</td>
+      <td>58.06</td>
+      <td>0.16</td>
+      <td>825</td>
+      <td>61.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98558" target="_blank" rel="noopener noreferrer"><img src="img/Morcant's_Loyalist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morcant's Loyalist.html" target="_blank" rel="noopener noreferrer">Morcant's Loyalist</a></td>
+      <td>3.54</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6361</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.15</td>
+      <td>55.27</td>
+      <td>0.12</td>
+      <td>939</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49777</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.30</td>
+      <td>54.25</td>
+      <td>-0.05</td>
+      <td>341</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98507" target="_blank" rel="noopener noreferrer"><img src="img/Mutable_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mutable Explorer.html" target="_blank" rel="noopener noreferrer">Mutable Explorer</a></td>
+      <td>2.79</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>4485</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.30</td>
+      <td>54.25</td>
+      <td>-0.05</td>
+      <td>1154</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98334" target="_blank" rel="noopener noreferrer"><img src="img/Gallant_Fowlknight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gallant Fowlknight.html" target="_blank" rel="noopener noreferrer">Gallant Fowlknight</a></td>
+      <td>9.18</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57549</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.35</td>
+      <td>56.29</td>
+      <td>-0.06</td>
+      <td>151</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98537" target="_blank" rel="noopener noreferrer"><img src="img/Doran,_Besieged_by_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Doran, Besieged by Time.html" target="_blank" rel="noopener noreferrer">Doran, Besieged by Time</a></td>
+      <td>3.72</td>
+      <td>WBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>31821</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.25</td>
+      <td>54.14</td>
+      <td>-0.11</td>
+      <td>567</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98439" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade's_Malice.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade's Malice.html" target="_blank" rel="noopener noreferrer">Scarblade's Malice</a></td>
+      <td>9.53</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35037</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.95</td>
+      <td>54.81</td>
+      <td>-0.14</td>
+      <td>104</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26997</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.85</td>
+      <td>52.66</td>
+      <td>-0.19</td>
+      <td>188</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98420" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Seizer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Seizer.html" target="_blank" rel="noopener noreferrer">Dream Seizer</a></td>
+      <td>9.84</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47901</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.75</td>
+      <td>52.53</td>
+      <td>-0.22</td>
+      <td>158</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98500" target="_blank" rel="noopener noreferrer"><img src="img/Luminollusk.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Luminollusk.html" target="_blank" rel="noopener noreferrer">Luminollusk</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>50045</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.45</td>
+      <td>56.19</td>
+      <td>-0.26</td>
+      <td>856</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98508" target="_blank" rel="noopener noreferrer"><img src="img/Pitiless_Fists.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pitiless Fists.html" target="_blank" rel="noopener noreferrer">Pitiless Fists</a></td>
+      <td>4.26</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11185</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.90</td>
+      <td>56.53</td>
+      <td>-0.37</td>
+      <td>329</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46561</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.70</td>
+      <td>54.30</td>
+      <td>-0.40</td>
+      <td>1186</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98495" target="_blank" rel="noopener noreferrer"><img src="img/Dawn's_Light_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn's Light Archer.html" target="_blank" rel="noopener noreferrer">Dawn's Light Archer</a></td>
+      <td>8.47</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52457</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.10</td>
+      <td>53.66</td>
+      <td>-0.44</td>
+      <td>1640</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98517" target="_blank" rel="noopener noreferrer"><img src="img/Surly_Farrier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Surly Farrier.html" target="_blank" rel="noopener noreferrer">Surly Farrier</a></td>
+      <td>8.64</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8237</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.95</td>
+      <td>52.50</td>
+      <td>-0.45</td>
+      <td>739</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98348" target="_blank" rel="noopener noreferrer"><img src="img/Reluctant_Dounguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reluctant Dounguard.html" target="_blank" rel="noopener noreferrer">Reluctant Dounguard</a></td>
+      <td>9.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9845</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.60</td>
+      <td>52.97</td>
+      <td>-0.63</td>
+      <td>538</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47365</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.80</td>
+      <td>54.08</td>
+      <td>-0.72</td>
+      <td>882</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98498" target="_blank" rel="noopener noreferrer"><img src="img/Gilt-Leaf's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gilt-Leaf's Embrace.html" target="_blank" rel="noopener noreferrer">Gilt-Leaf's Embrace</a></td>
+      <td>9.68</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5289</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>59.35</td>
+      <td>58.40</td>
+      <td>-0.95</td>
+      <td>238</td>
+      <td>64.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98337" target="_blank" rel="noopener noreferrer"><img src="img/Kinbinding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinbinding.html" target="_blank" rel="noopener noreferrer">Kinbinding</a></td>
+      <td>1.84</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>53529</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.85</td>
+      <td>51.85</td>
+      <td>-1.00</td>
+      <td>405</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98522" target="_blank" rel="noopener noreferrer"><img src="img/Unforgiving_Aim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unforgiving Aim.html" target="_blank" rel="noopener noreferrer">Unforgiving Aim</a></td>
+      <td>10.48</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5021</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.50</td>
+      <td>52.47</td>
+      <td>-1.03</td>
+      <td>587</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54333</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.20</td>
+      <td>51.58</td>
+      <td>-1.62</td>
+      <td>601</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63445</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.85</td>
+      <td>54.22</td>
+      <td>-1.63</td>
+      <td>367</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65589</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.95</td>
+      <td>52.30</td>
+      <td>-1.65</td>
+      <td>174</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98567" target="_blank" rel="noopener noreferrer"><img src="img/Tam,_Mindful_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tam, Mindful First-Year.html" target="_blank" rel="noopener noreferrer">Tam, Mindful First-Year</a></td>
+      <td>2.21</td>
+      <td>UG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>26193</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>56.70</td>
+      <td>54.87</td>
+      <td>-1.83</td>
+      <td>195</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98417" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Dissident.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Dissident.html" target="_blank" rel="noopener noreferrer">Dawnhand Dissident</a></td>
+      <td>2.54</td>
+      <td>B</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>39593</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.60</td>
+      <td>53.77</td>
+      <td>-1.83</td>
+      <td>106</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68537</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.10</td>
+      <td>51.85</td>
+      <td>-2.25</td>
+      <td>351</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52725</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>51.95</td>
+      <td>49.69</td>
+      <td>-2.26</td>
+      <td>163</td>
+      <td>49.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98518" target="_blank" rel="noopener noreferrer"><img src="img/Tend_the_Sprigs.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tend the Sprigs.html" target="_blank" rel="noopener noreferrer">Tend the Sprigs</a></td>
+      <td>10.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70413</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.00</td>
+      <td>51.53</td>
+      <td>-2.47</td>
+      <td>229</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98585" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Realms.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Realms.html" target="_blank" rel="noopener noreferrer">Eclipsed Realms</a></td>
+      <td>7.94</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47633</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.20</td>
+      <td>51.66</td>
+      <td>-2.54</td>
+      <td>993</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6897</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.90</td>
+      <td>52.32</td>
+      <td>-2.58</td>
+      <td>323</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69877</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.90</td>
+      <td>50.18</td>
+      <td>-2.72</td>
+      <td>273</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>32089</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.40</td>
+      <td>51.38</td>
+      <td>-3.02</td>
+      <td>109</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98440" target="_blank" rel="noopener noreferrer"><img src="img/Shimmercreep.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmercreep.html" target="_blank" rel="noopener noreferrer">Shimmercreep</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60765</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>53.30</td>
+      <td>50.00</td>
+      <td>-3.30</td>
+      <td>138</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98549" target="_blank" rel="noopener noreferrer"><img src="img/Glister_Bairn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glister Bairn.html" target="_blank" rel="noopener noreferrer">Glister Bairn</a></td>
+      <td>7.02</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3681</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.40</td>
+      <td>50.70</td>
+      <td>-4.70</td>
+      <td>213</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59693</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.50</td>
+      <td>47.80</td>
+      <td>-4.70</td>
+      <td>567</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62641</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>55.70</td>
+      <td>50.95</td>
+      <td>-4.75</td>
+      <td>316</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>1269</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.25</td>
+      <td>47.50</td>
+      <td>-4.75</td>
+      <td>160</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98320" target="_blank" rel="noopener noreferrer"><img src="img/Appeal_to_Eirdu.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Appeal to Eirdu.html" target="_blank" rel="noopener noreferrer">Appeal to Eirdu</a></td>
+      <td>11.25</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6093</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.10</td>
+      <td>49.18</td>
+      <td>-4.92</td>
+      <td>122</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98340" target="_blank" rel="noopener noreferrer"><img src="img/Kithkeeper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kithkeeper.html" target="_blank" rel="noopener noreferrer">Kithkeeper</a></td>
+      <td>7.05</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30481</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>52.90</td>
+      <td>47.17</td>
+      <td>-5.73</td>
+      <td>106</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98434" target="_blank" rel="noopener noreferrer"><img src="img/Nightmare_Sower.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nightmare Sower.html" target="_blank" rel="noopener noreferrer">Nightmare Sower</a></td>
+      <td>7.10</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1001</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>57.55</td>
+      <td>51.54</td>
+      <td>-6.01</td>
+      <td>130</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98319" target="_blank" rel="noopener noreferrer"><img src="img/Ajani,_Outland_Chaperone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ajani, Outland Chaperone.html" target="_blank" rel="noopener noreferrer">Ajani, Outland Chaperone</a></td>
+      <td>1.53</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>43345</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>7.1</td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>54.4</td>
+      <td>54.50</td>
+      <td>47.62</td>
+      <td>-6.88</td>
+      <td>105</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

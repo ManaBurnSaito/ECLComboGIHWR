@@ -1,0 +1,2810 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>9159</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.75</td>
+      <td>72.85</td>
+      <td>13.10</td>
+      <td>151</td>
+      <td>59.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98352" target="_blank" rel="noopener noreferrer"><img src="img/Slumbering_Walker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Slumbering Walker.html" target="_blank" rel="noopener noreferrer">Slumbering Walker</a></td>
+      <td>2.16</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>41587</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>61.50</td>
+      <td>74.40</td>
+      <td>12.90</td>
+      <td>125</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98477" target="_blank" rel="noopener noreferrer"><img src="img/Soul_Immolation.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soul Immolation.html" target="_blank" rel="noopener noreferrer">Soul Immolation</a></td>
+      <td>2.33</td>
+      <td>R</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>65171</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.35</td>
+      <td>70.85</td>
+      <td>11.50</td>
+      <td>223</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98566" target="_blank" rel="noopener noreferrer"><img src="img/Sygg's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg's Command.html" target="_blank" rel="noopener noreferrer">Sygg's Command</a></td>
+      <td>3.52</td>
+      <td>WU</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>5139</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>62.15</td>
+      <td>72.84</td>
+      <td>10.69</td>
+      <td>162</td>
+      <td>64.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98337" target="_blank" rel="noopener noreferrer"><img src="img/Kinbinding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinbinding.html" target="_blank" rel="noopener noreferrer">Kinbinding</a></td>
+      <td>1.84</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>13715</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.60</td>
+      <td>70.06</td>
+      <td>10.46</td>
+      <td>177</td>
+      <td>59.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98369" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra's_Answer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra's Answer.html" target="_blank" rel="noopener noreferrer">Glen Elendra's Answer</a></td>
+      <td>4.59</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>5943</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.90</td>
+      <td>67.32</td>
+      <td>10.42</td>
+      <td>153</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98340" target="_blank" rel="noopener noreferrer"><img src="img/Kithkeeper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kithkeeper.html" target="_blank" rel="noopener noreferrer">Kithkeeper</a></td>
+      <td>7.05</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69459</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>54.90</td>
+      <td>65.04</td>
+      <td>10.14</td>
+      <td>123</td>
+      <td>49.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98582" target="_blank" rel="noopener noreferrer"><img src="img/Springleaf_Drum.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Springleaf Drum.html" target="_blank" rel="noopener noreferrer">Springleaf Drum</a></td>
+      <td>9.35</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41319</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.05</td>
+      <td>66.75</td>
+      <td>9.70</td>
+      <td>379</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98476" target="_blank" rel="noopener noreferrer"><img src="img/Sizzling_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sizzling Changeling.html" target="_blank" rel="noopener noreferrer">Sizzling Changeling</a></td>
+      <td>5.25</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67315</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.40</td>
+      <td>69.87</td>
+      <td>9.47</td>
+      <td>156</td>
+      <td>60.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98574" target="_blank" rel="noopener noreferrer"><img src="img/Wistfulness.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wistfulness.html" target="_blank" rel="noopener noreferrer">Wistfulness</a></td>
+      <td>1.66</td>
+      <td>UG</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>34083</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.10</td>
+      <td>65.52</td>
+      <td>9.42</td>
+      <td>116</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98449" target="_blank" rel="noopener noreferrer"><img src="img/Brambleback_Brute.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brambleback Brute.html" target="_blank" rel="noopener noreferrer">Brambleback Brute</a></td>
+      <td>10.05</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54719</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>63.10</td>
+      <td>72.00</td>
+      <td>8.90</td>
+      <td>350</td>
+      <td>66.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98527" target="_blank" rel="noopener noreferrer"><img src="img/Ashling's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling's Command.html" target="_blank" rel="noopener noreferrer">Ashling's Command</a></td>
+      <td>2.49</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>62223</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.10</td>
+      <td>68.91</td>
+      <td>8.81</td>
+      <td>119</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98555" target="_blank" rel="noopener noreferrer"><img src="img/Maralen,_Fae_Ascendant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Maralen, Fae Ascendant.html" target="_blank" rel="noopener noreferrer">Maralen, Fae Ascendant</a></td>
+      <td>2.65</td>
+      <td>UBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>8623</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.35</td>
+      <td>64.56</td>
+      <td>8.21</td>
+      <td>158</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98350" target="_blank" rel="noopener noreferrer"><img src="img/Riverguard's_Reflexes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Riverguard's Reflexes.html" target="_blank" rel="noopener noreferrer">Riverguard's Reflexes</a></td>
+      <td>10.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68119</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.40</td>
+      <td>63.00</td>
+      <td>7.60</td>
+      <td>227</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68655</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.20</td>
+      <td>66.75</td>
+      <td>7.55</td>
+      <td>397</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>38103</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.50</td>
+      <td>64.79</td>
+      <td>7.29</td>
+      <td>142</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98464" target="_blank" rel="noopener noreferrer"><img src="img/Goliath_Daydreamer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goliath Daydreamer.html" target="_blank" rel="noopener noreferrer">Goliath Daydreamer</a></td>
+      <td>2.90</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10767</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.80</td>
+      <td>64.94</td>
+      <td>7.14</td>
+      <td>1081</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59007</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.85</td>
+      <td>67.94</td>
+      <td>7.09</td>
+      <td>761</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15055</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>61.00</td>
+      <td>67.84</td>
+      <td>6.84</td>
+      <td>199</td>
+      <td>62.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98374" target="_blank" rel="noopener noreferrer"><img src="img/Loch_Mare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Loch Mare.html" target="_blank" rel="noopener noreferrer">Loch Mare</a></td>
+      <td>1.77</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>11571</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.40</td>
+      <td>63.06</td>
+      <td>6.66</td>
+      <td>517</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98361" target="_blank" rel="noopener noreferrer"><img src="img/Aquitect's_Defenses.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aquitect's Defenses.html" target="_blank" rel="noopener noreferrer">Aquitect's Defenses</a></td>
+      <td>10.44</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20147</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.30</td>
+      <td>66.93</td>
+      <td>6.63</td>
+      <td>381</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98394" target="_blank" rel="noopener noreferrer"><img src="img/Sygg,_Wanderwine_Wisdom.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg, Wanderwine Wisdom.html" target="_blank" rel="noopener noreferrer">Sygg, Wanderwine Wisdom</a></td>
+      <td>2.38</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>64367</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.30</td>
+      <td>66.91</td>
+      <td>6.61</td>
+      <td>278</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98563" target="_blank" rel="noopener noreferrer"><img src="img/Sanar,_Innovative_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sanar, Innovative First-Year.html" target="_blank" rel="noopener noreferrer">Sanar, Innovative First-Year</a></td>
+      <td>2.10</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>59543</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.30</td>
+      <td>61.86</td>
+      <td>6.56</td>
+      <td>485</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>33815</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.75</td>
+      <td>64.29</td>
+      <td>6.54</td>
+      <td>364</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98448" target="_blank" rel="noopener noreferrer"><img src="img/Boulder_Dash.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boulder Dash.html" target="_blank" rel="noopener noreferrer">Boulder Dash</a></td>
+      <td>4.86</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18003</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.20</td>
+      <td>65.61</td>
+      <td>6.41</td>
+      <td>884</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11035</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.70</td>
+      <td>66.11</td>
+      <td>6.41</td>
+      <td>543</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36227</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.00</td>
+      <td>65.30</td>
+      <td>6.30</td>
+      <td>536</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12375</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.60</td>
+      <td>66.84</td>
+      <td>6.24</td>
+      <td>392</td>
+      <td>61.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98364" target="_blank" rel="noopener noreferrer"><img src="img/Disruptor_of_Currents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Disruptor of Currents.html" target="_blank" rel="noopener noreferrer">Disruptor of Currents</a></td>
+      <td>2.50</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>58471</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.95</td>
+      <td>66.17</td>
+      <td>6.22</td>
+      <td>736</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21755</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.40</td>
+      <td>61.54</td>
+      <td>6.14</td>
+      <td>325</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98401" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Distracter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Distracter.html" target="_blank" rel="noopener noreferrer">Wanderwine Distracter</a></td>
+      <td>10.93</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24971</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.05</td>
+      <td>64.16</td>
+      <td>6.11</td>
+      <td>226</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23631</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.70</td>
+      <td>63.74</td>
+      <td>6.04</td>
+      <td>273</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37299</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.20</td>
+      <td>64.23</td>
+      <td>6.03</td>
+      <td>942</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>15591</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.85</td>
+      <td>63.56</td>
+      <td>5.71</td>
+      <td>118</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98376" target="_blank" rel="noopener noreferrer"><img src="img/Mirrorform.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mirrorform.html" target="_blank" rel="noopener noreferrer">Mirrorform</a></td>
+      <td>3.53</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>69727</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.70</td>
+      <td>61.35</td>
+      <td>5.65</td>
+      <td>163</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12107</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>61.05</td>
+      <td>66.67</td>
+      <td>5.62</td>
+      <td>282</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98363" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Shoal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Shoal.html" target="_blank" rel="noopener noreferrer">Champions of the Shoal</a></td>
+      <td>2.80</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>12911</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.35</td>
+      <td>63.95</td>
+      <td>5.60</td>
+      <td>957</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98366" target="_blank" rel="noopener noreferrer"><img src="img/Glamer_Gifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamer Gifter.html" target="_blank" rel="noopener noreferrer">Glamer Gifter</a></td>
+      <td>4.81</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41051</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.35</td>
+      <td>63.89</td>
+      <td>5.54</td>
+      <td>457</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98475" target="_blank" rel="noopener noreferrer"><img src="img/Sear.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sear.html" target="_blank" rel="noopener noreferrer">Sear</a></td>
+      <td>3.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7551</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.60</td>
+      <td>64.08</td>
+      <td>5.48</td>
+      <td>387</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62491</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.50</td>
+      <td>63.91</td>
+      <td>5.41</td>
+      <td>1560</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31403</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.75</td>
+      <td>64.15</td>
+      <td>5.40</td>
+      <td>106</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98438" target="_blank" rel="noopener noreferrer"><img src="img/Scarblade_Scout.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Scarblade Scout.html" target="_blank" rel="noopener noreferrer">Scarblade Scout</a></td>
+      <td>6.65</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19343</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.90</td>
+      <td>62.28</td>
+      <td>5.38</td>
+      <td>1002</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36495</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.20</td>
+      <td>62.57</td>
+      <td>5.37</td>
+      <td>903</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37031</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.35</td>
+      <td>64.69</td>
+      <td>5.34</td>
+      <td>589</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33011</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.15</td>
+      <td>65.41</td>
+      <td>5.26</td>
+      <td>266</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98444" target="_blank" rel="noopener noreferrer"><img src="img/Ashling,_Rekindled.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling, Rekindled.html" target="_blank" rel="noopener noreferrer">Ashling, Rekindled</a></td>
+      <td>3.04</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18271</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.05</td>
+      <td>65.26</td>
+      <td>5.21</td>
+      <td>734</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65439</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.75</td>
+      <td>61.93</td>
+      <td>5.18</td>
+      <td>176</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98567" target="_blank" rel="noopener noreferrer"><img src="img/Tam,_Mindful_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tam, Mindful First-Year.html" target="_blank" rel="noopener noreferrer">Tam, Mindful First-Year</a></td>
+      <td>2.21</td>
+      <td>UG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>41855</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.50</td>
+      <td>62.60</td>
+      <td>5.10</td>
+      <td>393</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98478" target="_blank" rel="noopener noreferrer"><img src="img/Soulbright_Seeker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Soulbright Seeker.html" target="_blank" rel="noopener noreferrer">Soulbright Seeker</a></td>
+      <td>7.00</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35959</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.35</td>
+      <td>61.44</td>
+      <td>5.09</td>
+      <td>485</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20415</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.20</td>
+      <td>63.24</td>
+      <td>5.04</td>
+      <td>778</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98396" target="_blank" rel="noopener noreferrer"><img src="img/Tanufel_Rimespeaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tanufel Rimespeaker.html" target="_blank" rel="noopener noreferrer">Tanufel Rimespeaker</a></td>
+      <td>4.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>315</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.55</td>
+      <td>62.58</td>
+      <td>5.03</td>
+      <td>302</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43195</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.30</td>
+      <td>62.32</td>
+      <td>5.02</td>
+      <td>812</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61419</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.65</td>
+      <td>61.65</td>
+      <td>5.00</td>
+      <td>206</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>30331</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.70</td>
+      <td>60.67</td>
+      <td>4.97</td>
+      <td>178</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98434" target="_blank" rel="noopener noreferrer"><img src="img/Nightmare_Sower.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nightmare Sower.html" target="_blank" rel="noopener noreferrer">Nightmare Sower</a></td>
+      <td>7.10</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34887</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.75</td>
+      <td>62.64</td>
+      <td>4.89</td>
+      <td>1068</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36763</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.55</td>
+      <td>61.40</td>
+      <td>4.85</td>
+      <td>702</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56327</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.50</td>
+      <td>60.34</td>
+      <td>4.84</td>
+      <td>416</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13179</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.60</td>
+      <td>61.42</td>
+      <td>4.82</td>
+      <td>876</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98367" target="_blank" rel="noopener noreferrer"><img src="img/Glamermite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamermite.html" target="_blank" rel="noopener noreferrer">Glamermite</a></td>
+      <td>9.45</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34351</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.80</td>
+      <td>60.58</td>
+      <td>4.78</td>
+      <td>208</td>
+      <td>51.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98450" target="_blank" rel="noopener noreferrer"><img src="img/Burning_Curiosity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burning Curiosity.html" target="_blank" rel="noopener noreferrer">Burning Curiosity</a></td>
+      <td>10.22</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6479</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.95</td>
+      <td>61.73</td>
+      <td>4.78</td>
+      <td>392</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98342" target="_blank" rel="noopener noreferrer"><img src="img/Meanders_Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Meanders Guide.html" target="_blank" rel="noopener noreferrer">Meanders Guide</a></td>
+      <td>5.85</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13983</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.90</td>
+      <td>62.64</td>
+      <td>4.74</td>
+      <td>1175</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39175</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.45</td>
+      <td>62.09</td>
+      <td>4.64</td>
+      <td>182</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98468" target="_blank" rel="noopener noreferrer"><img src="img/Kindle_the_Inner_Flame.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kindle the Inner Flame.html" target="_blank" rel="noopener noreferrer">Kindle the Inner Flame</a></td>
+      <td>8.70</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7283</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.50</td>
+      <td>62.09</td>
+      <td>4.59</td>
+      <td>211</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19611</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>62.00</td>
+      <td>66.56</td>
+      <td>4.56</td>
+      <td>314</td>
+      <td>64.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98392" target="_blank" rel="noopener noreferrer"><img src="img/Sunderflock.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sunderflock.html" target="_blank" rel="noopener noreferrer">Sunderflock</a></td>
+      <td>2.59</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>17467</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.05</td>
+      <td>64.59</td>
+      <td>4.54</td>
+      <td>1076</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70799</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.35</td>
+      <td>60.85</td>
+      <td>4.50</td>
+      <td>212</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98587" target="_blank" rel="noopener noreferrer"><img src="img/Hallowed_Fountain.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hallowed Fountain.html" target="_blank" rel="noopener noreferrer">Hallowed Fountain</a></td>
+      <td>5.30</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>15323</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.65</td>
+      <td>62.12</td>
+      <td>4.47</td>
+      <td>520</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98375" target="_blank" rel="noopener noreferrer"><img src="img/Lofty_Dreams.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lofty Dreams.html" target="_blank" rel="noopener noreferrer">Lofty Dreams</a></td>
+      <td>6.74</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20951</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.55</td>
+      <td>60.98</td>
+      <td>4.43</td>
+      <td>369</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98398" target="_blank" rel="noopener noreferrer"><img src="img/Thirst_for_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thirst for Identity.html" target="_blank" rel="noopener noreferrer">Thirst for Identity</a></td>
+      <td>7.92</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6747</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.70</td>
+      <td>62.07</td>
+      <td>4.37</td>
+      <td>203</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14787</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.95</td>
+      <td>61.20</td>
+      <td>4.25</td>
+      <td>616</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98373" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Mystic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Mystic.html" target="_blank" rel="noopener noreferrer">Kulrath Mystic</a></td>
+      <td>10.03</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70263</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.80</td>
+      <td>60.87</td>
+      <td>4.07</td>
+      <td>138</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98585" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Realms.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Realms.html" target="_blank" rel="noopener noreferrer">Eclipsed Realms</a></td>
+      <td>7.94</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21487</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.20</td>
+      <td>62.25</td>
+      <td>4.05</td>
+      <td>816</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98400" target="_blank" rel="noopener noreferrer"><img src="img/Unwelcome_Sprite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unwelcome Sprite.html" target="_blank" rel="noopener noreferrer">Unwelcome Sprite</a></td>
+      <td>5.55</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13447</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.10</td>
+      <td>62.09</td>
+      <td>3.99</td>
+      <td>335</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98368" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra_Guardian.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra Guardian.html" target="_blank" rel="noopener noreferrer">Glen Elendra Guardian</a></td>
+      <td>2.56</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>39443</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.40</td>
+      <td>62.39</td>
+      <td>3.99</td>
+      <td>1013</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17735</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.50</td>
+      <td>59.45</td>
+      <td>3.95</td>
+      <td>471</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98385" target="_blank" rel="noopener noreferrer"><img src="img/Run_Away_Together.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Run Away Together.html" target="_blank" rel="noopener noreferrer">Run Away Together</a></td>
+      <td>10.46</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50163</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.25</td>
+      <td>61.90</td>
+      <td>3.65</td>
+      <td>126</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98509" target="_blank" rel="noopener noreferrer"><img src="img/Prismabasher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismabasher.html" target="_blank" rel="noopener noreferrer">Prismabasher</a></td>
+      <td>4.69</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56863</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>61.55</td>
+      <td>65.16</td>
+      <td>3.61</td>
+      <td>729</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22291</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.70</td>
+      <td>60.31</td>
+      <td>3.61</td>
+      <td>640</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98403" target="_blank" rel="noopener noreferrer"><img src="img/Wild_Unraveling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wild Unraveling.html" target="_blank" rel="noopener noreferrer">Wild Unraveling</a></td>
+      <td>10.26</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9427</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.15</td>
+      <td>60.75</td>
+      <td>3.60</td>
+      <td>749</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22559</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.65</td>
+      <td>60.18</td>
+      <td>3.53</td>
+      <td>113</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98404" target="_blank" rel="noopener noreferrer"><img src="img/Auntie's_Sentence.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Auntie's Sentence.html" target="_blank" rel="noopener noreferrer">Auntie's Sentence</a></td>
+      <td>8.46</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61687</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.45</td>
+      <td>59.86</td>
+      <td>3.41</td>
+      <td>142</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98553" target="_blank" rel="noopener noreferrer"><img src="img/Kirol,_Attentive_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kirol, Attentive First-Year.html" target="_blank" rel="noopener noreferrer">Kirol, Attentive First-Year</a></td>
+      <td>3.33</td>
+      <td>WR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>8891</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.80</td>
+      <td>60.12</td>
+      <td>3.32</td>
+      <td>504</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18539</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.45</td>
+      <td>60.73</td>
+      <td>3.28</td>
+      <td>1072</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56595</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.35</td>
+      <td>62.60</td>
+      <td>3.25</td>
+      <td>131</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98534" target="_blank" rel="noopener noreferrer"><img src="img/Deceit.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deceit.html" target="_blank" rel="noopener noreferrer">Deceit</a></td>
+      <td>1.77</td>
+      <td>UB</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>70531</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.20</td>
+      <td>60.38</td>
+      <td>3.18</td>
+      <td>1108</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68387</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.90</td>
+      <td>60.05</td>
+      <td>3.15</td>
+      <td>766</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16931</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.15</td>
+      <td>59.20</td>
+      <td>3.05</td>
+      <td>299</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98382" target="_blank" rel="noopener noreferrer"><img src="img/Rime_Chill.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rime Chill.html" target="_blank" rel="noopener noreferrer">Rime Chill</a></td>
+      <td>8.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.80</td>
+      <td>59.83</td>
+      <td>3.03</td>
+      <td>727</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63295</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.65</td>
+      <td>61.67</td>
+      <td>3.02</td>
+      <td>287</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3531</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.20</td>
+      <td>61.21</td>
+      <td>3.01</td>
+      <td>495</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60615</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.10</td>
+      <td>59.02</td>
+      <td>2.92</td>
+      <td>183</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98549" target="_blank" rel="noopener noreferrer"><img src="img/Glister_Bairn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glister Bairn.html" target="_blank" rel="noopener noreferrer">Glister Bairn</a></td>
+      <td>7.02</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22023</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.35</td>
+      <td>61.25</td>
+      <td>2.90</td>
+      <td>578</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td>6.16</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7819</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.20</td>
+      <td>62.08</td>
+      <td>2.88</td>
+      <td>414</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11839</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.50</td>
+      <td>60.27</td>
+      <td>2.77</td>
+      <td>1865</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10499</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.65</td>
+      <td>60.40</td>
+      <td>2.75</td>
+      <td>793</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21219</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.85</td>
+      <td>60.45</td>
+      <td>2.60</td>
+      <td>1894</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9695</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.40</td>
+      <td>58.99</td>
+      <td>2.59</td>
+      <td>434</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20683</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.95</td>
+      <td>60.43</td>
+      <td>2.48</td>
+      <td>1567</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63563</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.45</td>
+      <td>58.90</td>
+      <td>2.45</td>
+      <td>365</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37567</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.65</td>
+      <td>59.05</td>
+      <td>2.40</td>
+      <td>232</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98462" target="_blank" rel="noopener noreferrer"><img src="img/Giantfall.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Giantfall.html" target="_blank" rel="noopener noreferrer">Giantfall</a></td>
+      <td>6.29</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60079</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.60</td>
+      <td>59.87</td>
+      <td>2.27</td>
+      <td>1099</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>31939</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.20</td>
+      <td>59.31</td>
+      <td>2.11</td>
+      <td>145</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98440" target="_blank" rel="noopener noreferrer"><img src="img/Shimmercreep.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmercreep.html" target="_blank" rel="noopener noreferrer">Shimmercreep</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62759</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.20</td>
+      <td>58.20</td>
+      <td>2.00</td>
+      <td>1067</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26847</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.65</td>
+      <td>57.59</td>
+      <td>1.94</td>
+      <td>224</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98420" target="_blank" rel="noopener noreferrer"><img src="img/Dream_Seizer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dream Seizer.html" target="_blank" rel="noopener noreferrer">Dream Seizer</a></td>
+      <td>9.84</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>66243</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.60</td>
+      <td>60.53</td>
+      <td>1.93</td>
+      <td>684</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14519</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.55</td>
+      <td>57.34</td>
+      <td>1.79</td>
+      <td>293</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td>8.53</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19879</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.35</td>
+      <td>58.55</td>
+      <td>1.20</td>
+      <td>719</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98393" target="_blank" rel="noopener noreferrer"><img src="img/Swat_Away.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Swat Away.html" target="_blank" rel="noopener noreferrer">Swat Away</a></td>
+      <td>6.33</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15859</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.60</td>
+      <td>58.76</td>
+      <td>1.16</td>
+      <td>531</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98377" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_the_Mind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle the Mind.html" target="_blank" rel="noopener noreferrer">Noggle the Mind</a></td>
+      <td>5.76</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16395</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.00</td>
+      <td>58.97</td>
+      <td>0.97</td>
+      <td>870</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98380" target="_blank" rel="noopener noreferrer"><img src="img/Omni-Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Omni-Changeling.html" target="_blank" rel="noopener noreferrer">Omni-Changeling</a></td>
+      <td>4.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10231</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.50</td>
+      <td>58.43</td>
+      <td>0.93</td>
+      <td>356</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4603</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.30</td>
+      <td>57.14</td>
+      <td>0.84</td>
+      <td>105</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98335" target="_blank" rel="noopener noreferrer"><img src="img/Goldmeadow_Nomad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goldmeadow Nomad.html" target="_blank" rel="noopener noreferrer">Goldmeadow Nomad</a></td>
+      <td>9.50</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2459</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.25</td>
+      <td>59.06</td>
+      <td>0.81</td>
+      <td>127</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98326" target="_blank" rel="noopener noreferrer"><img src="img/Clachan_Festival.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Clachan Festival.html" target="_blank" rel="noopener noreferrer">Clachan Festival</a></td>
+      <td>4.64</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>19075</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.30</td>
+      <td>57.94</td>
+      <td>0.64</td>
+      <td>970</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4871</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.30</td>
+      <td>56.86</td>
+      <td>0.56</td>
+      <td>408</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6211</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.95</td>
+      <td>58.39</td>
+      <td>0.44</td>
+      <td>781</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16663</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.20</td>
+      <td>57.55</td>
+      <td>0.35</td>
+      <td>603</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98381" target="_blank" rel="noopener noreferrer"><img src="img/Pestered_Wellguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pestered Wellguard.html" target="_blank" rel="noopener noreferrer">Pestered Wellguard</a></td>
+      <td>4.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12643</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.00</td>
+      <td>60.22</td>
+      <td>0.22</td>
+      <td>7439</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td>2.54</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>14251</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.60</td>
+      <td>56.63</td>
+      <td>0.03</td>
+      <td>166</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98371" target="_blank" rel="noopener noreferrer"><img src="img/Harmonized_Crescendo.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Harmonized Crescendo.html" target="_blank" rel="noopener noreferrer">Harmonized Crescendo</a></td>
+      <td>4.79</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>38371</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.90</td>
+      <td>56.76</td>
+      <td>-0.14</td>
+      <td>259</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98465" target="_blank" rel="noopener noreferrer"><img src="img/Gristle_Glutton.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gristle Glutton.html" target="_blank" rel="noopener noreferrer">Gristle Glutton</a></td>
+      <td>8.69</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42659</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.90</td>
+      <td>55.71</td>
+      <td>-0.19</td>
+      <td>210</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98481" target="_blank" rel="noopener noreferrer"><img src="img/Squawkroaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Squawkroaster.html" target="_blank" rel="noopener noreferrer">Squawkroaster</a></td>
+      <td>7.58</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66779</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.40</td>
+      <td>56.19</td>
+      <td>-0.21</td>
+      <td>331</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98572" target="_blank" rel="noopener noreferrer"><img src="img/Voracious_Tome-Skimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Voracious Tome-Skimmer.html" target="_blank" rel="noopener noreferrer">Voracious Tome-Skimmer</a></td>
+      <td>7.62</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>51771</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>55.05</td>
+      <td>54.74</td>
+      <td>-0.31</td>
+      <td>137</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98515" target="_blank" rel="noopener noreferrer"><img src="img/Shimmerwilds_Growth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmerwilds Growth.html" target="_blank" rel="noopener noreferrer">Shimmerwilds Growth</a></td>
+      <td>7.06</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60347</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.85</td>
+      <td>56.25</td>
+      <td>-0.60</td>
+      <td>304</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43731</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>59.00</td>
+      <td>57.84</td>
+      <td>-1.16</td>
+      <td>185</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54183</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.00</td>
+      <td>54.75</td>
+      <td>-1.25</td>
+      <td>221</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35691</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>60.10</td>
+      <td>58.62</td>
+      <td>-1.48</td>
+      <td>203</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98455" target="_blank" rel="noopener noreferrer"><img src="img/End-Blaze_Epiphany.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//End-Blaze Epiphany.html" target="_blank" rel="noopener noreferrer">End-Blaze Epiphany</a></td>
+      <td>2.77</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>57131</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.15</td>
+      <td>56.57</td>
+      <td>-1.58</td>
+      <td>251</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98536" target="_blank" rel="noopener noreferrer"><img src="img/Deepway_Navigator.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepway Navigator.html" target="_blank" rel="noopener noreferrer">Deepway Navigator</a></td>
+      <td>3.92</td>
+      <td>WU</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>8355</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.35</td>
+      <td>54.72</td>
+      <td>-1.63</td>
+      <td>106</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98349" target="_blank" rel="noopener noreferrer"><img src="img/Rhys,_the_Evermore.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rhys, the Evermore.html" target="_blank" rel="noopener noreferrer">Rhys, the Evermore</a></td>
+      <td>2.83</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>48287</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.45</td>
+      <td>56.72</td>
+      <td>-1.73</td>
+      <td>134</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>1923</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.50</td>
+      <td>54.55</td>
+      <td>-1.95</td>
+      <td>121</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98324" target="_blank" rel="noopener noreferrer"><img src="img/Burdened_Stoneback.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burdened Stoneback.html" target="_blank" rel="noopener noreferrer">Burdened Stoneback</a></td>
+      <td>5.89</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4067</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.55</td>
+      <td>55.49</td>
+      <td>-2.06</td>
+      <td>328</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47483</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.00</td>
+      <td>54.55</td>
+      <td>-2.45</td>
+      <td>253</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>583</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.85</td>
+      <td>56.07</td>
+      <td>-2.78</td>
+      <td>173</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98318" target="_blank" rel="noopener noreferrer"><img src="img/Adept_Watershaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adept Watershaper.html" target="_blank" rel="noopener noreferrer">Adept Watershaper</a></td>
+      <td>2.29</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>71335</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>56.40</td>
+      <td>53.12</td>
+      <td>-3.28</td>
+      <td>160</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98589" target="_blank" rel="noopener noreferrer"><img src="img/Steam_Vents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Steam Vents.html" target="_blank" rel="noopener noreferrer">Steam Vents</a></td>
+      <td>5.40</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>67047</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.45</td>
+      <td>54.07</td>
+      <td>-3.38</td>
+      <td>135</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50967</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.15</td>
+      <td>54.68</td>
+      <td>-3.47</td>
+      <td>139</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>30063</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.05</td>
+      <td>54.05</td>
+      <td>-4.00</td>
+      <td>111</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98433" target="_blank" rel="noopener noreferrer"><img src="img/Nameless_Inversion.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Nameless Inversion.html" target="_blank" rel="noopener noreferrer">Nameless Inversion</a></td>
+      <td>3.54</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27651</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.00</td>
+      <td>52.88</td>
+      <td>-4.12</td>
+      <td>104</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18807</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>54.35</td>
+      <td>50.00</td>
+      <td>-4.35</td>
+      <td>132</td>
+      <td>48.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td>10.12</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64099</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.45</td>
+      <td>54.03</td>
+      <td>-4.42</td>
+      <td>124</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98562" target="_blank" rel="noopener noreferrer"><img src="img/Reaping_Willow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reaping Willow.html" target="_blank" rel="noopener noreferrer">Reaping Willow</a></td>
+      <td>3.91</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34619</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>57.25</td>
+      <td>52.51</td>
+      <td>-4.74</td>
+      <td>179</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98451" target="_blank" rel="noopener noreferrer"><img src="img/Champion_of_the_Path.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champion of the Path.html" target="_blank" rel="noopener noreferrer">Champion of the Path</a></td>
+      <td>3.60</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>16127</th>
+      <td>rare</td>
+      <td>U</td>
+      <td>2.54</td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>60.0</td>
+      <td>58.35</td>
+      <td>50.88</td>
+      <td>-7.47</td>
+      <td>114</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98378" target="_blank" rel="noopener noreferrer"><img src="img/Oko,_Lorwyn_Liege.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Oko, Lorwyn Liege.html" target="_blank" rel="noopener noreferrer">Oko, Lorwyn Liege</a></td>
+      <td>1.82</td>
+      <td>U</td>
+      <td>mythic</td>
+    </tr>
+  </tbody>
+</table>

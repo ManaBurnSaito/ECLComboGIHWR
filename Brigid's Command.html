@@ -1,0 +1,1898 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1011</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.30</td>
+      <td>77.88</td>
+      <td>17.58</td>
+      <td>113</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98319" target="_blank" rel="noopener noreferrer"><img src="img/Ajani,_Outland_Chaperone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ajani, Outland Chaperone.html" target="_blank" rel="noopener noreferrer">Ajani, Outland Chaperone</a></td>
+      <td>1.53</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>58899</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.15</td>
+      <td>71.22</td>
+      <td>10.07</td>
+      <td>900</td>
+      <td>62.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98542" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Kithkin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Kithkin.html" target="_blank" rel="noopener noreferrer">Eclipsed Kithkin</a></td>
+      <td>4.09</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2351</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.85</td>
+      <td>67.51</td>
+      <td>9.66</td>
+      <td>277</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98325" target="_blank" rel="noopener noreferrer"><img src="img/Champion_of_the_Clachan.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champion of the Clachan.html" target="_blank" rel="noopener noreferrer">Champion of the Clachan</a></td>
+      <td>3.22</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>70423</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>65.38</td>
+      <td>8.63</td>
+      <td>130</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98585" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Realms.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Realms.html" target="_blank" rel="noopener noreferrer">Eclipsed Realms</a></td>
+      <td>7.94</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2083</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.45</td>
+      <td>64.52</td>
+      <td>8.07</td>
+      <td>341</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98324" target="_blank" rel="noopener noreferrer"><img src="img/Burdened_Stoneback.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burdened Stoneback.html" target="_blank" rel="noopener noreferrer">Burdened Stoneback</a></td>
+      <td>5.89</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>59971</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.75</td>
+      <td>69.72</td>
+      <td>7.97</td>
+      <td>218</td>
+      <td>63.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98546" target="_blank" rel="noopener noreferrer"><img src="img/Figure_of_Fable.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Figure of Fable.html" target="_blank" rel="noopener noreferrer">Figure of Fable</a></td>
+      <td>1.61</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>51663</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.30</td>
+      <td>66.21</td>
+      <td>7.91</td>
+      <td>145</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98514" target="_blank" rel="noopener noreferrer"><img src="img/Selfless_Safewright.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Selfless Safewright.html" target="_blank" rel="noopener noreferrer">Selfless Safewright</a></td>
+      <td>2.46</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>52735</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.70</td>
+      <td>62.60</td>
+      <td>7.90</td>
+      <td>131</td>
+      <td>49.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98518" target="_blank" rel="noopener noreferrer"><img src="img/Tend_the_Sprigs.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tend the Sprigs.html" target="_blank" rel="noopener noreferrer">Tend the Sprigs</a></td>
+      <td>10.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5299</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>62.10</td>
+      <td>69.88</td>
+      <td>7.78</td>
+      <td>249</td>
+      <td>64.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98337" target="_blank" rel="noopener noreferrer"><img src="img/Kinbinding.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinbinding.html" target="_blank" rel="noopener noreferrer">Kinbinding</a></td>
+      <td>1.84</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>3959</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.60</td>
+      <td>64.09</td>
+      <td>7.49</td>
+      <td>220</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98332" target="_blank" rel="noopener noreferrer"><img src="img/Evershrike's_Gift.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evershrike's Gift.html" target="_blank" rel="noopener noreferrer">Evershrike's Gift</a></td>
+      <td>8.18</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>45231</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.10</td>
+      <td>65.57</td>
+      <td>7.47</td>
+      <td>610</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98490" target="_blank" rel="noopener noreferrer"><img src="img/Bristlebane_Outrider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bristlebane Outrider.html" target="_blank" rel="noopener noreferrer">Bristlebane Outrider</a></td>
+      <td>5.53</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48983</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.25</td>
+      <td>65.43</td>
+      <td>7.18</td>
+      <td>1692</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>475</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.50</td>
+      <td>64.61</td>
+      <td>7.11</td>
+      <td>243</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98317" target="_blank" rel="noopener noreferrer"><img src="img/Rooftop_Percher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rooftop Percher.html" target="_blank" rel="noopener noreferrer">Rooftop Percher</a></td>
+      <td>8.90</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46839</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.00</td>
+      <td>64.52</td>
+      <td>6.52</td>
+      <td>606</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98496" target="_blank" rel="noopener noreferrer"><img src="img/Dundoolin_Weaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dundoolin Weaver.html" target="_blank" rel="noopener noreferrer">Dundoolin Weaver</a></td>
+      <td>4.19</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>2619</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.20</td>
+      <td>64.21</td>
+      <td>6.01</td>
+      <td>598</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98326" target="_blank" rel="noopener noreferrer"><img src="img/Clachan_Festival.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Clachan Festival.html" target="_blank" rel="noopener noreferrer">Clachan Festival</a></td>
+      <td>4.64</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68815</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.15</td>
+      <td>65.06</td>
+      <td>5.91</td>
+      <td>269</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98579" target="_blank" rel="noopener noreferrer"><img src="img/Gathering_Stone.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gathering Stone.html" target="_blank" rel="noopener noreferrer">Gathering Stone</a></td>
+      <td>4.26</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9319</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.70</td>
+      <td>65.52</td>
+      <td>5.82</td>
+      <td>174</td>
+      <td>59.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98352" target="_blank" rel="noopener noreferrer"><img src="img/Slumbering_Walker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Slumbering Walker.html" target="_blank" rel="noopener noreferrer">Slumbering Walker</a></td>
+      <td>2.16</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>60507</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.80</td>
+      <td>62.47</td>
+      <td>5.67</td>
+      <td>461</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44963</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.85</td>
+      <td>65.43</td>
+      <td>5.58</td>
+      <td>243</td>
+      <td>59.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98489" target="_blank" rel="noopener noreferrer"><img src="img/Bristlebane_Battler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bristlebane Battler.html" target="_blank" rel="noopener noreferrer">Bristlebane Battler</a></td>
+      <td>2.09</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>3691</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.15</td>
+      <td>63.72</td>
+      <td>5.57</td>
+      <td>215</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46303</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.55</td>
+      <td>62.98</td>
+      <td>5.43</td>
+      <td>1375</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98494" target="_blank" rel="noopener noreferrer"><img src="img/Crossroads_Watcher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Crossroads Watcher.html" target="_blank" rel="noopener noreferrer">Crossroads Watcher</a></td>
+      <td>8.17</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61579</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.60</td>
+      <td>62.01</td>
+      <td>5.41</td>
+      <td>179</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1279</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.00</td>
+      <td>60.33</td>
+      <td>5.33</td>
+      <td>121</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98320" target="_blank" rel="noopener noreferrer"><img src="img/Appeal_to_Eirdu.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Appeal to Eirdu.html" target="_blank" rel="noopener noreferrer">Appeal to Eirdu</a></td>
+      <td>11.25</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67207</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.40</td>
+      <td>62.62</td>
+      <td>5.22</td>
+      <td>1418</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4495</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.05</td>
+      <td>62.19</td>
+      <td>5.14</td>
+      <td>1153</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98334" target="_blank" rel="noopener noreferrer"><img src="img/Gallant_Fowlknight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gallant Fowlknight.html" target="_blank" rel="noopener noreferrer">Gallant Fowlknight</a></td>
+      <td>9.18</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48715</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.10</td>
+      <td>62.94</td>
+      <td>4.84</td>
+      <td>197</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98503" target="_blank" rel="noopener noreferrer"><img src="img/Midnight_Tilling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Midnight Tilling.html" target="_blank" rel="noopener noreferrer">Midnight Tilling</a></td>
+      <td>9.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7711</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.55</td>
+      <td>63.34</td>
+      <td>4.79</td>
+      <td>491</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48447</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.40</td>
+      <td>63.15</td>
+      <td>4.75</td>
+      <td>654</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44695</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.70</td>
+      <td>62.41</td>
+      <td>4.71</td>
+      <td>399</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98488" target="_blank" rel="noopener noreferrer"><img src="img/Blossoming_Defense.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossoming Defense.html" target="_blank" rel="noopener noreferrer">Blossoming Defense</a></td>
+      <td>6.04</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>53003</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>61.79</td>
+      <td>4.64</td>
+      <td>335</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98519" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Charge.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Charge.html" target="_blank" rel="noopener noreferrer">Thoughtweft Charge</a></td>
+      <td>7.10</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8783</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.30</td>
+      <td>60.90</td>
+      <td>4.60</td>
+      <td>312</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98350" target="_blank" rel="noopener noreferrer"><img src="img/Riverguard's_Reflexes.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Riverguard's Reflexes.html" target="_blank" rel="noopener noreferrer">Riverguard's Reflexes</a></td>
+      <td>10.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>49787</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.05</td>
+      <td>61.43</td>
+      <td>4.38</td>
+      <td>140</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98507" target="_blank" rel="noopener noreferrer"><img src="img/Mutable_Explorer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mutable Explorer.html" target="_blank" rel="noopener noreferrer">Mutable Explorer</a></td>
+      <td>2.79</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>47107</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.70</td>
+      <td>63.03</td>
+      <td>4.33</td>
+      <td>119</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98497" target="_blank" rel="noopener noreferrer"><img src="img/Formidable_Speaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Formidable Speaker.html" target="_blank" rel="noopener noreferrer">Formidable Speaker</a></td>
+      <td>2.12</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>9587</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.10</td>
+      <td>61.28</td>
+      <td>4.18</td>
+      <td>1108</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>69887</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.65</td>
+      <td>59.79</td>
+      <td>4.14</td>
+      <td>189</td>
+      <td>51.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98583" target="_blank" rel="noopener noreferrer"><img src="img/Stalactite_Dagger.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stalactite Dagger.html" target="_blank" rel="noopener noreferrer">Stalactite Dagger</a></td>
+      <td>10.15</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43891</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.95</td>
+      <td>62.96</td>
+      <td>4.01</td>
+      <td>1177</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6371</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.90</td>
+      <td>61.91</td>
+      <td>4.01</td>
+      <td>1003</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>71763</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.35</td>
+      <td>60.32</td>
+      <td>3.97</td>
+      <td>189</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98590" target="_blank" rel="noopener noreferrer"><img src="img/Temple_Garden.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temple Garden.html" target="_blank" rel="noopener noreferrer">Temple Garden</a></td>
+      <td>5.14</td>
+      <td></td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>10123</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.10</td>
+      <td>62.98</td>
+      <td>3.88</td>
+      <td>732</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98355" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Imbuer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Imbuer.html" target="_blank" rel="noopener noreferrer">Thoughtweft Imbuer</a></td>
+      <td>4.83</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>50055</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.20</td>
+      <td>63.04</td>
+      <td>3.84</td>
+      <td>487</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98508" target="_blank" rel="noopener noreferrer"><img src="img/Pitiless_Fists.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pitiless Fists.html" target="_blank" rel="noopener noreferrer">Pitiless Fists</a></td>
+      <td>4.26</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4227</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.50</td>
+      <td>61.32</td>
+      <td>3.82</td>
+      <td>380</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11195</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.65</td>
+      <td>63.35</td>
+      <td>3.70</td>
+      <td>352</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10391</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>61.14</td>
+      <td>3.69</td>
+      <td>1436</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63723</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.40</td>
+      <td>60.00</td>
+      <td>3.60</td>
+      <td>450</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5567</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.00</td>
+      <td>62.58</td>
+      <td>3.58</td>
+      <td>759</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98338" target="_blank" rel="noopener noreferrer"><img src="img/Kinsbaile_Aspirant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinsbaile Aspirant.html" target="_blank" rel="noopener noreferrer">Kinsbaile Aspirant</a></td>
+      <td>5.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63455</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.60</td>
+      <td>62.15</td>
+      <td>3.55</td>
+      <td>214</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52467</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>60.28</td>
+      <td>3.43</td>
+      <td>1236</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98517" target="_blank" rel="noopener noreferrer"><img src="img/Surly_Farrier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Surly Farrier.html" target="_blank" rel="noopener noreferrer">Surly Farrier</a></td>
+      <td>8.64</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68279</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.35</td>
+      <td>58.57</td>
+      <td>3.22</td>
+      <td>140</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>743</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.80</td>
+      <td>61.87</td>
+      <td>3.07</td>
+      <td>139</td>
+      <td>57.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98318" target="_blank" rel="noopener noreferrer"><img src="img/Adept_Watershaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Adept Watershaper.html" target="_blank" rel="noopener noreferrer">Adept Watershaper</a></td>
+      <td>2.29</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>7443</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>60.49</td>
+      <td>3.04</td>
+      <td>243</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7979</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.15</td>
+      <td>62.13</td>
+      <td>2.98</td>
+      <td>536</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9855</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.35</td>
+      <td>59.29</td>
+      <td>2.94</td>
+      <td>506</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8247</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.70</td>
+      <td>58.42</td>
+      <td>2.72</td>
+      <td>707</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98348" target="_blank" rel="noopener noreferrer"><img src="img/Reluctant_Dounguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reluctant Dounguard.html" target="_blank" rel="noopener noreferrer">Reluctant Dounguard</a></td>
+      <td>9.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6907</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.65</td>
+      <td>60.32</td>
+      <td>2.67</td>
+      <td>315</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8515</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.30</td>
+      <td>58.89</td>
+      <td>2.59</td>
+      <td>180</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98349" target="_blank" rel="noopener noreferrer"><img src="img/Rhys,_the_Evermore.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rhys, the Evermore.html" target="_blank" rel="noopener noreferrer">Rhys, the Evermore</a></td>
+      <td>2.83</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>54611</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.25</td>
+      <td>61.74</td>
+      <td>2.49</td>
+      <td>115</td>
+      <td>58.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98526" target="_blank" rel="noopener noreferrer"><img src="img/Abigale,_Eloquent_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Abigale, Eloquent First-Year.html" target="_blank" rel="noopener noreferrer">Abigale, Eloquent First-Year</a></td>
+      <td>1.73</td>
+      <td>WB</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>65867</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.35</td>
+      <td>61.81</td>
+      <td>2.46</td>
+      <td>851</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98568" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Lieutenant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Lieutenant.html" target="_blank" rel="noopener noreferrer">Thoughtweft Lieutenant</a></td>
+      <td>4.59</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46035</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>54.65</td>
+      <td>57.07</td>
+      <td>2.42</td>
+      <td>198</td>
+      <td>49.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98493" target="_blank" rel="noopener noreferrer"><img src="img/Chomping_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chomping Changeling.html" target="_blank" rel="noopener noreferrer">Chomping Changeling</a></td>
+      <td>6.83</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49251</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.35</td>
+      <td>61.75</td>
+      <td>2.40</td>
+      <td>285</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98505" target="_blank" rel="noopener noreferrer"><img src="img/Moon-Vigil_Adherents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moon-Vigil Adherents.html" target="_blank" rel="noopener noreferrer">Moon-Vigil Adherents</a></td>
+      <td>3.60</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>65063</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.30</td>
+      <td>58.68</td>
+      <td>2.38</td>
+      <td>121</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98565" target="_blank" rel="noopener noreferrer"><img src="img/Stoic_Grove-Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stoic Grove-Guide.html" target="_blank" rel="noopener noreferrer">Stoic Grove-Guide</a></td>
+      <td>8.05</td>
+      <td>BG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>1815</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.45</td>
+      <td>62.80</td>
+      <td>2.35</td>
+      <td>293</td>
+      <td>61.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98322" target="_blank" rel="noopener noreferrer"><img src="img/Brigid,_Clachan's_Heart.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brigid, Clachan's Heart.html" target="_blank" rel="noopener noreferrer">Brigid, Clachan's Heart</a></td>
+      <td>2.33</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>50859</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.75</td>
+      <td>59.80</td>
+      <td>2.05</td>
+      <td>301</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98511" target="_blank" rel="noopener noreferrer"><img src="img/Pummeler_for_Hire.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pummeler for Hire.html" target="_blank" rel="noopener noreferrer">Pummeler for Hire</a></td>
+      <td>5.23</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6103</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>58.90</td>
+      <td>2.05</td>
+      <td>146</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98340" target="_blank" rel="noopener noreferrer"><img src="img/Kithkeeper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kithkeeper.html" target="_blank" rel="noopener noreferrer">Kithkeeper</a></td>
+      <td>7.05</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46571</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.45</td>
+      <td>59.35</td>
+      <td>1.90</td>
+      <td>246</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98495" target="_blank" rel="noopener noreferrer"><img src="img/Dawn's_Light_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn's Light Archer.html" target="_blank" rel="noopener noreferrer">Dawn's Light Archer</a></td>
+      <td>8.47</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50323</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.20</td>
+      <td>59.85</td>
+      <td>1.65</td>
+      <td>274</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98509" target="_blank" rel="noopener noreferrer"><img src="img/Prismabasher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismabasher.html" target="_blank" rel="noopener noreferrer">Prismabasher</a></td>
+      <td>4.69</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4763</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.25</td>
+      <td>57.88</td>
+      <td>1.63</td>
+      <td>812</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98335" target="_blank" rel="noopener noreferrer"><img src="img/Goldmeadow_Nomad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goldmeadow Nomad.html" target="_blank" rel="noopener noreferrer">Goldmeadow Nomad</a></td>
+      <td>9.50</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>64259</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.40</td>
+      <td>60.00</td>
+      <td>1.60</td>
+      <td>200</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98562" target="_blank" rel="noopener noreferrer"><img src="img/Reaping_Willow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reaping Willow.html" target="_blank" rel="noopener noreferrer">Reaping Willow</a></td>
+      <td>3.91</td>
+      <td>WB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52199</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>58.29</td>
+      <td>1.54</td>
+      <td>175</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98516" target="_blank" rel="noopener noreferrer"><img src="img/Spry_and_Mighty.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spry and Mighty.html" target="_blank" rel="noopener noreferrer">Spry and Mighty</a></td>
+      <td>3.36</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>207</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>57.72</td>
+      <td>0.97</td>
+      <td>421</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>55683</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.90</td>
+      <td>60.72</td>
+      <td>0.82</td>
+      <td>5127</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td>3.21</td>
+      <td>WG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>5031</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.25</td>
+      <td>56.92</td>
+      <td>0.67</td>
+      <td>571</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47643</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.95</td>
+      <td>57.59</td>
+      <td>0.64</td>
+      <td>481</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54075</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.05</td>
+      <td>59.66</td>
+      <td>0.61</td>
+      <td>290</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98524" target="_blank" rel="noopener noreferrer"><img src="img/Virulent_Emissary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Virulent Emissary.html" target="_blank" rel="noopener noreferrer">Virulent Emissary</a></td>
+      <td>3.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9051</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.75</td>
+      <td>57.33</td>
+      <td>0.58</td>
+      <td>150</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5835</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.45</td>
+      <td>60.00</td>
+      <td>0.55</td>
+      <td>200</td>
+      <td>59.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98339" target="_blank" rel="noopener noreferrer"><img src="img/Kinscaer_Sentry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinscaer Sentry.html" target="_blank" rel="noopener noreferrer">Kinscaer Sentry</a></td>
+      <td>2.39</td>
+      <td>W</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>51127</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.10</td>
+      <td>58.59</td>
+      <td>0.49</td>
+      <td>355</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51395</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.15</td>
+      <td>58.49</td>
+      <td>0.34</td>
+      <td>106</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98513" target="_blank" rel="noopener noreferrer"><img src="img/Sapling_Nursery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sapling Nursery.html" target="_blank" rel="noopener noreferrer">Sapling Nursery</a></td>
+      <td>2.90</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>54343</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.95</td>
+      <td>55.91</td>
+      <td>-0.04</td>
+      <td>254</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>57559</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>59.10</td>
+      <td>59.02</td>
+      <td>-0.08</td>
+      <td>122</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98537" target="_blank" rel="noopener noreferrer"><img src="img/Doran,_Besieged_by_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Doran, Besieged by Time.html" target="_blank" rel="noopener noreferrer">Doran, Besieged by Time</a></td>
+      <td>3.72</td>
+      <td>WBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>47375</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.55</td>
+      <td>57.42</td>
+      <td>-0.13</td>
+      <td>418</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98498" target="_blank" rel="noopener noreferrer"><img src="img/Gilt-Leaf's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gilt-Leaf's Embrace.html" target="_blank" rel="noopener noreferrer">Gilt-Leaf's Embrace</a></td>
+      <td>9.68</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59703</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.25</td>
+      <td>54.93</td>
+      <td>-0.32</td>
+      <td>517</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>45767</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>60.45</td>
+      <td>59.66</td>
+      <td>-0.79</td>
+      <td>119</td>
+      <td>61.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98492" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Perfect.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Perfect.html" target="_blank" rel="noopener noreferrer">Champions of the Perfect</a></td>
+      <td>2.14</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>62651</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.45</td>
+      <td>57.18</td>
+      <td>-1.27</td>
+      <td>355</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10927</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.75</td>
+      <td>56.27</td>
+      <td>-1.48</td>
+      <td>327</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56487</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.45</td>
+      <td>53.36</td>
+      <td>-2.09</td>
+      <td>223</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70691</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.15</td>
+      <td>54.92</td>
+      <td>-2.23</td>
+      <td>630</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>53539</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.60</td>
+      <td>53.02</td>
+      <td>-2.58</td>
+      <td>149</td>
+      <td>51.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98522" target="_blank" rel="noopener noreferrer"><img src="img/Unforgiving_Aim.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unforgiving Aim.html" target="_blank" rel="noopener noreferrer">Unforgiving Aim</a></td>
+      <td>10.48</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51931</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.00</td>
+      <td>52.38</td>
+      <td>-2.62</td>
+      <td>105</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98515" target="_blank" rel="noopener noreferrer"><img src="img/Shimmerwilds_Growth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmerwilds Growth.html" target="_blank" rel="noopener noreferrer">Shimmerwilds Growth</a></td>
+      <td>7.06</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26471</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.90</td>
+      <td>56.25</td>
+      <td>-2.65</td>
+      <td>112</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98418" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Eulogist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Eulogist.html" target="_blank" rel="noopener noreferrer">Dawnhand Eulogist</a></td>
+      <td>7.13</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>68547</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>56.85</td>
+      <td>53.80</td>
+      <td>-3.05</td>
+      <td>303</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58363</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>61.45</td>
+      <td>58.00</td>
+      <td>-3.45</td>
+      <td>100</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98540" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Elf.html" target="_blank" rel="noopener noreferrer">Eclipsed Elf</a></td>
+      <td>3.80</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>23791</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>57.65</td>
+      <td>52.00</td>
+      <td>-5.65</td>
+      <td>125</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47911</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>55.50</td>
+      <td>49.22</td>
+      <td>-6.28</td>
+      <td>128</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98500" target="_blank" rel="noopener noreferrer"><img src="img/Luminollusk.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Luminollusk.html" target="_blank" rel="noopener noreferrer">Luminollusk</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25131</th>
+      <td>rare</td>
+      <td>WG</td>
+      <td>3.21</td>
+      <td><a href=".//Brigid's Command.html" target="_blank" rel="noopener noreferrer">Brigid's Command</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98530" target="_blank" rel="noopener noreferrer"><img src="img/Brigid's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>59.9</td>
+      <td>58.00</td>
+      <td>50.00</td>
+      <td>-8.00</td>
+      <td>100</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

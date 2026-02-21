@@ -1,0 +1,1347 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>59030</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>55.20</td>
+      <td>62.87</td>
+      <td>7.67</td>
+      <td>202</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>6234</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.30</td>
+      <td>57.22</td>
+      <td>4.92</td>
+      <td>187</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8914</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.15</td>
+      <td>55.91</td>
+      <td>4.76</td>
+      <td>127</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.15</td>
+      <td>55.00</td>
+      <td>3.85</td>
+      <td>200</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11594</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.75</td>
+      <td>54.45</td>
+      <td>3.70</td>
+      <td>191</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98361" target="_blank" rel="noopener noreferrer"><img src="img/Aquitect's_Defenses.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aquitect's Defenses.html" target="_blank" rel="noopener noreferrer">Aquitect's Defenses</a></td>
+      <td>10.44</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58494</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>54.30</td>
+      <td>57.22</td>
+      <td>2.92</td>
+      <td>180</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9718</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.75</td>
+      <td>53.61</td>
+      <td>2.86</td>
+      <td>166</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20170</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>54.65</td>
+      <td>57.01</td>
+      <td>2.36</td>
+      <td>107</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98394" target="_blank" rel="noopener noreferrer"><img src="img/Sygg,_Wanderwine_Wisdom.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sygg, Wanderwine Wisdom.html" target="_blank" rel="noopener noreferrer">Sygg, Wanderwine Wisdom</a></td>
+      <td>2.38</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>56886</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>55.90</td>
+      <td>57.87</td>
+      <td>1.97</td>
+      <td>178</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18026</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>53.55</td>
+      <td>55.36</td>
+      <td>1.81</td>
+      <td>168</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>3554</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.55</td>
+      <td>54.17</td>
+      <td>1.62</td>
+      <td>144</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66802</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.75</td>
+      <td>51.90</td>
+      <td>1.15</td>
+      <td>158</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98572" target="_blank" rel="noopener noreferrer"><img src="img/Voracious_Tome-Skimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Voracious Tome-Skimmer.html" target="_blank" rel="noopener noreferrer">Voracious Tome-Skimmer</a></td>
+      <td>7.62</td>
+      <td>UB</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66266</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.95</td>
+      <td>53.89</td>
+      <td>0.94</td>
+      <td>167</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>21510</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.55</td>
+      <td>53.21</td>
+      <td>0.66</td>
+      <td>265</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98400" target="_blank" rel="noopener noreferrer"><img src="img/Unwelcome_Sprite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unwelcome Sprite.html" target="_blank" rel="noopener noreferrer">Unwelcome Sprite</a></td>
+      <td>5.55</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56350</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>49.85</td>
+      <td>50.40</td>
+      <td>0.55</td>
+      <td>125</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43218</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.65</td>
+      <td>52.17</td>
+      <td>0.52</td>
+      <td>230</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19902</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.70</td>
+      <td>52.16</td>
+      <td>0.46</td>
+      <td>232</td>
+      <td>54.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98393" target="_blank" rel="noopener noreferrer"><img src="img/Swat_Away.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Swat Away.html" target="_blank" rel="noopener noreferrer">Swat Away</a></td>
+      <td>6.33</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17490</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>54.40</td>
+      <td>54.73</td>
+      <td>0.33</td>
+      <td>296</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>15882</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.95</td>
+      <td>52.25</td>
+      <td>0.30</td>
+      <td>111</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98377" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_the_Mind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle the Mind.html" target="_blank" rel="noopener noreferrer">Noggle the Mind</a></td>
+      <td>5.76</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10522</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.00</td>
+      <td>52.03</td>
+      <td>0.03</td>
+      <td>148</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18562</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.80</td>
+      <td>51.38</td>
+      <td>-0.42</td>
+      <td>253</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18830</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>48.70</td>
+      <td>47.99</td>
+      <td>-0.71</td>
+      <td>2117</td>
+      <td>48.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td>10.12</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39466</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.75</td>
+      <td>52.02</td>
+      <td>-0.73</td>
+      <td>223</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59566</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>49.65</td>
+      <td>48.62</td>
+      <td>-1.03</td>
+      <td>109</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12934</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.70</td>
+      <td>51.53</td>
+      <td>-1.17</td>
+      <td>262</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98366" target="_blank" rel="noopener noreferrer"><img src="img/Glamer_Gifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamer Gifter.html" target="_blank" rel="noopener noreferrer">Glamer Gifter</a></td>
+      <td>4.81</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>37054</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>53.70</td>
+      <td>52.46</td>
+      <td>-1.24</td>
+      <td>122</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>12130</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>55.40</td>
+      <td>53.92</td>
+      <td>-1.48</td>
+      <td>102</td>
+      <td>62.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98363" target="_blank" rel="noopener noreferrer"><img src="img/Champions_of_the_Shoal.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Champions of the Shoal.html" target="_blank" rel="noopener noreferrer">Champions of the Shoal</a></td>
+      <td>2.80</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>15346</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.00</td>
+      <td>50.51</td>
+      <td>-1.49</td>
+      <td>196</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98375" target="_blank" rel="noopener noreferrer"><img src="img/Lofty_Dreams.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lofty Dreams.html" target="_blank" rel="noopener noreferrer">Lofty Dreams</a></td>
+      <td>6.74</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22046</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.70</td>
+      <td>50.74</td>
+      <td>-1.96</td>
+      <td>203</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td>6.16</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68410</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.25</td>
+      <td>49.19</td>
+      <td>-2.06</td>
+      <td>124</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36518</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.55</td>
+      <td>49.30</td>
+      <td>-2.25</td>
+      <td>213</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10790</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.15</td>
+      <td>49.81</td>
+      <td>-2.34</td>
+      <td>257</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62514</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.85</td>
+      <td>50.12</td>
+      <td>-2.73</td>
+      <td>417</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17758</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>49.85</td>
+      <td>47.06</td>
+      <td>-2.79</td>
+      <td>221</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98385" target="_blank" rel="noopener noreferrer"><img src="img/Run_Away_Together.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Run Away Together.html" target="_blank" rel="noopener noreferrer">Run Away Together</a></td>
+      <td>10.46</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37322</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.55</td>
+      <td>49.73</td>
+      <td>-2.82</td>
+      <td>187</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6770</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.05</td>
+      <td>48.76</td>
+      <td>-3.29</td>
+      <td>121</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4894</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.65</td>
+      <td>47.30</td>
+      <td>-3.35</td>
+      <td>148</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9450</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.50</td>
+      <td>47.94</td>
+      <td>-3.56</td>
+      <td>194</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20706</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.30</td>
+      <td>48.42</td>
+      <td>-3.88</td>
+      <td>285</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62782</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.55</td>
+      <td>46.57</td>
+      <td>-3.98</td>
+      <td>350</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21242</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.20</td>
+      <td>48.07</td>
+      <td>-4.13</td>
+      <td>389</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13202</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.95</td>
+      <td>46.76</td>
+      <td>-4.19</td>
+      <td>370</td>
+      <td>53.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98367" target="_blank" rel="noopener noreferrer"><img src="img/Glamermite.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glamermite.html" target="_blank" rel="noopener noreferrer">Glamermite</a></td>
+      <td>9.45</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>12666</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>54.35</td>
+      <td>50.00</td>
+      <td>-4.35</td>
+      <td>132</td>
+      <td>60.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98365" target="_blank" rel="noopener noreferrer"><img src="img/Flitterwing_Nuisance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flitterwing Nuisance.html" target="_blank" rel="noopener noreferrer">Flitterwing Nuisance</a></td>
+      <td>2.54</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>11862</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.85</td>
+      <td>47.37</td>
+      <td>-4.48</td>
+      <td>513</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20974</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.90</td>
+      <td>46.34</td>
+      <td>-4.56</td>
+      <td>123</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98398" target="_blank" rel="noopener noreferrer"><img src="img/Thirst_for_Identity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thirst for Identity.html" target="_blank" rel="noopener noreferrer">Thirst for Identity</a></td>
+      <td>7.92</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>18294</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>54.40</td>
+      <td>49.76</td>
+      <td>-4.64</td>
+      <td>205</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36250</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>53.35</td>
+      <td>48.65</td>
+      <td>-4.70</td>
+      <td>148</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>14006</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.25</td>
+      <td>47.39</td>
+      <td>-4.86</td>
+      <td>249</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16418</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.35</td>
+      <td>47.39</td>
+      <td>-4.96</td>
+      <td>211</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98380" target="_blank" rel="noopener noreferrer"><img src="img/Omni-Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Omni-Changeling.html" target="_blank" rel="noopener noreferrer">Omni-Changeling</a></td>
+      <td>4.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16686</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.55</td>
+      <td>46.43</td>
+      <td>-5.12</td>
+      <td>196</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98381" target="_blank" rel="noopener noreferrer"><img src="img/Pestered_Wellguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pestered Wellguard.html" target="_blank" rel="noopener noreferrer">Pestered Wellguard</a></td>
+      <td>4.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34910</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.10</td>
+      <td>46.93</td>
+      <td>-5.17</td>
+      <td>228</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>70554</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.55</td>
+      <td>46.36</td>
+      <td>-5.19</td>
+      <td>261</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36786</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.90</td>
+      <td>45.55</td>
+      <td>-5.35</td>
+      <td>191</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19366</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.25</td>
+      <td>45.85</td>
+      <td>-5.40</td>
+      <td>277</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35982</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.70</td>
+      <td>45.25</td>
+      <td>-5.45</td>
+      <td>179</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19098</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.65</td>
+      <td>45.30</td>
+      <td>-6.35</td>
+      <td>298</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6502</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.30</td>
+      <td>44.90</td>
+      <td>-6.40</td>
+      <td>147</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98342" target="_blank" rel="noopener noreferrer"><img src="img/Meanders_Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Meanders Guide.html" target="_blank" rel="noopener noreferrer">Meanders Guide</a></td>
+      <td>5.85</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>22314</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.05</td>
+      <td>44.27</td>
+      <td>-6.78</td>
+      <td>262</td>
+      <td>53.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98403" target="_blank" rel="noopener noreferrer"><img src="img/Wild_Unraveling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wild Unraveling.html" target="_blank" rel="noopener noreferrer">Wild Unraveling</a></td>
+      <td>10.26</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63586</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>50.80</td>
+      <td>43.45</td>
+      <td>-7.35</td>
+      <td>145</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>13470</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.45</td>
+      <td>44.95</td>
+      <td>-7.50</td>
+      <td>109</td>
+      <td>56.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98368" target="_blank" rel="noopener noreferrer"><img src="img/Glen_Elendra_Guardian.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glen Elendra Guardian.html" target="_blank" rel="noopener noreferrer">Glen Elendra Guardian</a></td>
+      <td>2.56</td>
+      <td>U</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>14542</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>49.90</td>
+      <td>42.34</td>
+      <td>-7.56</td>
+      <td>111</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98372" target="_blank" rel="noopener noreferrer"><img src="img/Illusion_Spinners.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Illusion Spinners.html" target="_blank" rel="noopener noreferrer">Illusion Spinners</a></td>
+      <td>8.53</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11058</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>54.05</td>
+      <td>46.03</td>
+      <td>-8.02</td>
+      <td>126</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20438</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>52.55</td>
+      <td>44.27</td>
+      <td>-8.28</td>
+      <td>192</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98396" target="_blank" rel="noopener noreferrer"><img src="img/Tanufel_Rimespeaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tanufel Rimespeaker.html" target="_blank" rel="noopener noreferrer">Tanufel Rimespeaker</a></td>
+      <td>4.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60102</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.95</td>
+      <td>43.04</td>
+      <td>-8.91</td>
+      <td>230</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14810</th>
+      <td>uncommon</td>
+      <td>U</td>
+      <td>10.12</td>
+      <td><a href=".//Spell Snare.html" target="_blank" rel="noopener noreferrer">Spell Snare</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98389" target="_blank" rel="noopener noreferrer"><img src="img/Spell_Snare.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.7</td>
+      <td>51.30</td>
+      <td>41.40</td>
+      <td>-9.90</td>
+      <td>157</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98373" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Mystic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Mystic.html" target="_blank" rel="noopener noreferrer">Kulrath Mystic</a></td>
+      <td>10.03</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

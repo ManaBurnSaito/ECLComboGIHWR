@@ -1,0 +1,302 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>37401</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>52.35</td>
+      <td>54.31</td>
+      <td>1.96</td>
+      <td>116</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36061</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>50.50</td>
+      <td>51.80</td>
+      <td>1.30</td>
+      <td>139</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>34989</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>51.90</td>
+      <td>52.14</td>
+      <td>0.24</td>
+      <td>140</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36597</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>51.35</td>
+      <td>50.69</td>
+      <td>-0.66</td>
+      <td>144</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36865</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>50.70</td>
+      <td>48.36</td>
+      <td>-2.34</td>
+      <td>122</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>40081</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>48.30</td>
+      <td>45.72</td>
+      <td>-2.58</td>
+      <td>619</td>
+      <td>48.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td>8.25</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>60181</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>51.75</td>
+      <td>47.37</td>
+      <td>-4.38</td>
+      <td>114</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19177</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>51.45</td>
+      <td>45.54</td>
+      <td>-5.91</td>
+      <td>101</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43297</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>51.45</td>
+      <td>45.51</td>
+      <td>-5.94</td>
+      <td>167</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>39545</th>
+      <td>rare</td>
+      <td>R</td>
+      <td>8.25</td>
+      <td><a href=".//Lavaleaper.html" target="_blank" rel="noopener noreferrer">Lavaleaper</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98471" target="_blank" rel="noopener noreferrer"><img src="img/Lavaleaper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.3</td>
+      <td>52.55</td>
+      <td>43.28</td>
+      <td>-9.27</td>
+      <td>134</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

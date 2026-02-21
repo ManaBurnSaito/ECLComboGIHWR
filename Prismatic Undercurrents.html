@@ -1,0 +1,1936 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>66116</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>56.35</td>
+      <td>70.18</td>
+      <td>13.83</td>
+      <td>114</td>
+      <td>63.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98569" target="_blank" rel="noopener noreferrer"><img src="img/Trystan's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Trystan's Command.html" target="_blank" rel="noopener noreferrer">Trystan's Command</a></td>
+      <td>2.31</td>
+      <td>BG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>38512</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.35</td>
+      <td>64.48</td>
+      <td>13.13</td>
+      <td>183</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98465" target="_blank" rel="noopener noreferrer"><img src="img/Gristle_Glutton.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gristle Glutton.html" target="_blank" rel="noopener noreferrer">Gristle Glutton</a></td>
+      <td>8.69</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44140</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.80</td>
+      <td>63.95</td>
+      <td>9.15</td>
+      <td>172</td>
+      <td>60.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98486" target="_blank" rel="noopener noreferrer"><img src="img/Aurora_Awakener.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Aurora Awakener.html" target="_blank" rel="noopener noreferrer">Aurora Awakener</a></td>
+      <td>1.72</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>55396</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.35</td>
+      <td>60.91</td>
+      <td>8.56</td>
+      <td>110</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98529" target="_blank" rel="noopener noreferrer"><img src="img/Bre_of_Clan_Stoutarm.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bre of Clan Stoutarm.html" target="_blank" rel="noopener noreferrer">Bre of Clan Stoutarm</a></td>
+      <td>2.89</td>
+      <td>WR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>18144</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.65</td>
+      <td>61.96</td>
+      <td>8.31</td>
+      <td>397</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98386" target="_blank" rel="noopener noreferrer"><img src="img/Shinestriker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shinestriker.html" target="_blank" rel="noopener noreferrer">Shinestriker</a></td>
+      <td>4.44</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17072</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.60</td>
+      <td>58.82</td>
+      <td>8.22</td>
+      <td>221</td>
+      <td>52.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98382" target="_blank" rel="noopener noreferrer"><img src="img/Rime_Chill.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rime Chill.html" target="_blank" rel="noopener noreferrer">Rime Chill</a></td>
+      <td>8.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>34492</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.25</td>
+      <td>58.04</td>
+      <td>7.79</td>
+      <td>112</td>
+      <td>51.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98450" target="_blank" rel="noopener noreferrer"><img src="img/Burning_Curiosity.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burning Curiosity.html" target="_blank" rel="noopener noreferrer">Burning Curiosity</a></td>
+      <td>10.22</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51376</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.65</td>
+      <td>60.23</td>
+      <td>7.58</td>
+      <td>176</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98513" target="_blank" rel="noopener noreferrer"><img src="img/Sapling_Nursery.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sapling Nursery.html" target="_blank" rel="noopener noreferrer">Sapling Nursery</a></td>
+      <td>2.90</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>39316</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.90</td>
+      <td>59.26</td>
+      <td>7.36</td>
+      <td>108</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98468" target="_blank" rel="noopener noreferrer"><img src="img/Kindle_the_Inner_Flame.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kindle the Inner Flame.html" target="_blank" rel="noopener noreferrer">Kindle the Inner Flame</a></td>
+      <td>8.70</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7960</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.65</td>
+      <td>61.00</td>
+      <td>7.35</td>
+      <td>100</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>35832</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.55</td>
+      <td>60.95</td>
+      <td>6.40</td>
+      <td>105</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98455" target="_blank" rel="noopener noreferrer"><img src="img/End-Blaze_Epiphany.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//End-Blaze Epiphany.html" target="_blank" rel="noopener noreferrer">End-Blaze Epiphany</a></td>
+      <td>2.77</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>6352</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.40</td>
+      <td>58.41</td>
+      <td>6.01</td>
+      <td>339</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6084</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.35</td>
+      <td>56.91</td>
+      <td>5.56</td>
+      <td>369</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98340" target="_blank" rel="noopener noreferrer"><img src="img/Kithkeeper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kithkeeper.html" target="_blank" rel="noopener noreferrer">Kithkeeper</a></td>
+      <td>7.05</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47088</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.20</td>
+      <td>58.73</td>
+      <td>5.53</td>
+      <td>126</td>
+      <td>57.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98497" target="_blank" rel="noopener noreferrer"><img src="img/Formidable_Speaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Formidable Speaker.html" target="_blank" rel="noopener noreferrer">Formidable Speaker</a></td>
+      <td>2.12</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>58612</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.40</td>
+      <td>59.92</td>
+      <td>5.52</td>
+      <td>252</td>
+      <td>59.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98541" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Flamekin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Flamekin.html" target="_blank" rel="noopener noreferrer">Eclipsed Flamekin</a></td>
+      <td>4.57</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>17608</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.50</td>
+      <td>59.47</td>
+      <td>4.97</td>
+      <td>190</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>25112</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.50</td>
+      <td>57.40</td>
+      <td>4.90</td>
+      <td>223</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98413" target="_blank" rel="noopener noreferrer"><img src="img/Bogslither's_Embrace.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bogslither's Embrace.html" target="_blank" rel="noopener noreferrer">Bogslither's Embrace</a></td>
+      <td>4.75</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>63436</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.10</td>
+      <td>57.99</td>
+      <td>4.89</td>
+      <td>407</td>
+      <td>57.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98559" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_Robber.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle Robber.html" target="_blank" rel="noopener noreferrer">Noggle Robber</a></td>
+      <td>4.79</td>
+      <td>RG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>27792</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.45</td>
+      <td>56.30</td>
+      <td>4.85</td>
+      <td>119</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98423" target="_blank" rel="noopener noreferrer"><img src="img/Graveshifter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Graveshifter.html" target="_blank" rel="noopener noreferrer">Graveshifter</a></td>
+      <td>4.03</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47892</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.00</td>
+      <td>54.85</td>
+      <td>4.85</td>
+      <td>392</td>
+      <td>51.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98500" target="_blank" rel="noopener noreferrer"><img src="img/Luminollusk.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Luminollusk.html" target="_blank" rel="noopener noreferrer">Luminollusk</a></td>
+      <td>7.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>69332</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.65</td>
+      <td>56.37</td>
+      <td>4.72</td>
+      <td>314</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98581" target="_blank" rel="noopener noreferrer"><img src="img/Puca's_Eye.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Puca's Eye.html" target="_blank" rel="noopener noreferrer">Puca's Eye</a></td>
+      <td>9.65</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63704</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.90</td>
+      <td>55.47</td>
+      <td>4.57</td>
+      <td>247</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20556</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.65</td>
+      <td>56.76</td>
+      <td>4.11</td>
+      <td>185</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98396" target="_blank" rel="noopener noreferrer"><img src="img/Tanufel_Rimespeaker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tanufel Rimespeaker.html" target="_blank" rel="noopener noreferrer">Tanufel Rimespeaker</a></td>
+      <td>4.73</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52180</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.25</td>
+      <td>55.34</td>
+      <td>4.09</td>
+      <td>103</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98516" target="_blank" rel="noopener noreferrer"><img src="img/Spry_and_Mighty.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spry and Mighty.html" target="_blank" rel="noopener noreferrer">Spry and Mighty</a></td>
+      <td>3.36</td>
+      <td>G</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>36368</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.45</td>
+      <td>57.39</td>
+      <td>3.94</td>
+      <td>406</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98457" target="_blank" rel="noopener noreferrer"><img src="img/Explosive_Prodigy.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Explosive Prodigy.html" target="_blank" rel="noopener noreferrer">Explosive Prodigy</a></td>
+      <td>4.14</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46016</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.15</td>
+      <td>52.87</td>
+      <td>3.72</td>
+      <td>157</td>
+      <td>49.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98493" target="_blank" rel="noopener noreferrer"><img src="img/Chomping_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chomping Changeling.html" target="_blank" rel="noopener noreferrer">Chomping Changeling</a></td>
+      <td>6.83</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33152</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.60</td>
+      <td>58.09</td>
+      <td>3.49</td>
+      <td>136</td>
+      <td>60.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98444" target="_blank" rel="noopener noreferrer"><img src="img/Ashling,_Rekindled.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling, Rekindled.html" target="_blank" rel="noopener noreferrer">Ashling, Rekindled</a></td>
+      <td>3.04</td>
+      <td>R</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>65044</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.80</td>
+      <td>54.17</td>
+      <td>3.37</td>
+      <td>168</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98565" target="_blank" rel="noopener noreferrer"><img src="img/Stoic_Grove-Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stoic Grove-Guide.html" target="_blank" rel="noopener noreferrer">Stoic Grove-Guide</a></td>
+      <td>8.05</td>
+      <td>BG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19484</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.35</td>
+      <td>54.37</td>
+      <td>3.02</td>
+      <td>263</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98391" target="_blank" rel="noopener noreferrer"><img src="img/Summit_Sentinel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Summit Sentinel.html" target="_blank" rel="noopener noreferrer">Summit Sentinel</a></td>
+      <td>9.10</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62364</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.55</td>
+      <td>57.50</td>
+      <td>2.95</td>
+      <td>120</td>
+      <td>60.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98555" target="_blank" rel="noopener noreferrer"><img src="img/Maralen,_Fae_Ascendant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Maralen, Fae Ascendant.html" target="_blank" rel="noopener noreferrer">Maralen, Fae Ascendant</a></td>
+      <td>2.65</td>
+      <td>UBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>62900</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.65</td>
+      <td>53.56</td>
+      <td>2.91</td>
+      <td>267</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48696</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.60</td>
+      <td>55.48</td>
+      <td>2.88</td>
+      <td>155</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98503" target="_blank" rel="noopener noreferrer"><img src="img/Midnight_Tilling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Midnight Tilling.html" target="_blank" rel="noopener noreferrer">Midnight Tilling</a></td>
+      <td>9.03</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>46820</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.50</td>
+      <td>55.29</td>
+      <td>2.79</td>
+      <td>170</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98496" target="_blank" rel="noopener noreferrer"><img src="img/Dundoolin_Weaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dundoolin Weaver.html" target="_blank" rel="noopener noreferrer">Dundoolin Weaver</a></td>
+      <td>4.19</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>32080</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.65</td>
+      <td>54.42</td>
+      <td>2.77</td>
+      <td>373</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98440" target="_blank" rel="noopener noreferrer"><img src="img/Shimmercreep.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmercreep.html" target="_blank" rel="noopener noreferrer">Shimmercreep</a></td>
+      <td>6.83</td>
+      <td>B</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>57540</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.60</td>
+      <td>56.35</td>
+      <td>2.75</td>
+      <td>126</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98537" target="_blank" rel="noopener noreferrer"><img src="img/Doran,_Besieged_by_Time.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Doran, Besieged by Time.html" target="_blank" rel="noopener noreferrer">Doran, Besieged by Time</a></td>
+      <td>3.72</td>
+      <td>WBG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>70404</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.25</td>
+      <td>53.98</td>
+      <td>2.73</td>
+      <td>113</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98585" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Realms.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Realms.html" target="_blank" rel="noopener noreferrer">Eclipsed Realms</a></td>
+      <td>7.94</td>
+      <td></td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>39584</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.85</td>
+      <td>55.51</td>
+      <td>2.66</td>
+      <td>481</td>
+      <td>56.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98469" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Zealot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Zealot.html" target="_blank" rel="noopener noreferrer">Kulrath Zealot</a></td>
+      <td>7.03</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60756</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.55</td>
+      <td>53.17</td>
+      <td>2.62</td>
+      <td>331</td>
+      <td>52.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98549" target="_blank" rel="noopener noreferrer"><img src="img/Glister_Bairn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Glister Bairn.html" target="_blank" rel="noopener noreferrer">Glister Bairn</a></td>
+      <td>7.02</td>
+      <td>UG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68528</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.35</td>
+      <td>53.91</td>
+      <td>2.56</td>
+      <td>959</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6888</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.15</td>
+      <td>54.62</td>
+      <td>2.47</td>
+      <td>130</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>64508</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>54.75</td>
+      <td>56.89</td>
+      <td>2.14</td>
+      <td>167</td>
+      <td>60.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98563" target="_blank" rel="noopener noreferrer"><img src="img/Sanar,_Innovative_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sanar, Innovative First-Year.html" target="_blank" rel="noopener noreferrer">Sanar, Innovative First-Year</a></td>
+      <td>2.10</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>37708</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.10</td>
+      <td>53.15</td>
+      <td>2.05</td>
+      <td>111</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98462" target="_blank" rel="noopener noreferrer"><img src="img/Giantfall.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Giantfall.html" target="_blank" rel="noopener noreferrer">Giantfall</a></td>
+      <td>6.29</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11980</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.95</td>
+      <td>53.81</td>
+      <td>1.86</td>
+      <td>381</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54860</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>57.55</td>
+      <td>59.35</td>
+      <td>1.80</td>
+      <td>123</td>
+      <td>66.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98527" target="_blank" rel="noopener noreferrer"><img src="img/Ashling's_Command.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Ashling's Command.html" target="_blank" rel="noopener noreferrer">Ashling's Command</a></td>
+      <td>2.49</td>
+      <td>UR</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>37440</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.65</td>
+      <td>54.44</td>
+      <td>1.79</td>
+      <td>360</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98461" target="_blank" rel="noopener noreferrer"><img src="img/Flamekin_Gildweaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamekin Gildweaver.html" target="_blank" rel="noopener noreferrer">Flamekin Gildweaver</a></td>
+      <td>7.88</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>5012</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.75</td>
+      <td>52.50</td>
+      <td>1.75</td>
+      <td>120</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>19216</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.75</td>
+      <td>53.42</td>
+      <td>1.67</td>
+      <td>307</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98390" target="_blank" rel="noopener noreferrer"><img src="img/Stratosoarer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Stratosoarer.html" target="_blank" rel="noopener noreferrer">Stratosoarer</a></td>
+      <td>8.64</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>61560</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.10</td>
+      <td>52.38</td>
+      <td>1.28</td>
+      <td>105</td>
+      <td>53.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98552" target="_blank" rel="noopener noreferrer"><img src="img/Hovel_Hurler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Hovel Hurler.html" target="_blank" rel="noopener noreferrer">Hovel Hurler</a></td>
+      <td>5.00</td>
+      <td>WR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>60220</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.05</td>
+      <td>53.21</td>
+      <td>1.16</td>
+      <td>374</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98547" target="_blank" rel="noopener noreferrer"><img src="img/Flaring_Cinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flaring Cinder.html" target="_blank" rel="noopener noreferrer">Flaring Cinder</a></td>
+      <td>8.36</td>
+      <td>UR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59684</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.75</td>
+      <td>50.86</td>
+      <td>1.11</td>
+      <td>175</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>67188</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.90</td>
+      <td>52.91</td>
+      <td>1.01</td>
+      <td>223</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65580</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.20</td>
+      <td>52.15</td>
+      <td>0.95</td>
+      <td>163</td>
+      <td>53.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98567" target="_blank" rel="noopener noreferrer"><img src="img/Tam,_Mindful_First-Year.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tam, Mindful First-Year.html" target="_blank" rel="noopener noreferrer">Tam, Mindful First-Year</a></td>
+      <td>2.21</td>
+      <td>UG</td>
+      <td>rare</td>
+    </tr>
+    <tr>
+      <th>48964</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.75</td>
+      <td>53.62</td>
+      <td>0.87</td>
+      <td>207</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>35028</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.20</td>
+      <td>53.00</td>
+      <td>0.80</td>
+      <td>500</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98452" target="_blank" rel="noopener noreferrer"><img src="img/Cinder_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Cinder Strike.html" target="_blank" rel="noopener noreferrer">Cinder Strike</a></td>
+      <td>4.97</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>20824</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.40</td>
+      <td>53.16</td>
+      <td>0.76</td>
+      <td>158</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>47624</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.45</td>
+      <td>52.12</td>
+      <td>0.67</td>
+      <td>965</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50840</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.25</td>
+      <td>52.78</td>
+      <td>0.53</td>
+      <td>288</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98511" target="_blank" rel="noopener noreferrer"><img src="img/Pummeler_for_Hire.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pummeler for Hire.html" target="_blank" rel="noopener noreferrer">Pummeler for Hire</a></td>
+      <td>5.23</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>33956</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.20</td>
+      <td>52.70</td>
+      <td>0.50</td>
+      <td>148</td>
+      <td>55.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98448" target="_blank" rel="noopener noreferrer"><img src="img/Boulder_Dash.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Boulder Dash.html" target="_blank" rel="noopener noreferrer">Boulder Dash</a></td>
+      <td>4.86</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68260</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.85</td>
+      <td>50.15</td>
+      <td>0.30</td>
+      <td>337</td>
+      <td>50.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98577" target="_blank" rel="noopener noreferrer"><img src="img/Firdoch_Core.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Firdoch Core.html" target="_blank" rel="noopener noreferrer">Firdoch Core</a></td>
+      <td>9.70</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>54056</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.55</td>
+      <td>53.80</td>
+      <td>0.25</td>
+      <td>171</td>
+      <td>58.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98524" target="_blank" rel="noopener noreferrer"><img src="img/Virulent_Emissary.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Virulent Emissary.html" target="_blank" rel="noopener noreferrer">Virulent Emissary</a></td>
+      <td>3.97</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>54324</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.45</td>
+      <td>50.55</td>
+      <td>0.10</td>
+      <td>726</td>
+      <td>52.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98525" target="_blank" rel="noopener noreferrer"><img src="img/Wildvine_Pummeler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wildvine Pummeler.html" target="_blank" rel="noopener noreferrer">Wildvine Pummeler</a></td>
+      <td>8.45</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50572</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>48.90</td>
+      <td>48.88</td>
+      <td>-0.02</td>
+      <td>3261</td>
+      <td>48.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td>9.16</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>36636</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.65</td>
+      <td>51.52</td>
+      <td>-0.13</td>
+      <td>427</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98458" target="_blank" rel="noopener noreferrer"><img src="img/Feed_the_Flames.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feed the Flames.html" target="_blank" rel="noopener noreferrer">Feed the Flames</a></td>
+      <td>6.39</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>37172</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.80</td>
+      <td>53.60</td>
+      <td>-0.20</td>
+      <td>250</td>
+      <td>58.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98460" target="_blank" rel="noopener noreferrer"><img src="img/Flamebraider.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flamebraider.html" target="_blank" rel="noopener noreferrer">Flamebraider</a></td>
+      <td>4.61</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70672</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.65</td>
+      <td>51.40</td>
+      <td>-0.25</td>
+      <td>712</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50304</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.70</td>
+      <td>52.43</td>
+      <td>-0.27</td>
+      <td>412</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98509" target="_blank" rel="noopener noreferrer"><img src="img/Prismabasher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prismabasher.html" target="_blank" rel="noopener noreferrer">Prismabasher</a></td>
+      <td>4.69</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41460</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.50</td>
+      <td>51.03</td>
+      <td>-0.47</td>
+      <td>145</td>
+      <td>54.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98476" target="_blank" rel="noopener noreferrer"><img src="img/Sizzling_Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sizzling Changeling.html" target="_blank" rel="noopener noreferrer">Sizzling Changeling</a></td>
+      <td>5.25</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>56468</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.95</td>
+      <td>49.47</td>
+      <td>-0.48</td>
+      <td>374</td>
+      <td>51.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98533" target="_blank" rel="noopener noreferrer"><img src="img/Chitinous_Graspling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Chitinous Graspling.html" target="_blank" rel="noopener noreferrer">Chitinous Graspling</a></td>
+      <td>8.60</td>
+      <td>UG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>42800</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.35</td>
+      <td>49.81</td>
+      <td>-0.54</td>
+      <td>263</td>
+      <td>51.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98481" target="_blank" rel="noopener noreferrer"><img src="img/Squawkroaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Squawkroaster.html" target="_blank" rel="noopener noreferrer">Squawkroaster</a></td>
+      <td>7.58</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>48428</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.90</td>
+      <td>52.34</td>
+      <td>-0.56</td>
+      <td>321</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43336</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.75</td>
+      <td>50.96</td>
+      <td>-0.79</td>
+      <td>416</td>
+      <td>54.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98483" target="_blank" rel="noopener noreferrer"><img src="img/Tweeze.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tweeze.html" target="_blank" rel="noopener noreferrer">Tweeze</a></td>
+      <td>5.87</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51912</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.50</td>
+      <td>48.63</td>
+      <td>-0.87</td>
+      <td>510</td>
+      <td>50.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98515" target="_blank" rel="noopener noreferrer"><img src="img/Shimmerwilds_Growth.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shimmerwilds Growth.html" target="_blank" rel="noopener noreferrer">Shimmerwilds Growth</a></td>
+      <td>7.06</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62632</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.95</td>
+      <td>51.80</td>
+      <td>-1.15</td>
+      <td>139</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>24040</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.80</td>
+      <td>48.15</td>
+      <td>-1.65</td>
+      <td>108</td>
+      <td>50.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98409" target="_blank" rel="noopener noreferrer"><img src="img/Blighted_Blackthorn.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blighted Blackthorn.html" target="_blank" rel="noopener noreferrer">Blighted Blackthorn</a></td>
+      <td>9.86</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>44408</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.70</td>
+      <td>50.00</td>
+      <td>-1.70</td>
+      <td>102</td>
+      <td>54.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98487" target="_blank" rel="noopener noreferrer"><img src="img/Bloom_Tender.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Bloom Tender.html" target="_blank" rel="noopener noreferrer">Bloom Tender</a></td>
+      <td>2.36</td>
+      <td>G</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>58880</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>55.65</td>
+      <td>53.92</td>
+      <td>-1.73</td>
+      <td>102</td>
+      <td>62.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98542" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Kithkin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Kithkin.html" target="_blank" rel="noopener noreferrer">Eclipsed Kithkin</a></td>
+      <td>4.09</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>9568</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.60</td>
+      <td>49.77</td>
+      <td>-1.83</td>
+      <td>215</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>23772</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.15</td>
+      <td>50.26</td>
+      <td>-1.89</td>
+      <td>195</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98408" target="_blank" rel="noopener noreferrer"><img src="img/Blight_Rot.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blight Rot.html" target="_blank" rel="noopener noreferrer">Blight Rot</a></td>
+      <td>4.70</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16536</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.45</td>
+      <td>50.31</td>
+      <td>-2.14</td>
+      <td>159</td>
+      <td>56.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98380" target="_blank" rel="noopener noreferrer"><img src="img/Omni-Changeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Omni-Changeling.html" target="_blank" rel="noopener noreferrer">Omni-Changeling</a></td>
+      <td>4.21</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>41192</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.80</td>
+      <td>50.60</td>
+      <td>-2.20</td>
+      <td>168</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98475" target="_blank" rel="noopener noreferrer"><img src="img/Sear.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sear.html" target="_blank" rel="noopener noreferrer">Sear</a></td>
+      <td>3.38</td>
+      <td>R</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>66384</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.05</td>
+      <td>50.62</td>
+      <td>-2.43</td>
+      <td>241</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98570" target="_blank" rel="noopener noreferrer"><img src="img/Twinflame_Travelers.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Twinflame Travelers.html" target="_blank" rel="noopener noreferrer">Twinflame Travelers</a></td>
+      <td>4.72</td>
+      <td>UR</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>49232</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.85</td>
+      <td>51.18</td>
+      <td>-2.67</td>
+      <td>127</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98505" target="_blank" rel="noopener noreferrer"><img src="img/Moon-Vigil_Adherents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moon-Vigil Adherents.html" target="_blank" rel="noopener noreferrer">Moon-Vigil Adherents</a></td>
+      <td>3.60</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>52716</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>49.20</td>
+      <td>45.91</td>
+      <td>-3.29</td>
+      <td>538</td>
+      <td>49.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98518" target="_blank" rel="noopener noreferrer"><img src="img/Tend_the_Sprigs.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tend the Sprigs.html" target="_blank" rel="noopener noreferrer">Tend the Sprigs</a></td>
+      <td>10.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>16000</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.05</td>
+      <td>48.62</td>
+      <td>-3.43</td>
+      <td>109</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98377" target="_blank" rel="noopener noreferrer"><img src="img/Noggle_the_Mind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Noggle the Mind.html" target="_blank" rel="noopener noreferrer">Noggle the Mind</a></td>
+      <td>5.76</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>188</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.25</td>
+      <td>47.62</td>
+      <td>-3.63</td>
+      <td>630</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60488</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.30</td>
+      <td>47.56</td>
+      <td>-3.74</td>
+      <td>349</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>51108</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.60</td>
+      <td>48.75</td>
+      <td>-3.85</td>
+      <td>160</td>
+      <td>56.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98512" target="_blank" rel="noopener noreferrer"><img src="img/Safewright_Cavalry.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Safewright Cavalry.html" target="_blank" rel="noopener noreferrer">Safewright Cavalry</a></td>
+      <td>7.12</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21360</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>52.30</td>
+      <td>48.37</td>
+      <td>-3.93</td>
+      <td>215</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>14928</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.40</td>
+      <td>47.17</td>
+      <td>-4.23</td>
+      <td>106</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98373" target="_blank" rel="noopener noreferrer"><img src="img/Kulrath_Mystic.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kulrath Mystic.html" target="_blank" rel="noopener noreferrer">Kulrath Mystic</a></td>
+      <td>10.03</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43872</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.45</td>
+      <td>49.14</td>
+      <td>-4.31</td>
+      <td>466</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>26452</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.40</td>
+      <td>49.04</td>
+      <td>-4.36</td>
+      <td>104</td>
+      <td>57.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98418" target="_blank" rel="noopener noreferrer"><img src="img/Dawnhand_Eulogist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawnhand Eulogist.html" target="_blank" rel="noopener noreferrer">Dawnhand Eulogist</a></td>
+      <td>7.13</td>
+      <td>B</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>50036</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>53.70</td>
+      <td>48.84</td>
+      <td>-4.86</td>
+      <td>172</td>
+      <td>58.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98508" target="_blank" rel="noopener noreferrer"><img src="img/Pitiless_Fists.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pitiless Fists.html" target="_blank" rel="noopener noreferrer">Pitiless Fists</a></td>
+      <td>4.26</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>58344</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>55.95</td>
+      <td>50.86</td>
+      <td>-5.09</td>
+      <td>116</td>
+      <td>63.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98540" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Elf.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Elf.html" target="_blank" rel="noopener noreferrer">Eclipsed Elf</a></td>
+      <td>3.80</td>
+      <td>BG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46552</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.95</td>
+      <td>46.41</td>
+      <td>-5.54</td>
+      <td>153</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98495" target="_blank" rel="noopener noreferrer"><img src="img/Dawn's_Light_Archer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dawn's Light Archer.html" target="_blank" rel="noopener noreferrer">Dawn's Light Archer</a></td>
+      <td>8.47</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36904</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>51.00</td>
+      <td>45.45</td>
+      <td>-5.55</td>
+      <td>110</td>
+      <td>53.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98459" target="_blank" rel="noopener noreferrer"><img src="img/Flame-Chain_Mauler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flame-Chain Mauler.html" target="_blank" rel="noopener noreferrer">Flame-Chain Mauler</a></td>
+      <td>9.24</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>36100</th>
+      <td>uncommon</td>
+      <td>G</td>
+      <td>9.16</td>
+      <td><a href=".//Prismatic Undercurrents.html" target="_blank" rel="noopener noreferrer">Prismatic Undercurrents</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98510" target="_blank" rel="noopener noreferrer"><img src="img/Prismatic_Undercurrents.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>48.9</td>
+      <td>50.80</td>
+      <td>43.75</td>
+      <td>-7.05</td>
+      <td>144</td>
+      <td>52.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98456" target="_blank" rel="noopener noreferrer"><img src="img/Enraged_Flamecaster.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Enraged Flamecaster.html" target="_blank" rel="noopener noreferrer">Enraged Flamecaster</a></td>
+      <td>9.61</td>
+      <td>R</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>

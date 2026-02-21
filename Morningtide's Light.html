@@ -1,0 +1,1119 @@
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/css/foundation.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.css" rel="stylesheet"/>
+
+    <style>
+    /* ヘッダー全体 */
+    .header-links {
+        background-color: #f3f3f3;
+        padding: 10px 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    /* All / Uncommon の各行 */
+    .row-title-link {
+        font-weight: bold;
+        margin-right: 12px;
+        white-space: nowrap;
+    }
+
+    .row {
+        display: flex;                /* 横並び */
+        justify-content: center;      /* ← 中央寄せ */
+        align-items: center;
+        gap: 16px;                    /* ← 各リンクの間隔 */
+        margin: 6px 0;
+        flex-wrap: wrap;              /* 画面が狭い時に折り返す */
+    }
+
+    /* 行タイトル */
+    .row-title {
+        font-weight: bold;
+        margin-right: 10px;
+        white-space: nowrap;
+    }
+
+    /* リンク */
+    .header-links a {
+        padding: 2px 6px;             /* ← クリックしやすく */
+        color: #0078d4;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    /* 現在ページ */
+    .header-links a.active {
+        color: #d40000;
+        text-decoration: underline;
+        font-weight: bolder;
+    }
+
+    .my-table {
+            width: 100%;
+            table-layout: fixed; /* 各列幅を均等に */
+            font-size: 20px;
+            font-weight: bold;
+            font-family: "Arial Narrow", "Helvetica Neue Condensed Bold", sans-serif;
+            word-wrap: break-word; /* 長いテキストを折り返す */
+        }
+        .my-table img {
+            width: 100% !important;
+            height: auto !important;
+        }
+    </style>
+
+
+    <script src="https://cdn.datatables.net/v/zf/jq-3.6.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/date-1.4.1/fh-3.3.2/sb-1.4.2/datatables.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.4.3/js/foundation.min.js"></script>
+
+    <script defer>
+        $(document).ready(function() {
+            var table = $('.my-table').DataTable({
+                pageLength: 150,
+                select: true,
+                fixedHeader: true,
+                dom: 'iQfrtBlp',
+            });
+
+            // URLのクエリパラメータから検索文字列を取得
+            const params = new URLSearchParams(window.location.search);
+            const query = params.get('q');
+            if (query) {
+                table.search(query).draw();
+                $('.dataTables_filter input').val(query);
+            }
+        });
+    </script>
+    <div class="header-links"><div class="row"><a href="ALL.html" class="row-title-link">ALL</a><a href="WU.html">WU</a><a href="WB.html">WB</a><a href="WR.html">WR</a><a href="WG.html">WG</a><a href="UB.html">UB</a><a href="UR.html">UR</a><a href="UG.html">UG</a><a href="BR.html">BR</a><a href="BG.html">BG</a><a href="RG.html">RG</a></div><div class="row"><a href="uncommon.html" class="row-title-link">Uncommon</a><a href="WU_c.html">WU</a><a href="WB_c.html">WB</a><a href="WR_c.html">WR</a><a href="WG_c.html">WG</a><a href="UB_c.html">UB</a><a href="UR_c.html">UR</a><a href="UG_c.html">UG</a><a href="BR_c.html">BR</a><a href="BG_c.html">BG</a><a href="RG_c.html">RG</a></div><div class="row"><a href="rare.html" class="row-title-link">Rare</a><a href="WU_r.html">WU</a><a href="WB_r.html">WB</a><a href="WR_r.html">WR</a><a href="WG_r.html">WG</a><a href="UB_r.html">UB</a><a href="UR_r.html">UR</a><a href="UG_r.html">UG</a><a href="BR_r.html">BR</a><a href="BG_r.html">BG</a><a href="RG_r.html">RG</a></div><div class="row"><a href="ALL_3.html" class="row-title-link">Combo+3</a><a href="WU_3.html">WU</a><a href="WB_3.html">WB</a><a href="WR_3.html">WR</a><a href="WG_3.html">WG</a><a href="UB_3.html">UB</a><a href="UR_3.html">UR</a><a href="UG_3.html">UG</a><a href="BR_3.html">BR</a><a href="BG_3.html">BG</a><a href="RG_3.html">RG</a></div></div><table border="1" class="dataframe my-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rarity</th>
+      <th>color</th>
+      <th>avg_pick</th>
+      <th>card_A</th>
+      <th>img_A</th>
+      <th>GIHWR_A</th>
+      <th>AB_AveWR</th>
+      <th>comboWR</th>
+      <th>combo+-</th>
+      <th>combo_ct</th>
+      <th>GIHWR_B</th>
+      <th>img_B</th>
+      <th>card_B</th>
+      <th>avg_pick_B</th>
+      <th>color_B</th>
+      <th>rarity_B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>48802</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.25</td>
+      <td>66.79</td>
+      <td>11.54</td>
+      <td>268</td>
+      <td>56.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98504" target="_blank" rel="noopener noreferrer"><img src="img/Mistmeadow_Council.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mistmeadow Council.html" target="_blank" rel="noopener noreferrer">Mistmeadow Council</a></td>
+      <td>6.79</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>2438</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.20</td>
+      <td>64.63</td>
+      <td>9.43</td>
+      <td>164</td>
+      <td>56.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98326" target="_blank" rel="noopener noreferrer"><img src="img/Clachan_Festival.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Clachan Festival.html" target="_blank" rel="noopener noreferrer">Clachan Festival</a></td>
+      <td>4.64</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>1902</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.45</td>
+      <td>62.86</td>
+      <td>9.41</td>
+      <td>105</td>
+      <td>53.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98324" target="_blank" rel="noopener noreferrer"><img src="img/Burdened_Stoneback.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Burdened Stoneback.html" target="_blank" rel="noopener noreferrer">Burdened Stoneback</a></td>
+      <td>5.89</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46658</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.00</td>
+      <td>63.93</td>
+      <td>8.93</td>
+      <td>122</td>
+      <td>56.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98496" target="_blank" rel="noopener noreferrer"><img src="img/Dundoolin_Weaver.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Dundoolin Weaver.html" target="_blank" rel="noopener noreferrer">Dundoolin Weaver</a></td>
+      <td>4.19</td>
+      <td>G</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>67026</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.40</td>
+      <td>63.27</td>
+      <td>8.87</td>
+      <td>275</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98573" target="_blank" rel="noopener noreferrer"><img src="img/Wary_Farmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wary Farmer.html" target="_blank" rel="noopener noreferrer">Wary Farmer</a></td>
+      <td>7.39</td>
+      <td>WG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9942</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.10</td>
+      <td>64.67</td>
+      <td>8.57</td>
+      <td>150</td>
+      <td>58.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98355" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Imbuer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Imbuer.html" target="_blank" rel="noopener noreferrer">Thoughtweft Imbuer</a></td>
+      <td>4.83</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>68366</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.85</td>
+      <td>62.10</td>
+      <td>8.25</td>
+      <td>124</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98578" target="_blank" rel="noopener noreferrer"><img src="img/Foraging_Wickermaw.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Foraging Wickermaw.html" target="_blank" rel="noopener noreferrer">Foraging Wickermaw</a></td>
+      <td>8.25</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4314</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.05</td>
+      <td>61.88</td>
+      <td>7.83</td>
+      <td>160</td>
+      <td>54.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98334" target="_blank" rel="noopener noreferrer"><img src="img/Gallant_Fowlknight.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gallant Fowlknight.html" target="_blank" rel="noopener noreferrer">Gallant Fowlknight</a></td>
+      <td>9.18</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>48266</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.40</td>
+      <td>62.70</td>
+      <td>7.30</td>
+      <td>126</td>
+      <td>56.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98502" target="_blank" rel="noopener noreferrer"><img src="img/Lys_Alana_Informant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Lys Alana Informant.html" target="_blank" rel="noopener noreferrer">Lys Alana Informant</a></td>
+      <td>6.41</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58718</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>58.15</td>
+      <td>65.33</td>
+      <td>7.18</td>
+      <td>150</td>
+      <td>62.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98542" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Kithkin.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Kithkin.html" target="_blank" rel="noopener noreferrer">Eclipsed Kithkin</a></td>
+      <td>4.09</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>4046</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.50</td>
+      <td>61.44</td>
+      <td>6.94</td>
+      <td>153</td>
+      <td>55.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98333" target="_blank" rel="noopener noreferrer"><img src="img/Flock_Impostor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Flock Impostor.html" target="_blank" rel="noopener noreferrer">Flock Impostor</a></td>
+      <td>4.84</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>46122</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.55</td>
+      <td>60.94</td>
+      <td>6.39</td>
+      <td>192</td>
+      <td>55.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98494" target="_blank" rel="noopener noreferrer"><img src="img/Crossroads_Watcher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Crossroads Watcher.html" target="_blank" rel="noopener noreferrer">Crossroads Watcher</a></td>
+      <td>8.17</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>58986</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>57.80</td>
+      <td>63.86</td>
+      <td>6.06</td>
+      <td>166</td>
+      <td>61.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98543" target="_blank" rel="noopener noreferrer"><img src="img/Eclipsed_Merrow.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Eclipsed Merrow.html" target="_blank" rel="noopener noreferrer">Eclipsed Merrow</a></td>
+      <td>4.45</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>47462</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.95</td>
+      <td>59.46</td>
+      <td>5.51</td>
+      <td>111</td>
+      <td>54.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98499" target="_blank" rel="noopener noreferrer"><img src="img/Great_Forest_Druid.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Great Forest Druid.html" target="_blank" rel="noopener noreferrer">Great Forest Druid</a></td>
+      <td>6.44</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>52286</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.85</td>
+      <td>58.99</td>
+      <td>5.14</td>
+      <td>178</td>
+      <td>53.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98517" target="_blank" rel="noopener noreferrer"><img src="img/Surly_Farrier.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Surly Farrier.html" target="_blank" rel="noopener noreferrer">Surly Farrier</a></td>
+      <td>8.64</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>65686</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.35</td>
+      <td>60.43</td>
+      <td>4.08</td>
+      <td>139</td>
+      <td>58.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98568" target="_blank" rel="noopener noreferrer"><img src="img/Thoughtweft_Lieutenant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Thoughtweft Lieutenant.html" target="_blank" rel="noopener noreferrer">Thoughtweft Lieutenant</a></td>
+      <td>4.59</td>
+      <td>WG</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>5386</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.00</td>
+      <td>59.70</td>
+      <td>3.70</td>
+      <td>134</td>
+      <td>58.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98338" target="_blank" rel="noopener noreferrer"><img src="img/Kinsbaile_Aspirant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Kinsbaile Aspirant.html" target="_blank" rel="noopener noreferrer">Kinsbaile Aspirant</a></td>
+      <td>5.29</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>8066</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>52.70</td>
+      <td>56.15</td>
+      <td>3.45</td>
+      <td>130</td>
+      <td>51.5</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98348" target="_blank" rel="noopener noreferrer"><img src="img/Reluctant_Dounguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Reluctant Dounguard.html" target="_blank" rel="noopener noreferrer">Reluctant Dounguard</a></td>
+      <td>9.10</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>43710</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.95</td>
+      <td>58.85</td>
+      <td>2.90</td>
+      <td>192</td>
+      <td>58.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98485" target="_blank" rel="noopener noreferrer"><img src="img/Assert_Perfection.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Assert Perfection.html" target="_blank" rel="noopener noreferrer">Assert Perfection</a></td>
+      <td>4.82</td>
+      <td>G</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4582</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.25</td>
+      <td>55.75</td>
+      <td>2.50</td>
+      <td>174</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98335" target="_blank" rel="noopener noreferrer"><img src="img/Goldmeadow_Nomad.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Goldmeadow Nomad.html" target="_blank" rel="noopener noreferrer">Goldmeadow Nomad</a></td>
+      <td>9.50</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6726</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.65</td>
+      <td>57.14</td>
+      <td>2.49</td>
+      <td>161</td>
+      <td>55.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98343" target="_blank" rel="noopener noreferrer"><img src="img/Moonlit_Lamenter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Moonlit Lamenter.html" target="_blank" rel="noopener noreferrer">Moonlit Lamenter</a></td>
+      <td>4.79</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>11818</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.45</td>
+      <td>56.76</td>
+      <td>2.31</td>
+      <td>185</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98362" target="_blank" rel="noopener noreferrer"><img src="img/Blossombind.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Blossombind.html" target="_blank" rel="noopener noreferrer">Blossombind</a></td>
+      <td>5.98</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>4850</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.25</td>
+      <td>55.47</td>
+      <td>2.22</td>
+      <td>247</td>
+      <td>52.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98336" target="_blank" rel="noopener noreferrer"><img src="img/Keep_Out.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Keep Out.html" target="_blank" rel="noopener noreferrer">Keep Out</a></td>
+      <td>7.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>56842</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>58.50</td>
+      <td>60.51</td>
+      <td>2.01</td>
+      <td>157</td>
+      <td>63.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98535" target="_blank" rel="noopener noreferrer"><img src="img/Deepchannel_Duelist.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Deepchannel Duelist.html" target="_blank" rel="noopener noreferrer">Deepchannel Duelist</a></td>
+      <td>4.16</td>
+      <td>WU</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7262</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.45</td>
+      <td>56.36</td>
+      <td>1.91</td>
+      <td>110</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98345" target="_blank" rel="noopener noreferrer"><img src="img/Personify.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Personify.html" target="_blank" rel="noopener noreferrer">Personify</a></td>
+      <td>6.72</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>7798</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.15</td>
+      <td>57.79</td>
+      <td>1.64</td>
+      <td>199</td>
+      <td>58.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98347" target="_blank" rel="noopener noreferrer"><img src="img/Pyrrhic_Strike.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pyrrhic Strike.html" target="_blank" rel="noopener noreferrer">Pyrrhic Strike</a></td>
+      <td>3.70</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>62470</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.45</td>
+      <td>56.93</td>
+      <td>1.48</td>
+      <td>332</td>
+      <td>57.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98556" target="_blank" rel="noopener noreferrer"><img src="img/Merrow_Skyswimmer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Merrow Skyswimmer.html" target="_blank" rel="noopener noreferrer">Merrow Skyswimmer</a></td>
+      <td>5.89</td>
+      <td>WU</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6458</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.90</td>
+      <td>55.26</td>
+      <td>1.36</td>
+      <td>114</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98342" target="_blank" rel="noopener noreferrer"><img src="img/Meanders_Guide.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Meanders Guide.html" target="_blank" rel="noopener noreferrer">Meanders Guide</a></td>
+      <td>5.85</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>13962</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.85</td>
+      <td>55.98</td>
+      <td>1.13</td>
+      <td>234</td>
+      <td>55.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98370" target="_blank" rel="noopener noreferrer"><img src="img/Gravelgill_Scoundrel.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gravelgill Scoundrel.html" target="_blank" rel="noopener noreferrer">Gravelgill Scoundrel</a></td>
+      <td>8.49</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>60326</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.80</td>
+      <td>54.78</td>
+      <td>0.98</td>
+      <td>115</td>
+      <td>53.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98548" target="_blank" rel="noopener noreferrer"><img src="img/Gangly_Stompling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Gangly Stompling.html" target="_blank" rel="noopener noreferrer">Gangly Stompling</a></td>
+      <td>7.75</td>
+      <td>RG</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6994</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.90</td>
+      <td>54.65</td>
+      <td>0.75</td>
+      <td>1912</td>
+      <td>53.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td>3.98</td>
+      <td>W</td>
+      <td>mythic</td>
+    </tr>
+    <tr>
+      <th>9674</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.35</td>
+      <td>54.01</td>
+      <td>0.66</td>
+      <td>237</td>
+      <td>52.8</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98354" target="_blank" rel="noopener noreferrer"><img src="img/Sun-Dappled_Celebrant.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Sun-Dappled Celebrant.html" target="_blank" rel="noopener noreferrer">Sun-Dappled Celebrant</a></td>
+      <td>8.49</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>11014</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>56.65</td>
+      <td>57.24</td>
+      <td>0.59</td>
+      <td>152</td>
+      <td>59.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98359" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Trapper.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Trapper.html" target="_blank" rel="noopener noreferrer">Wanderbrine Trapper</a></td>
+      <td>4.37</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>63542</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.40</td>
+      <td>53.88</td>
+      <td>0.48</td>
+      <td>206</td>
+      <td>52.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98560" target="_blank" rel="noopener noreferrer"><img src="img/Prideful_Feastling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Prideful Feastling.html" target="_blank" rel="noopener noreferrer">Prideful Feastling</a></td>
+      <td>6.80</td>
+      <td>WB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>6190</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.90</td>
+      <td>55.30</td>
+      <td>0.40</td>
+      <td>396</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98341" target="_blank" rel="noopener noreferrer"><img src="img/Liminal_Hold.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Liminal Hold.html" target="_blank" rel="noopener noreferrer">Liminal Hold</a></td>
+      <td>4.70</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>9406</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.10</td>
+      <td>54.47</td>
+      <td>0.37</td>
+      <td>369</td>
+      <td>54.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98353" target="_blank" rel="noopener noreferrer"><img src="img/Spiral_into_Solitude.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Spiral into Solitude.html" target="_blank" rel="noopener noreferrer">Spiral into Solitude</a></td>
+      <td>5.41</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>3510</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.15</td>
+      <td>55.15</td>
+      <td>0.00</td>
+      <td>194</td>
+      <td>56.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98331" target="_blank" rel="noopener noreferrer"><img src="img/Encumbered_Reejerey.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Encumbered Reejerey.html" target="_blank" rel="noopener noreferrer">Encumbered Reejerey</a></td>
+      <td>4.22</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10746</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.75</td>
+      <td>54.60</td>
+      <td>-0.15</td>
+      <td>348</td>
+      <td>55.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98358" target="_blank" rel="noopener noreferrer"><img src="img/Wanderbrine_Preacher.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderbrine Preacher.html" target="_blank" rel="noopener noreferrer">Wanderbrine Preacher</a></td>
+      <td>7.44</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>62738</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.15</td>
+      <td>52.78</td>
+      <td>-0.37</td>
+      <td>108</td>
+      <td>52.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98557" target="_blank" rel="noopener noreferrer"><img src="img/Mischievous_Sneakling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Mischievous Sneakling.html" target="_blank" rel="noopener noreferrer">Mischievous Sneakling</a></td>
+      <td>6.82</td>
+      <td>UB</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>17446</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>57.00</td>
+      <td>56.60</td>
+      <td>-0.40</td>
+      <td>106</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98384" target="_blank" rel="noopener noreferrer"><img src="img/Rimekin_Recluse.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Rimekin Recluse.html" target="_blank" rel="noopener noreferrer">Rimekin Recluse</a></td>
+      <td>3.45</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.75</td>
+      <td>53.09</td>
+      <td>-0.66</td>
+      <td>162</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98316" target="_blank" rel="noopener noreferrer"><img src="img/Changeling_Wayfinder.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Changeling Wayfinder.html" target="_blank" rel="noopener noreferrer">Changeling Wayfinder</a></td>
+      <td>6.29</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>10210</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.45</td>
+      <td>53.67</td>
+      <td>-0.78</td>
+      <td>354</td>
+      <td>55.0</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98356" target="_blank" rel="noopener noreferrer"><img src="img/Timid_Shieldbearer.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Timid Shieldbearer.html" target="_blank" rel="noopener noreferrer">Timid Shieldbearer</a></td>
+      <td>7.69</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>7530</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.55</td>
+      <td>54.74</td>
+      <td>-0.81</td>
+      <td>190</td>
+      <td>57.2</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98346" target="_blank" rel="noopener noreferrer"><img src="img/Protective_Response.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Protective Response.html" target="_blank" rel="noopener noreferrer">Protective Response</a></td>
+      <td>3.88</td>
+      <td>W</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>16642</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.15</td>
+      <td>53.33</td>
+      <td>-0.82</td>
+      <td>105</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98381" target="_blank" rel="noopener noreferrer"><img src="img/Pestered_Wellguard.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Pestered Wellguard.html" target="_blank" rel="noopener noreferrer">Pestered Wellguard</a></td>
+      <td>4.99</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>70510</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.15</td>
+      <td>52.94</td>
+      <td>-1.21</td>
+      <td>238</td>
+      <td>54.4</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98586" target="_blank" rel="noopener noreferrer"><img src="img/Evolving_Wilds.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Evolving Wilds.html" target="_blank" rel="noopener noreferrer">Evolving Wilds</a></td>
+      <td>6.35</td>
+      <td></td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18518</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.40</td>
+      <td>52.63</td>
+      <td>-1.77</td>
+      <td>209</td>
+      <td>54.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98388" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Peddler.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Peddler.html" target="_blank" rel="noopener noreferrer">Silvergill Peddler</a></td>
+      <td>9.11</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>8870</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>53.75</td>
+      <td>51.55</td>
+      <td>-2.20</td>
+      <td>161</td>
+      <td>53.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98351" target="_blank" rel="noopener noreferrer"><img src="img/Shore_Lurker.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Shore Lurker.html" target="_blank" rel="noopener noreferrer">Shore Lurker</a></td>
+      <td>9.27</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>21198</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.80</td>
+      <td>52.20</td>
+      <td>-2.60</td>
+      <td>182</td>
+      <td>55.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98399" target="_blank" rel="noopener noreferrer"><img src="img/Unexpected_Assistance.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Unexpected Assistance.html" target="_blank" rel="noopener noreferrer">Unexpected Assistance</a></td>
+      <td>7.21</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>18250</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>57.00</td>
+      <td>53.97</td>
+      <td>-3.03</td>
+      <td>126</td>
+      <td>60.1</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98387" target="_blank" rel="noopener noreferrer"><img src="img/Silvergill_Mentor.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Silvergill Mentor.html" target="_blank" rel="noopener noreferrer">Silvergill Mentor</a></td>
+      <td>4.91</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>20662</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.90</td>
+      <td>51.82</td>
+      <td>-3.08</td>
+      <td>137</td>
+      <td>55.9</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98397" target="_blank" rel="noopener noreferrer"><img src="img/Temporal_Cleansing.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Temporal Cleansing.html" target="_blank" rel="noopener noreferrer">Temporal Cleansing</a></td>
+      <td>8.14</td>
+      <td>U</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>59522</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>52.25</td>
+      <td>48.65</td>
+      <td>-3.60</td>
+      <td>185</td>
+      <td>50.6</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98545" target="_blank" rel="noopener noreferrer"><img src="img/Feisty_Spikeling.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Feisty Spikeling.html" target="_blank" rel="noopener noreferrer">Feisty Spikeling</a></td>
+      <td>7.91</td>
+      <td>WR</td>
+      <td>common</td>
+    </tr>
+    <tr>
+      <th>22002</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>55.30</td>
+      <td>51.22</td>
+      <td>-4.08</td>
+      <td>123</td>
+      <td>56.7</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98402" target="_blank" rel="noopener noreferrer"><img src="img/Wanderwine_Farewell.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Wanderwine Farewell.html" target="_blank" rel="noopener noreferrer">Wanderwine Farewell</a></td>
+      <td>6.16</td>
+      <td>U</td>
+      <td>uncommon</td>
+    </tr>
+    <tr>
+      <th>10478</th>
+      <td>mythic</td>
+      <td>W</td>
+      <td>3.98</td>
+      <td><a href=".//Morningtide's Light.html" target="_blank" rel="noopener noreferrer">Morningtide's Light</a></td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98344" target="_blank" rel="noopener noreferrer"><img src="img/Morningtide's_Light.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td>53.9</td>
+      <td>54.60</td>
+      <td>49.44</td>
+      <td>-5.16</td>
+      <td>180</td>
+      <td>55.3</td>
+      <td><a href="https://www.17lands.com/card_data/details?expansion=ECL&format=PremierDraft&start=2025-07-30&card_id=98357" target="_blank" rel="noopener noreferrer"><img src="img/Tributary_Vaulter.png" alt="Image" width="50" height="auto" loading="lazy"></a></td>
+      <td><a href=".//Tributary Vaulter.html" target="_blank" rel="noopener noreferrer">Tributary Vaulter</a></td>
+      <td>8.72</td>
+      <td>W</td>
+      <td>common</td>
+    </tr>
+  </tbody>
+</table>
